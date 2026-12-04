@@ -89,7 +89,7 @@ def do_voice(project, out, a):
     marker = os.path.join(vdir, "engine.txt")
     sig = f"{a.voice}|{a.speaker}"
     same = os.path.exists(marker) and open(marker).read() == sig
-    if same and newer(os.path.join(vdir, "lines.json"), script):
+    if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt")):
         print("voice: up to date")
         return
     cmd = [venv_python(), os.path.join(HERE, "voice", "tts.py"), script, vdir, "--engine", a.voice, "--speaker", str(a.speaker)]
@@ -246,8 +246,10 @@ def main():
     out = os.path.join(ROOT, "out", slug)
     os.makedirs(out, exist_ok=True)
     cfg = validate(project)
-    if a.from_stage in ("voice",):
-        shutil.rmtree(os.path.join(out, "voice"), ignore_errors=True)
+    if a.from_stage in ("voice",):                    # keep voice/takes: content-hash cached, and paid voices cost requests
+        for f in ("voice.wav", "lines.json", "engine.txt"):
+            if os.path.exists(os.path.join(out, "voice", f)):
+                os.remove(os.path.join(out, "voice", f))
     do_voice(project, out, a)
     timing = do_timing(cfg, out)
     do_render(project, cfg, timing, out, a)

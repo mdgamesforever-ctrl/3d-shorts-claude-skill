@@ -9,10 +9,14 @@ starting with # are ignored.
 Engines
   piper       (default) free, local, offline.  Voice = assets/voices/en_US-libritts_r-medium.onnx (CC BY 4.0), 904 speakers.
   gemini      needs GEMINI_API_KEY (Google AI Studio key).  Model: env GEMINI_TTS_MODEL (default gemini-2.5-flash-preview-tts),
-              voice: env GEMINI_VOICE (default Kore).
+              voice: env GEMINI_VOICE (default Kore).  The WHOLE script is recorded in ONE request (free keys allow only a
+              few requests a day, and one take keeps the delivery continuous); the take is then split into the script lines
+              at its pauses (see split_take) and cached, so re-runs and re-splits never call the API again.
+              Delivery notes: <project>/voice_style.txt if present, else env GEMINI_TTS_STYLE, else a neutral default.
   elevenlabs  needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.
 --audition writes a short sample for speakers 0..11 so you can pick a Piper voice (then pass --speaker N).
-Per-line takes are cached by content hash in <out>/takes/, so re-running after a script edit only synthesises changed lines.
+Per-line takes are cached by content hash in <out>/takes/, so re-running after a script edit only synthesises changed lines
+(gemini: the one whole-script take is cached by script + style + model + voice; any script edit needs a new request).
 """
 import argparse, base64, hashlib, json, os, subprocess, sys, urllib.request, urllib.error, wave
 import numpy as np
@@ -81,29 +85,174 @@ def synth_piper(text, out_wav, speaker, speed):
         sys.exit("piper failed:\n" + r.stderr.decode("utf-8", "replace")[-800:])
 
 
-def _http_json(url, payload, headers):
+def _http_json(url, payload, headers, timeout=120):
     req = urllib.request.Request(url, json.dumps(payload).encode(), {"Content-Type": "application/json", **headers})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         sys.exit(f"HTTP {e.code} from {url.split('?')[0]}: {e.read().decode('utf-8', 'replace')[:400]}")
 
 
+DEFAULT_STYLE = "Clear, friendly explainer voice. Natural pace, a short beat between lines."
+GAP_MAX, GAP_MIN = 0.40, 0.10       # gemini: pauses between lines are kept as spoken, but capped (no dead air)
+
+
+def gemini_prompt(lines, style):
+    """One prompt for the whole script: director's notes + the transcript, one script line per line."""
+    return ("# DIRECTOR'S NOTES\n"
+            f"Voice-over for a short vertical explainer video. Performance: {style.strip()}\n"
+            "Read the transcript exactly as written, word for word, and nothing else: do not read these notes or any heading. "
+            "Each transcript line is one beat: leave a short, clear breath between lines, never a long pause.\n\n"
+            "# TRANSCRIPT\n" + "\n".join(lines))
+
+
 def synth_gemini(text, out_wav):
+    """One generateContent call -> out_wav (mono 16-bit PCM at the rate the API reports).  Never retries on its own:
+    every call counts against the daily request limit.  The key travels only in the x-goog-api-key header."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         sys.exit("GEMINI_API_KEY is not set (get a key at https://aistudio.google.com/apikey) - or use --engine piper")
     model = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
     voice = os.environ.get("GEMINI_VOICE", "Kore")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    print(f"gemini: 1 request ({model}, voice {voice}, {len(text)} chars)", flush=True)
     d = _http_json(url, {"contents": [{"parts": [{"text": text}]}],
                          "generationConfig": {"responseModalities": ["AUDIO"],
                                               "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
-                   {"x-goog-api-key": key})
-    pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])      # 24 kHz mono 16-bit PCM
-    with wave.open(out_wav, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                   {"x-goog-api-key": key}, timeout=600)
+    try:
+        parts = d["candidates"][0]["content"]["parts"]
+    except (KeyError, IndexError):
+        sys.exit("gemini: no audio in the response: " + json.dumps(d)[:400])
+    pcm, rate = b"", 24000
+    for p in parts:
+        inl = p.get("inlineData") or {}
+        if inl.get("data"):
+            pcm += base64.b64decode(inl["data"])                      # 16-bit mono PCM (audio/L16;codec=pcm;rate=24000)
+            for tok in inl.get("mimeType", "").split(";"):
+                if tok.strip().startswith("rate="):
+                    rate = int(tok.strip()[5:])
+    if len(pcm) < rate:                                               # under half a second of audio
+        sys.exit("gemini: the response held almost no audio (finishReason %s)" % d["candidates"][0].get("finishReason"))
+    with wave.open(out_wav + ".part", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
+    os.replace(out_wav + ".part", out_wav)
+
+
+def _weights(text):
+    """Rough spoken length of a line: letters + digits (x3) + a little for every punctuation pause."""
+    t = text.lower()
+    return (sum(c.isalpha() for c in t) + 3 * sum(c.isdigit() for c in t)
+            + 4 * sum(t.count(c) for c in ",;:") + 7 * sum(t.count(c) for c in ".!?") + 6)
+
+
+def split_take(a, lines, frame=0.01, min_gap=0.07):
+    """Split one continuous take into len(lines) segments at pauses.
+
+    1. 10 ms frames are voiced when their level is within 38 dB of the loud speech (and above the noise floor).
+    2. Every silent run >= min_gap is a candidate cut.
+    3. A segmental dynamic programme picks len(lines)-1 cuts in order, so that each segment's length matches the
+       share of the speaking time its text predicts (letters + punctuation), preferring longer pauses.  Pauses inside a
+       line (after "pump." in "no pump. So what...") lose against the line ends because the segment lengths would no
+       longer match the text.
+    Returns [(start_s, end_s)] of speech per line and a small report."""
+    hop = int(frame * RATE)
+    n = len(a) // hop
+    rms = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    db = 20 * np.log10(rms)
+    thr = max(np.percentile(db, 8) + 8, np.percentile(db, 97) - 38)
+    voiced = db > thr
+    idx = np.where(voiced)[0]
+    if len(idx) == 0:
+        sys.exit("split: the take is silent")
+    s0, s1 = idx[0], idx[-1] + 1
+    gaps, i = [], s0
+    while i < s1:
+        if not voiced[i]:
+            j = i
+            while j < s1 and not voiced[j]:
+                j += 1
+            if (j - i) * frame >= min_gap:
+                gaps.append((i, j))
+            i = j
+        else:
+            i += 1
+    N = len(lines)
+    if len(gaps) < N - 1:
+        sys.exit(f"split: found only {len(gaps)} pauses for {N} lines - the take runs lines together; "
+                 "re-split is impossible without a new request (ask the user before spending one)")
+    w = np.array([_weights(t) for t in lines], float)
+    pauses = sum(e - b for b, e in gaps)                      # silence inside the speech span
+    rate = ((s1 - s0) - pauses * 0.35) / w.sum()              # frames per weight unit (keeps some pause time in lines)
+    exp = w * rate
+
+    def seg_cost(b, e, k):                                     # frames b..e spoken as line k
+        d = e - b
+        return ((d - exp[k]) / (0.22 * exp[k] + 25)) ** 2
+
+    G = len(gaps)
+    INF = 1e18
+    # cost[k][g] = best cost with line k ending at gap g (k = 0..N-2)
+    cost = np.full((N - 1, G), INF)
+    back = np.zeros((N - 1, G), int)
+    bonus = np.array([-1.2 * np.log((e - b) * frame / min_gap) for b, e in gaps])
+    for g in range(G):
+        cost[0, g] = seg_cost(s0, gaps[g][0], 0) + bonus[g]
+    for k in range(1, N - 1):
+        for g in range(k, G):
+            best, arg = INF, -1
+            for h in range(k - 1, g):
+                if cost[k - 1, h] >= INF:
+                    continue
+                c = cost[k - 1, h] + seg_cost(gaps[h][1], gaps[g][0], k)
+                if c < best:
+                    best, arg = c, h
+            cost[k, g] = best + bonus[g]
+            back[k, g] = arg
+    final = [cost[N - 2, g] + seg_cost(gaps[g][1], s1, N - 1) for g in range(G)]
+    g = int(np.argmin(final))
+    cuts = [g]
+    for k in range(N - 2, 0, -1):
+        g = back[k, g]
+        cuts.append(g)
+    cuts = cuts[::-1]
+    bounds = [s0] + [x for c in cuts for x in gaps[c]] + [s1]
+    segs = [(bounds[2 * k] * frame, bounds[2 * k + 1] * frame) for k in range(N)]
+    rep = {"pauses_found": G, "cut_pauses_s": [round((gaps[c][1] - gaps[c][0]) * frame, 2) for c in cuts],
+           "longest_unused_pause_s": round(max([(e - b) * frame for i_, (b, e) in enumerate(gaps) if i_ not in cuts] or [0]), 2),
+           "rate_ratio": [round(float((e - b) / frame / exp[k]), 2) for k, (b, e) in enumerate(segs)]}
+    return segs, rep
+
+
+def gemini_lines(lines, outdir, takes_dir, style):
+    """Whole script -> one cached take -> per-line clips (also written to <out>/lines/NN.wav) and natural gaps."""
+    prompt = gemini_prompt(lines, style)
+    h = hashlib.sha1(f"gemini-full|{os.environ.get('GEMINI_TTS_MODEL', '')}|{os.environ.get('GEMINI_VOICE', '')}|{prompt}".encode()).hexdigest()[:16]
+    p = os.path.join(takes_dir, f"gemini_full_{h}.wav")
+    if os.path.exists(p) and os.path.getsize(p) < 4096:
+        os.remove(p)
+    if os.path.exists(p):
+        print(f"gemini: using the cached take {os.path.basename(p)} (no request)")
+    else:
+        synth_gemini(prompt, p)
+    raw, sr = read_wav(p)
+    a = resample(raw, sr)
+    segs, rep = split_take(a, lines)
+    pad_in, pad_out = 0.03, 0.06                       # keep soft onsets / tails
+    clips, gaps = [], []
+    for k, (b, e) in enumerate(segs):
+        clips.append(a[max(0, int((b - pad_in) * RATE)): min(len(a), int((e + pad_out) * RATE))])
+        if k < len(segs) - 1:
+            gaps.append(min(GAP_MAX, max(GAP_MIN, segs[k + 1][0] - e - pad_in - pad_out)))
+    os.makedirs(os.path.join(outdir, "lines"), exist_ok=True)
+    for k, c in enumerate(clips):
+        write_wav(os.path.join(outdir, "lines", f"{k:02d}.wav"), c)
+    rep.update({"take": os.path.basename(p), "take_seconds": round(len(a) / RATE, 2),
+                "segments": [[round(b, 2), round(e, 2)] for b, e in segs], "style": style.strip()})
+    json.dump(rep, open(os.path.join(outdir, "split_report.json"), "w"), indent=1)
+    print("split:", json.dumps({k: rep[k] for k in ("pauses_found", "cut_pauses_s", "longest_unused_pause_s", "rate_ratio")}))
+    return clips, gaps, pad_in, pad_out
 
 
 def synth_elevenlabs(text, out_wav):
@@ -132,7 +281,7 @@ def take(text, engine, speaker, speed, takes_dir):
         if engine == "piper":
             synth_piper(text, p, speaker, speed)
         elif engine == "gemini":
-            synth_gemini(text, p)
+            synth_gemini(text, p)                      # single-line take (auditions only; scripts use gemini_lines)
         elif engine == "elevenlabs":
             synth_elevenlabs(text, p)
         else:
@@ -149,6 +298,7 @@ def main():
     ap.add_argument("--speaker", type=int, default=int(os.environ.get("SHORTS_SPEAKER", DEFAULT_SPEAKER)))
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--audition", action="store_true")
+    ap.add_argument("--style", default=None, help="gemini delivery notes (default: <project>/voice_style.txt)")
     a = ap.parse_args()
     os.makedirs(os.path.join(a.outdir, "takes"), exist_ok=True)
     takes_dir = os.path.join(a.outdir, "takes")
@@ -162,7 +312,22 @@ def main():
     if not lines:
         sys.exit("script.txt has no lines")
     chunks, meta, t = [np.zeros(int(LEAD * RATE), np.float32)], [], LEAD
-    for i, text in enumerate(lines):
+    if a.engine == "gemini":
+        style = a.style
+        sp = os.path.join(os.path.dirname(os.path.abspath(a.script)), "voice_style.txt")
+        if style is None and os.path.exists(sp):
+            style = " ".join(l.strip() for l in open(sp, encoding="utf-8") if l.strip() and not l.startswith("#"))
+        style = style or os.environ.get("GEMINI_TTS_STYLE") or DEFAULT_STYLE
+        clips, gaps, pad_in, pad_out = gemini_lines(lines, a.outdir, takes_dir, style)
+        for i, (text, w) in enumerate(zip(lines, clips)):
+            # start / end = speech inside the clip (the clip carries pad_in / pad_out of room tone)
+            meta.append({"id": i, "text": text, "start": round(t + pad_in, 3), "end": round(t + len(w) / RATE - pad_out, 3)})
+            chunks.append(w)
+            t += len(w) / RATE
+            gap = gaps[i] if i < len(lines) - 1 else TAIL
+            chunks.append(np.zeros(int(gap * RATE), np.float32))
+            t += gap
+    for i, text in enumerate(lines if a.engine != "gemini" else []):
         w = take(text, a.engine, a.speaker, a.speed, takes_dir)
         meta.append({"id": i, "text": text, "start": round(t, 3), "end": round(t + len(w) / RATE, 3)})
         chunks.append(w)

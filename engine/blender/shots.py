@@ -32,7 +32,9 @@ def parse_args():
     return a
 
 
-def load_hero(spec, project_dir):
+def load_hero(spec, project_dir, shot_args=None):
+    """shot_args: the shot's optional "hero_args" (merged over hero.args) so one hero can change state per shot
+    (a valve open or shut, a water level)."""
     if "glb" in spec:
         import hero_import
         return hero_import.from_glb(spec, project_dir)
@@ -43,7 +45,7 @@ def load_hero(spec, project_dir):
     sp = importlib.util.spec_from_file_location("hero_mod", path)
     mod = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(mod)
-    return mod.build(**spec.get("args", {}))
+    return mod.build(**{**spec.get("args", {}), **(shot_args or {})})
 
 
 def objs_of(hero, names):
@@ -67,7 +69,7 @@ def main():
     samples = int(a["samples"] or (8 if a["draft"] else 32))
     res = (540, 960) if a["draft"] else (1080, 1920)
 
-    hero = load_hero(cfg["hero"], project)
+    hero = load_hero(cfg["hero"], project, shot.get("hero_args"))
     all_objs = [o for v in hero["parts"].values() for o in v]
     P = S.hero_points(all_objs)
     floor_z = float(P[:, 2].min()) - 0.08
@@ -80,7 +82,9 @@ def main():
     reveal = shot.get("reveal", "none")
     explode = None
     if reveal == "cutaway" and shell:
-        rep = S.cutaway(shell, open_side=cam.get("open_side", "+Y"))
+        cut = dict(hero.get("cut") or {})                 # a hero may set its own wedge, e.g. {"tilt_deg": 0, "span_deg": 180} = half section
+        cut.setdefault("open_side", cam.get("open_side", "+Y"))
+        rep = S.cutaway(shell, **cut)
         print("cutaway:", rep, flush=True)
     elif reveal == "xray" and shell:
         S.xray(shell)

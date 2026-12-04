@@ -9,7 +9,7 @@ python3 engine/setup/doctor.py      # first run: system python3 (no venv yet); a
 ```
 
 Gate: it prints `READY`. If not, ask the user, then `bash engine/setup/install.sh --yes`, then re-run doctor.
-The installer takes about 6 minutes and prints little - run it in the background. Blender 4.2 or newer is needed (tested on 5.2). Set `BLENDER=/path/to/blender` if it is installed somewhere unusual.
+The installer takes about 6 minutes and prints little - run it in the background. Blender 4.2 or newer is needed (tested on 5.2; the installer fetches 5.2.5 on Linux - the bloom on flow lines needs 5.x). Set `BLENDER=/path/to/blender` if it is installed somewhere unusual.
 
 ## 1. Project folder
 
@@ -40,6 +40,7 @@ Conventions that the camera and reveals rely on:
 - A hero may `import studio as S`. To give a thin or inner part (a battery jelly roll) a permanent cut, call `S.cutaway(objs, fill_caps=False)` at build time; `fill_caps=True` on thin sheets gives one big coral wedge.
 - Shell casings must be **open tubes** with end plates as separate parts: `cutaway` caps a closed lathe as one huge flat coral wedge that hides everything.
 - Fat is better than long for 9:16: a hero whose length is more than about 3x its height fills only a quarter of the frame height. Rotate/pack long things or pick a chunky object.
+- A hero that is not round about X (a toilet, a kettle) can ask for a different cut: set `hero["cut"] = {"tilt_deg": 0, "span_deg": 180}` for a half-section that removes the whole y > 0 half (cut plane = the centre line, camera on +Y, `az` 60-90). See `projects/siphon-toilet/hero.py`.
 - Put the hero in `projects/<slug>/hero.py` and reference it with `"hero": {"script": "hero.py"}`; copy `engine/blender/props/jet_engine.py` as the template.
 
 Look at one still of the hero before writing shots:
@@ -82,6 +83,7 @@ re-run once you know them. A GLB hero has no named flow paths and no spin, so us
 | `camera` | `az`/`el` degrees, `orbit` = degrees swept during the shot (10-22), `push` 0-0.15 dolly-in, `focus` = part/anchor to drift towards with `focus_amount` <= 0.6, `open_side` for cutaway (`+Y` default) |
 | `badge` | `{"n": 1, "text": "Fan"}` step badge top-left (not in the first shot) |
 | `flows[]` | `path` (a name in the hero's `flows`), `color` (`air` mint, `heat` orange, `fuel` yellow, `electric` violet, or `#rrggbb`), `copies` = list of rotation angles about X (one line each), `swirl` degrees of twist, `radius`, `delay` s |
+| `hero_args` | optional per-shot arguments merged over `hero.args` and passed to `build()`: one hero can change state between shots (a valve open or shut, a water level). Example: `projects/siphon-toilet` |
 | `labels[]` | `text` (<= 18 chars), one of `part` / `anchor` / `at: [x,y,z]`, `t` seconds into the shot, optional `side` (left/right), `above` (false = below the point), `offset` |
 
 Flow copies are rotations about X; a cutaway opens roughly 0-70 degrees from +Y, so only copies in that range are visible, and opaque parts hide flows entirely (use `xray` or keep flows outside solid parts).
@@ -97,6 +99,12 @@ Rules: 1 shot per 3-5 s; max 3 labels per shot (4 only in an explode finale, sta
 python engine/make_short.py projects/<slug> --draft     # 540x960, ~2 min, writes out/<slug>/draft.mp4 + draft/contact.jpg
 ```
 Open `out/<slug>/draft/contact.jpg`, run QA.md, fix, repeat (re-runs only redo what changed: voice, timing, render per shot, audio, assemble).
+
+Gemini voice (`--voice gemini`): the whole script is recorded in ONE request (free keys allow ~10 a day), then split into the
+script lines at its pauses and cached in `out/<slug>/voice/takes/` - re-runs, `--from voice` and timing changes never call the API
+again; only a script or `voice_style.txt` edit does. Delivery notes go in `projects/<slug>/voice_style.txt`. Check
+`out/<slug>/voice/split_report.json`: every `cut_pauses_s` should be longer than `longest_unused_pause_s`, and `rate_ratio`
+should stay within about 0.8-1.2; per-line clips are in `out/<slug>/voice/lines/`.
 
 Useful options: `--from render` (force a stage and later), `--only-shot s04` (render one shot), `--voice gemini|elevenlabs`, `--speaker N` (Piper voice number 0-903; `python engine/voice/tts.py projects/<slug>/script.txt out/<slug>/voice --audition` writes 12 samples).
 

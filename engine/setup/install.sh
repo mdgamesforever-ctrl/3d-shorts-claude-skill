@@ -58,7 +58,7 @@ elif [[ "$OS" == "Linux" ]]; then
     PY=python3
   fi
   if ! blender_ok; then
-    VER=4.5.3; SERIES=4.5
+    VER=5.2.5; SERIES=5.2
     DIR="$HOME/.local/blender"; mkdir -p "$DIR"
     URL="https://download.blender.org/release/Blender${SERIES}/blender-${VER}-linux-x64.tar.xz"
     say "Downloading Blender ${VER} to ${DIR}"
@@ -66,6 +66,13 @@ elif [[ "$OS" == "Linux" ]]; then
     tar -xf "$DIR/blender.tar.xz" -C "$DIR" && rm "$DIR/blender.tar.xz"
     mv "$DIR/blender-${VER}-linux-x64" "$DIR/${VER}" 2>/dev/null || true
     echo "Blender installed in $DIR/${VER}"
+  fi
+  # Headless servers / containers: Blender's EEVEE needs OpenGL (EGL) and X11 client libraries even with -b.
+  # Without a GPU, Mesa's software renderer (llvmpipe) is used - it works, but renders are slow.
+  if ! ldconfig -p 2>/dev/null | grep -q "libEGL.so.1"; then
+    SUDO=""; [[ "$(id -u)" -ne 0 ]] && SUDO=sudo
+    have apt-get && $SUDO apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgles2 libxkbcommon0 \
+      libsm6 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxext6 libx11-6
   fi
 else
   echo "Unsupported OS ($OS). On Windows run: powershell -ExecutionPolicy Bypass -File engine\\setup\\install.ps1"; exit 1
