@@ -339,11 +339,13 @@ def do_verify(mp4, a):
 
 
 def do_estimate(project, cfg, timing, out, a):
-    """Render 2 frames of 3 shots at the chosen resolution/samples and extrapolate to the whole Short."""
+    """Render 3 consecutive frames of 3 shots at the chosen resolution/samples, time the steady frames (from Blender's
+    own save timestamps, so start-up and scene build are counted once per shot) and extrapolate to the whole Short."""
+    import re
     blender = find_blender()
     mode, res, samples, step = render_mode(a)
-    picks = [timing[0], timing[len(timing) // 2], timing[-3]]
-    per = []
+    picks = [timing[0], timing[len(timing) // 2], timing[-2]]
+    per, setup = [], []
     for tm in picks:
         d = os.path.join(out, "estimate", tm["id"])
         shutil.rmtree(d, ignore_errors=True)
@@ -352,25 +354,28 @@ def do_estimate(project, cfg, timing, out, a):
         k = n // 2
         cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "shots.py"), "--", "--project", project,
                "--shot", tm["id"], "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}",
-               "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", "1", "--range", f"{k}:{k + 2}"]
-        t0 = time.time()
+               "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", "1", "--range", f"{k}:{k + 3}"]
         r = subprocess.run(cmd, capture_output=True, text=True)
-        setup_t = time.time() - t0
         if r.returncode != 0:
             print(r.stdout[-1500:])
             die("estimate render failed")
+        ts = []
         for ln in r.stdout.splitlines():
-            if "done" in ln and ln.startswith(f"[{tm['id']}]"):
-                print("  " + ln.strip())
-        per.append((tm["id"], setup_t))
-    sec_per_frame = [t / 2 for _, t in per]                 # includes Blender start-up + scene build, so it is an upper bound
+            m = re.match(r"\s*(\d+):(\d+\.\d+)\s+render\s+\|\s+Saved", ln)
+            if m:
+                ts.append(int(m.group(1)) * 60 + float(m.group(2)))
+        if len(ts) >= 3:
+            per.append((ts[-1] - ts[0]) / (len(ts) - 1))
+            setup.append(ts[0] - per[-1])
+        print(f"  {tm['id']}: " + (f"{per[-1]:.1f} s/frame" if len(ts) >= 3 else "no timing"))
+    avg = sum(per) / len(per)
     frames = int(round(timing[-1]["end"] * 30))
-    avg = sum(sec_per_frame) / len(sec_per_frame)
-    est = avg * frames / step
+    nshot = len(timing)
+    est = avg * frames / step + (sum(setup) / len(setup)) * nshot
     print(f"estimate: {res[0]}x{res[1]}, {samples} samples, every {step} frame(s): {frames // step} frames x ~{avg:.1f} s "
-          f"= ~{est / 60:.0f} min (+ ~2 min audio/encode)")
-    json.dump({"res": res, "samples": samples, "frames": frames, "sec_per_frame": sec_per_frame, "minutes": round(est / 60, 1)},
-              open(os.path.join(out, "estimate.json"), "w"))
+          f"+ {nshot} shot set-ups = ~{est / 60:.0f} min (~{est / 3600:.1f} h), plus ~3 min audio/encode")
+    json.dump({"res": res, "samples": samples, "frames": frames, "sec_per_frame": per, "setup_s": setup,
+               "minutes": round(est / 60, 1)}, open(os.path.join(out, "estimate.json"), "w"))
 
 
 def main():
