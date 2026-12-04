@@ -25,12 +25,12 @@ import studio as S
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     a = {"project": None, "shot": None, "outdir": None, "seconds": 4.0, "t0": 0.0, "draft": False, "samples": None, "step": None,
-         "res": None, "range": None}
+         "res": None, "range": None, "denoise": False}
     i = 0
     while i < len(argv):
         k = argv[i].lstrip("-")
-        if k == "draft":
-            a["draft"] = True
+        if k in ("draft", "denoise"):
+            a[k] = True
             i += 1
             continue
         v = argv[i + 1]
@@ -133,7 +133,7 @@ def main():
             ob["delay"] = float(fl.get("delay", 0.0))
             flow_objs.append(ob)
 
-    S.add_glow()
+    S.add_glow(denoise=a["denoise"])
     S.add_contact_shadow(all_objs)
 
     def set_explode(e):

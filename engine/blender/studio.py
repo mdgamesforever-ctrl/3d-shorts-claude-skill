@@ -463,9 +463,11 @@ def place_camera(fit, az_deg, el_deg, orbit_deg=0.0, push=0.0, focus=None, focus
 
 
 # ------------------------------------------------------------------ glow + shadow
-def add_glow(threshold=None, strength=None, size=None):
+def add_glow(threshold=None, strength=None, size=None, denoise=False):
     """Bloom on the EMISSION pass only (flow lines glow, shell speculars never bloom). Returns False (no glow) if the
-    compositor API differs from Blender 5.x - the Short still renders, just without bloom."""
+    compositor API differs from Blender 5.x - the Short still renders, just without bloom.
+    denoise=True runs the compositor's OpenImageDenoise node (with normal + albedo passes) on the beauty image before the
+    bloom is added - lets a render use fewer samples."""
     sc = bpy.context.scene
     threshold = GLOW[0] if threshold is None else threshold
     strength = GLOW[1] if strength is None else strength
@@ -490,7 +492,25 @@ def add_glow(threshold=None, strength=None, size=None):
         ab = [i for i in mx.inputs if i.name in ("A", "B") and i.enabled]
         fac = [i for i in mx.inputs if i.name == "Factor" and i.enabled]
         fac[0].default_value = 1.0
-        ng.links.new(rl.outputs["Image"], ab[0])
+        src = rl.outputs["Image"]
+        if denoise:
+            vl = sc.view_layers[0]
+            vl.use_pass_normal = True
+            vl.use_pass_diffuse_color = True
+            dn = ng.nodes.new("CompositorNodeDenoise")
+            for k, v in (("HDR", True), ("Prefilter", "Accurate"), ("Quality", "High")):
+                if k in dn.inputs:
+                    try:
+                        dn.inputs[k].default_value = v
+                    except Exception:
+                        pass
+            ng.links.new(rl.outputs["Image"], dn.inputs["Image"])
+            if "Normal" in rl.outputs:
+                ng.links.new(rl.outputs["Normal"], dn.inputs["Normal"])
+            if "DiffCol" in rl.outputs:
+                ng.links.new(rl.outputs["DiffCol"], dn.inputs["Albedo"])
+            src = dn.outputs["Image"]
+        ng.links.new(src, ab[0])
         ng.links.new(gl.outputs["Glare"], ab[1])
         res = [o for o in mx.outputs if o.name == "Result" and o.enabled][0]
         ng.links.new(res, go.inputs[0])

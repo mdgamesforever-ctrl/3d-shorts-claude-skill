@@ -143,7 +143,7 @@ def render_mode(a):
         return "clip", tuple(map(int, (a.res or "540x960").split("x"))), a.samples or 8, a.step or 1
     if a.res:
         W, H = map(int, a.res.split("x"))
-        return f"final_{W}x{H}", (W, H), a.samples or 32, a.step or 1
+        return f"final_{W}x{H}" + ("_dn" if a.denoise else ""), (W, H), a.samples or 32, a.step or 1
     if a.draft:
         return "draft", (540, 960), a.samples or 8, a.step or 3
     return "final", (1080, 1920), a.samples or 32, a.step or 1
@@ -192,6 +192,30 @@ def shot_ranges(a, timing):
     return {tm["id"]: None for tm in timing}
 
 
+def progress(out, mode, msg):
+    """Append a time-stamped line to out/<slug>/<mode>/progress.log (the render's resumable progress record)."""
+    os.makedirs(os.path.join(out, mode), exist_ok=True)
+    with open(os.path.join(out, mode, "progress.log"), "a") as f:
+        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+
+
+def drop_broken_frames(d):
+    """Delete frames an interrupted render left truncated; return how many good frames remain."""
+    from PIL import Image
+    good = 0
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".png"):
+            continue
+        p = os.path.join(d, f)
+        try:
+            with Image.open(p) as im:
+                im.load()
+            good += 1
+        except Exception:
+            os.remove(p)
+    return good
+
+
 def do_render(project, cfg, timing, out, a):
     blender = find_blender()
     if not blender:
@@ -221,21 +245,27 @@ def do_render(project, cfg, timing, out, a):
         d = os.path.join(froot, sid)
         sig = hashlib.sha1((json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{tm['start']:.3f}|{mode}|{res}|{samples}|{step}|{rng}|{code_sig}").encode()).hexdigest()
         sp = os.path.join(d, "spec.sig")
-        if os.path.exists(os.path.join(d, "meta.json")) and os.path.exists(sp) and open(sp).read() == sig:
+        same = os.path.exists(sp) and open(sp).read() == sig
+        if os.path.exists(os.path.join(d, "meta.json")) and same:
             print(f"render {sid}: up to date")
             continue
-        if os.path.isdir(d):
+        if os.path.isdir(d) and not same:
             shutil.rmtree(d)                                           # spec changed -> stale frames
         os.makedirs(d, exist_ok=True)
+        resumed = drop_broken_frames(d) if same else 0               # interrupted earlier: keep the good frames, resume
+        open(sp, "w").write(sig)
         cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "shots.py"), "--",
                "--project", project, "--shot", sid, "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}",
                "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", str(step)]
         if rng:
             cmd += ["--range", f"{rng[0]}:{rng[1]}"]
         os.makedirs(os.path.join(out, mode, "logs"), exist_ok=True)
+        if a.denoise:
+            cmd.append("--denoise")
         log = os.path.join(out, mode, "logs", f"{sid}.log")
         t0 = time.time()
-        with open(log, "w") as lf:
+        progress(out, mode, f"{sid} start ({tm['seconds']:.2f} s of video" + (f", resuming after {resumed} good frames" if resumed else "") + ")")
+        with open(log, "a" if resumed else "w") as lf:
             p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             for ln in p.stdout:
                 lf.write(ln)
@@ -245,8 +275,10 @@ def do_render(project, cfg, timing, out, a):
         tail = open(log).read().splitlines()[-18:]
         if rc != 0 or not os.path.exists(os.path.join(d, "meta.json")):
             print("\n".join(tail))
+            progress(out, mode, f"{sid} FAILED (exit {rc}) after {time.time() - t0:.0f} s - see {log}")
             die(f"Blender failed on shot {sid} (full log: {log})", "Blender render errors")
-        open(sp, "w").write(sig)
+        nfr = len([f for f in os.listdir(d) if f.endswith(".png")])
+        progress(out, mode, f"{sid} done: {nfr} frames in {time.time() - t0:.0f} s")
         print(f"render {sid}: {tm['seconds']:.1f}s of video in {time.time() - t0:.0f}s")
 
 
@@ -392,6 +424,7 @@ def main():
     ap.add_argument("--stills", action="store_true")
     ap.add_argument("--clip")
     ap.add_argument("--estimate", action="store_true")
+    ap.add_argument("--denoise", action="store_true", help="OpenImageDenoise in the compositor (for fewer samples)")
     a = ap.parse_args()
     project = os.path.abspath(a.project)
     slug = os.path.basename(project.rstrip("/\\"))
