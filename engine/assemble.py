@@ -87,7 +87,7 @@ def encode(tl, ov, total_seconds, audio_wav, out_mp4, draft=False, t_offset=0.0,
     n = int(round(total_seconds * FPS))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{tl.W}x{tl.H}", "-r", str(FPS), "-i", "-",
            "-ss", f"{t_offset:.3f}", "-i", audio_wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast" if draft else "medium",
-           "-crf", "24" if draft else "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total_seconds:.3f}",
+           "-crf", "24" if draft else "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-t", f"{total_seconds:.3f}",
            "-movflags", "+faststart", out_mp4]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n):

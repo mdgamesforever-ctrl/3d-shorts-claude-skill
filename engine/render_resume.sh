@@ -23,6 +23,7 @@ for ((n = 1; n <= MAX; n++)); do
     exit 0
   fi
   echo "$(date '+%F %T') attempt $n failed (exit $rc) - restarting" >> "$LOG"
+  sleep $(( n < 3 ? 2 : 30 ))           # an instant repeat failure is a bug, not a glitch: do not burn every attempt at once
 done
 echo "$(date '+%F %T') GAVE UP after $MAX attempts" >> "$LOG"
 exit 1

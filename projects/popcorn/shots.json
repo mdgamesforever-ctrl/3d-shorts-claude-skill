@@ -254,7 +254,11 @@
    "labels": [
     {
      "text": "Trapped steam",
-     "part": "pressure",
+     "at": [
+      0.0,
+      0.17,
+      0.08
+     ],
      "t": 1.0
     }
    ]

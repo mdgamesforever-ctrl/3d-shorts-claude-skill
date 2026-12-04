@@ -64,7 +64,7 @@ def smooth_env(active, n, total, attack=0.05, release=0.35):
 
 
 def loudnorm(in_wav, out_wav):
-    base = "loudnorm=I=-14:TP=-1.2:LRA=11"
+    base = "loudnorm=I=-14:TP=-1.6:LRA=11"              # -1.6 leaves room for AAC encoding (it adds ~0.3-0.5 dB of peak)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", in_wav, "-af", base + ":print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     j = json.loads(r.stderr[r.stderr.rindex("{"): r.stderr.rindex("}") + 1])
