@@ -18,12 +18,12 @@ import studio as S
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = {"project": None, "shot": None, "outdir": None, "seconds": 4.0, "t0": 0.0, "draft": False, "samples": None, "step": None}
+    a = {"project": None, "shot": None, "outdir": None, "seconds": 4.0, "t0": 0.0, "draft": False, "quick": False, "samples": None, "step": None}
     i = 0
     while i < len(argv):
         k = argv[i].lstrip("-")
-        if k == "draft":
-            a["draft"] = True
+        if k in ("draft", "quick"):
+            a[k] = True
             i += 1
             continue
         v = argv[i + 1]
@@ -65,9 +65,9 @@ def main():
     os.makedirs(a["outdir"], exist_ok=True)
     fps = S.SHOT_FPS
     n = max(2, int(round(float(a["seconds"]) * fps)))
-    step = int(a["step"] or (3 if a["draft"] else 1))
-    samples = int(a["samples"] or (8 if a["draft"] else 32))
-    res = (540, 960) if a["draft"] else (1080, 1920)
+    step = int(a["step"] or (3 if (a["draft"] or a["quick"]) else 1))
+    samples = int(a["samples"] or (4 if a["quick"] else 8 if a["draft"] else 32))
+    res = (360, 640) if a["quick"] else (540, 960) if a["draft"] else (1080, 1920)
 
     hero = load_hero(cfg["hero"], project, shot.get("hero_args"))
     all_objs = [o for v in hero["parts"].values() for o in v]
@@ -176,6 +176,8 @@ def main():
             for o in objs:
                 o.rotation_euler.x = math.radians(rps * 360.0 * t)
         set_explode(S.smooth01(min(1.0, s / 0.55)))
+        if hero.get("animate"):                  # optional hero hook: move parts with shot progress (a ball sliding down a pipe)
+            hero["animate"](s)
         for fo in flow_objs:
             g = S.smooth01(max(0.0, (s - fo["delay"]) / 0.55))
             fo.data.bevel_factor_end = max(0.001, g)

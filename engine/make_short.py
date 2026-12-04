@@ -8,6 +8,8 @@ Stages (each is skipped when its output is newer than its inputs; --from <stage>
   validate -> voice -> timing -> render -> audio -> assemble -> verify
 Outputs go to out/<slug>/  (voice/, <mode>/frames, <mode>/contact.jpg, draft.mp4 or short.mp4, cover.jpg), mode = draft | final.
 Draft = 540x960, 8 samples, every 3rd frame rendered (~10x faster).  Final = 1080x1920, 32 samples, every frame.
+Quick = 360x640, 4 samples, every 3rd frame, no contact sheet / verify (fast test renders).
+--no-sfx drops whoosh/hit/rise/tick (music bed + voice only); --max-seconds N tightens the voice to fit N seconds.
 """
 import argparse, hashlib, json, os, shutil, subprocess, sys, time
 
@@ -87,18 +89,20 @@ def do_voice(project, out, a):
     vdir = os.path.join(out, "voice")
     script = os.path.join(project, "script.txt")
     marker = os.path.join(vdir, "engine.txt")
-    sig = f"{a.voice}|{a.speaker}"
+    sig = f"{a.voice}|{a.speaker}|{a.max_seconds}"
     same = os.path.exists(marker) and open(marker).read() == sig
     if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt")):
         print("voice: up to date")
         return
     cmd = [venv_python(), os.path.join(HERE, "voice", "tts.py"), script, vdir, "--engine", a.voice, "--speaker", str(a.speaker)]
+    if a.max_seconds:
+        cmd += ["--max-seconds", str(a.max_seconds)]
     if subprocess.run(cmd).returncode != 0:
         die("voice synthesis failed", "voice / Piper section")
     open(marker, "w").write(sig)
 
 
-def do_timing(cfg, out):
+def do_timing(cfg, out, a):
     lj = json.load(open(os.path.join(out, "voice", "lines.json")))
     lines, total = lj["lines"], lj["duration"]
     timing, t = [], 0.0
@@ -112,7 +116,7 @@ def do_timing(cfg, out):
     print(f"timing: {total:.1f}s total, shots {min(s['seconds'] for s in timing):.1f}-{max(s['seconds'] for s in timing):.1f}s")
     if short:
         print(f"  warning: shots under 2.2 s ({short}) - merge them with a neighbour (WORKFLOW.md, Shot length)")
-    if not (28 <= total <= 62):
+    if not (28 <= total <= 62) and not a.max_seconds:
         print(f"  warning: total length {total:.0f}s - a Short should be 30-60 s")
     return timing
 
@@ -124,7 +128,7 @@ def do_render(project, cfg, timing, out, a):
     v = blender_version(blender)
     if v and v < MIN_BLENDER:
         die(f"Blender {v[0]}.{v[1]} is too old (need {MIN_BLENDER[0]}.{MIN_BLENDER[1]}+)", "Blender section")
-    mode = "draft" if a.draft else "final"
+    mode = a.mode
     froot = os.path.join(out, mode, "frames")
     hero_sig = json.dumps(cfg["hero"], sort_keys=True)
     hero_files = []
@@ -152,6 +156,8 @@ def do_render(project, cfg, timing, out, a):
                "--project", project, "--shot", sid, "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}"]
         if a.draft:
             cmd.append("--draft")
+        if a.quick:
+            cmd += ["--quick"]
         os.makedirs(os.path.join(out, mode, "logs"), exist_ok=True)
         log = os.path.join(out, mode, "logs", f"{sid}.log")
         t0 = time.time()
@@ -170,8 +176,10 @@ def do_render(project, cfg, timing, out, a):
         print(f"render {sid}: {tm['seconds']:.1f}s of video in {time.time() - t0:.0f}s")
 
 
-def build_events(cfg, timing):
+def build_events(cfg, timing, no_sfx=False):
     ev = []
+    if no_sfx:
+        return ev
     for i, (s, tm) in enumerate(zip(cfg["shots"], timing)):
         t0 = tm["start"]
         if i > 0:
@@ -183,17 +191,17 @@ def build_events(cfg, timing):
     return ev
 
 
-def do_audio(cfg, timing, out):
+def do_audio(cfg, timing, out, a):
     import audio.mix as MIX
     voice = os.path.join(out, "voice", "voice.wav")
     mixp = os.path.join(out, "mix.wav")
-    ev = build_events(cfg, timing)
-    sig = hashlib.sha1((json.dumps(ev) + str(os.path.getmtime(voice))).encode()).hexdigest()
+    ev = build_events(cfg, timing, a.no_sfx)
+    sig = hashlib.sha1((json.dumps(ev) + str(os.path.getmtime(voice)) + f"|{a.fade_out}").encode()).hexdigest()
     sp = mixp + ".sig"
     if os.path.exists(mixp) and os.path.exists(sp) and open(sp).read() == sig:
         print("audio: up to date")
         return mixp
-    res = MIX.build(voice, [tuple(e) for e in ev], mixp)
+    res = MIX.build(voice, [tuple(e) for e in ev], mixp, fade_out=a.fade_out)
     open(sp, "w").write(sig)
     json.dump(res, open(os.path.join(out, "audio_report.json"), "w"))
     return mixp
@@ -202,16 +210,18 @@ def do_audio(cfg, timing, out):
 def do_assemble(project, cfg, timing, out, a):
     import assemble as AS
     from overlay.draw import Overlay
-    mode = "draft" if a.draft else "final"
+    mode = a.mode
     tj = json.load(open(os.path.join(out, "timing.json")))
     tl = AS.Timeline(cfg, timing, os.path.join(out, mode, "frames"))
     ov = Overlay(cfg, tj["lines"], tl.W, tl.H)
-    contact = os.path.join(out, mode, "contact.jpg")
-    AS.contact_sheet(tl, ov, contact)
-    print("contact sheet:", contact)
-    mp4 = os.path.join(out, "draft.mp4" if a.draft else "short.mp4")
-    AS.encode(tl, ov, tj["total"], os.path.join(out, "mix.wav"), mp4, draft=a.draft)
-    AS.frame_at(tl, ov, 1.0).save(os.path.join(out, "cover.jpg" if not a.draft else "cover_draft.jpg"), quality=92)
+    if not a.quick:
+        contact = os.path.join(out, mode, "contact.jpg")
+        AS.contact_sheet(tl, ov, contact)
+        print("contact sheet:", contact)
+    mp4 = os.path.join(out, {"draft": "draft.mp4", "quick": "quick.mp4"}.get(mode, "short.mp4"))
+    AS.encode(tl, ov, tj["total"], os.path.join(out, "mix.wav"), mp4, draft=mode != "final")
+    if not a.quick:
+        AS.frame_at(tl, ov, 1.0).save(os.path.join(out, "cover.jpg" if not a.draft else "cover_draft.jpg"), quality=92)
     return mp4
 
 
@@ -240,7 +250,13 @@ def main():
     ap.add_argument("--voice", default=os.environ.get("SHORTS_VOICE", "piper"))
     ap.add_argument("--speaker", type=int, default=int(os.environ.get("SHORTS_SPEAKER", 0)))
     ap.add_argument("--only-shot")
+    ap.add_argument("--quick", action="store_true", help="360x640, 4 samples, every 3rd frame; skips contact sheet and verify")
+    ap.add_argument("--no-sfx", action="store_true", help="no whoosh/hit/rise/tick: voice + quiet music bed only")
+    ap.add_argument("--max-seconds", type=float, help="tighten the voice (lead, gaps, tail, inner pauses) to fit this length")
+    ap.add_argument("--fade-out", type=float, default=0.0, help="fade the last N seconds of the mix")
+    ap.add_argument("--skip-verify", action="store_true")
     a = ap.parse_args()
+    a.mode = "quick" if a.quick else ("draft" if a.draft else "final")
     project = os.path.abspath(a.project)
     slug = os.path.basename(project.rstrip("/\\"))
     out = os.path.join(ROOT, "out", slug)
@@ -251,12 +267,15 @@ def main():
             if os.path.exists(os.path.join(out, "voice", f)):
                 os.remove(os.path.join(out, "voice", f))
     do_voice(project, out, a)
-    timing = do_timing(cfg, out)
+    timing = do_timing(cfg, out, a)
     do_render(project, cfg, timing, out, a)
     if a.only_shot:
         return
-    do_audio(cfg, timing, out)
+    do_audio(cfg, timing, out, a)
     mp4 = do_assemble(project, cfg, timing, out, a)
+    if a.quick or a.skip_verify:
+        print(f"\nDONE: {mp4}")
+        return
     ok = do_verify(mp4, a)
     print(f"\nDONE: {mp4}" + ("" if ok else "   (format check flagged - see above)"))
 

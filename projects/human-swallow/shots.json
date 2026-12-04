@@ -1,0 +1,10 @@
+{
+  "title": "How you swallow",
+  "hero": {"script": "hero.py"},
+  "shots": [
+    {"id": "s01", "lines": [0], "reveal": "xray",
+     "camera": {"az": -72, "el": 6, "orbit": 6, "push": 0.14, "width": 0.8},
+     "labels": [{"text": "Food pipe", "anchor": "pipe_mid", "t": 0.8, "side": "right"},
+                {"text": "Stomach", "part": "stomach", "t": 2.0, "side": "left", "above": false}]}
+  ]
+}

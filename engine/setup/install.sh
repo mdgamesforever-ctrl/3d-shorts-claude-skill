@@ -71,7 +71,7 @@ elif [[ "$OS" == "Linux" ]]; then
   # Without a GPU, Mesa's software renderer (llvmpipe) is used - it works, but renders are slow.
   if ! ldconfig -p 2>/dev/null | grep -q "libEGL.so.1"; then
     SUDO=""; [[ "$(id -u)" -ne 0 ]] && SUDO=sudo
-    have apt-get && $SUDO apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgles2 libxkbcommon0 \
+    have apt-get && { $SUDO apt-get update -qq || true; } && $SUDO apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgles2 libxkbcommon0 \
       libsm6 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxext6 libx11-6
   fi
 else

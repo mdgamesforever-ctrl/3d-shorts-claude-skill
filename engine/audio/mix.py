@@ -80,7 +80,7 @@ def measure(path):
     return float(j["input_i"]), float(j["input_tp"])
 
 
-def build(voice_wav, events, out_wav, duration=None):
+def build(voice_wav, events, out_wav, duration=None, fade_out=0.0):
     voice = read_mono(voice_wav)
     total = int((duration or len(voice) / SR) * SR)
     voice = np.pad(voice, (0, max(0, total - len(voice))))[:total]
@@ -110,6 +110,9 @@ def build(voice_wav, events, out_wav, duration=None):
         print(f"mix: WARNING speech-ratio {ratio:.1f} dB is still under 15 dB", flush=True)
     mix = voice + under
     mix /= max(1.0, float(np.abs(mix).max()) / 0.9)
+    if fade_out > 0:
+        nf = min(len(mix), int(fade_out * SR))
+        mix[-nf:] *= np.linspace(1.0, 0.0, nf)
     tmp = out_wav + ".pre.wav"
     write_stereo(tmp, mix)
     loudnorm(tmp, out_wav)

@@ -73,6 +73,51 @@ def trim_silence(a, thresh=0.004, keep=0.06):
     return a[max(0, idx[0] - k): idx[-1] + k]
 
 
+def tighten(a, max_pause=0.12, frame=0.01, rel_db=-34.0, keep=0.04):
+    """Shorten every silent run inside the clip to max_pause and cut tail noise (crackle/clicks after the last word):
+    the clip ends `keep` s after the last 10 ms frame within rel_db of the loud speech."""
+    hop = int(frame * RATE)
+    n = len(a) // hop
+    if n < 3:
+        return a
+    db = 20 * np.log10(np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12))
+    voiced = db > np.percentile(db, 97) + rel_db
+    idx = np.where(voiced)[0]
+    if len(idx) == 0:
+        return a
+    out, i, lim = [], idx[0], int(max_pause / frame)
+    out.append(a[max(0, (idx[0] - 2) * hop): idx[0] * hop])
+    while i <= idx[-1]:
+        j = i
+        while j <= idx[-1] and voiced[j] == voiced[i]:
+            j += 1
+        seg = a[i * hop: j * hop]
+        if not voiced[i] and (j - i) > lim:
+            h = lim * hop // 2
+            seg = np.concatenate([seg[:h], seg[-h:]])
+        out.append(seg)
+        i = j
+    out.append(a[(idx[-1] + 1) * hop: min(len(a), (idx[-1] + 1) * hop + int(keep * RATE))])
+    return np.concatenate(out)
+
+
+def atempo(a, factor, tmp):
+    """Pitch-preserving speed-up via ffmpeg atempo (factor > 1 = faster)."""
+    write_wav(tmp + ".in.wav", a)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp + ".in.wav", "-af", f"atempo={factor:.4f}", "-ar", str(RATE), tmp + ".out.wav"], check=True)
+    b, _ = read_wav(tmp + ".out.wav")
+    for f in (tmp + ".in.wav", tmp + ".out.wav"):
+        os.remove(f)
+    return b
+
+
+def fade_tail(a, sec=0.3):
+    n = min(len(a), int(sec * RATE))
+    a = a.copy()
+    a[-n:] *= np.linspace(1.0, 0.0, n) ** 1.5
+    return a
+
+
 # ---------------------------------------------------------------- engines
 def synth_piper(text, out_wav, speaker, speed):
     if not os.path.exists(PIPER_MODEL):
@@ -179,6 +224,9 @@ def split_take(a, lines, frame=0.01, min_gap=0.07):
         else:
             i += 1
     N = len(lines)
+    if N == 1:                                                 # one line: the whole speech span, nothing to split
+        return [(s0 * frame, s1 * frame)], {"pauses_found": len(gaps), "cut_pauses_s": [], "longest_unused_pause_s":
+                round(max([(e - b) * frame for b, e in gaps] or [0]), 2), "rate_ratio": [1.0]}
     if len(gaps) < N - 1:
         sys.exit(f"split: found only {len(gaps)} pauses for {N} lines - the take runs lines together; "
                  "re-split is impossible without a new request (ask the user before spending one)")
@@ -298,6 +346,8 @@ def main():
     ap.add_argument("--speaker", type=int, default=int(os.environ.get("SHORTS_SPEAKER", DEFAULT_SPEAKER)))
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--audition", action="store_true")
+    ap.add_argument("--max-seconds", type=float, default=None,
+                    help="tight mode: short lead/gaps/tail, inner pauses <= 0.12 s, tail noise cut, 0.3 s fade, sped up if still too long")
     ap.add_argument("--style", default=None, help="gemini delivery notes (default: <project>/voice_style.txt)")
     a = ap.parse_args()
     os.makedirs(os.path.join(a.outdir, "takes"), exist_ok=True)
@@ -311,6 +361,9 @@ def main():
     lines = read_lines(a.script)
     if not lines:
         sys.exit("script.txt has no lines")
+    global LEAD, GAP, TAIL, GAP_MAX
+    if a.max_seconds:
+        LEAD, GAP, TAIL, GAP_MAX = 0.12, 0.12, 0.25, 0.15
     chunks, meta, t = [np.zeros(int(LEAD * RATE), np.float32)], [], LEAD
     if a.engine == "gemini":
         style = a.style
@@ -319,6 +372,16 @@ def main():
             style = " ".join(l.strip() for l in open(sp, encoding="utf-8") if l.strip() and not l.startswith("#"))
         style = style or os.environ.get("GEMINI_TTS_STYLE") or DEFAULT_STYLE
         clips, gaps, pad_in, pad_out = gemini_lines(lines, a.outdir, takes_dir, style)
+        if a.max_seconds:
+            clips = [tighten(c) for c in clips]
+            clips[-1] = fade_tail(clips[-1])
+            budget = a.max_seconds - 0.05 - LEAD - TAIL - sum(gaps)
+            speech = sum(len(c) for c in clips) / RATE
+            if speech > budget:
+                f = min(1.35, speech / budget)
+                print(f"tight: speeding the voice up x{f:.2f} to fit {a.max_seconds}s", flush=True)
+                clips = [atempo(c, f, os.path.join(a.outdir, f"tmp{k}")) for k, c in enumerate(clips)]
+            pad_in, pad_out = 0.02, 0.04
         for i, (text, w) in enumerate(zip(lines, clips)):
             # start / end = speech inside the clip (the clip carries pad_in / pad_out of room tone)
             meta.append({"id": i, "text": text, "start": round(t + pad_in, 3), "end": round(t + len(w) / RATE - pad_out, 3)})
