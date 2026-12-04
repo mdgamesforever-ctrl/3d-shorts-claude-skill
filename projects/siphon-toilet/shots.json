@@ -8,7 +8,7 @@
 
     {"id": "s02", "lines": [1], "reveal": "cutaway", "badge": {"n": 1, "text": "Press"},
      "hero_args": {"flap_open": true, "tank_level": 0.9},
-     "camera": {"az": 62, "el": 14, "orbit": 14, "push": 0.1, "focus": "tank_in", "focus_amount": 0.4},
+     "camera": {"az": 62, "el": 14, "orbit": 14, "push": 0.04, "focus": "tank_in", "focus_amount": 0.15},
      "labels": [{"text": "Handle", "part": "handle", "t": 0.6},
                 {"text": "Rubber flap", "anchor": "flap", "t": 1.6, "above": false}]},
 
@@ -20,13 +20,13 @@
 
     {"id": "s04", "lines": [3], "reveal": "cutaway",
      "hero_args": {"flap_open": true, "tank_level": 0.3, "bowl": "high"},
-     "camera": {"az": 84, "el": 9, "orbit": 12, "push": 0.1, "focus": "crest", "focus_amount": 0.45},
+     "camera": {"az": 84, "el": 9, "orbit": 12, "push": 0.06, "focus": "crest", "focus_amount": 0.25},
      "flows": [{"path": "trap", "color": "#4db8ff", "radius": 0.022}],
      "labels": [{"text": "S-shaped pipe", "part": "trap", "t": 1.2, "side": "left"}]},
 
     {"id": "s05", "lines": [4], "reveal": "cutaway", "badge": {"n": 3, "text": "Siphon"},
      "hero_args": {"flap_open": true, "tank_level": 0.15, "bowl": "high", "trap": "full"},
-     "camera": {"az": 66, "el": 11, "orbit": 14, "push": 0.08, "focus": "crest", "focus_amount": 0.3},
+     "camera": {"az": 66, "el": 11, "orbit": 14, "push": 0.05, "focus": "crest", "focus_amount": 0.2},
      "flows": [{"path": "siphon", "color": "#4db8ff", "radius": 0.028}],
      "labels": [{"text": "Pipe fills up", "anchor": "crest", "t": 1.4}]},
 
@@ -39,13 +39,13 @@
 
     {"id": "s07", "lines": [6], "reveal": "cutaway",
      "hero_args": {"flap_open": true, "tank_level": 0.05, "bowl": "none", "trap": "low"},
-     "camera": {"az": 64, "el": 15, "orbit": 14, "push": 0.08, "focus": "crest", "focus_amount": 0.3},
+     "camera": {"az": 64, "el": 15, "orbit": 14, "push": 0.05, "focus": "crest", "focus_amount": 0.2},
      "flows": [{"path": "air", "color": "air", "radius": 0.026}],
      "labels": [{"text": "Air gets in", "anchor": "crest", "t": 1.2}]},
 
     {"id": "s08", "lines": [7], "reveal": "cutaway", "badge": {"n": 4, "text": "Refill"},
      "hero_args": {"flap_open": false, "tank_level": 0.55, "bowl": "low", "trap": "seal"},
-     "camera": {"az": 72, "el": 12, "orbit": 14, "push": 0.1, "focus": "tank_in", "focus_amount": 0.4},
+     "camera": {"az": 72, "el": 12, "orbit": 14, "push": 0.04, "focus": "tank_in", "focus_amount": 0.15},
      "flows": [{"path": "refill", "color": "#4db8ff", "radius": 0.026}],
      "labels": [{"text": "Flap shuts", "anchor": "flap", "t": 0.7, "above": false},
                 {"text": "Float valve", "anchor": "float_ball", "t": 1.6}]},
