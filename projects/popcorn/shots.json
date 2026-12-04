@@ -1,0 +1,479 @@
+{
+ "title": "How popcorn pops",
+ "hero": {
+  "script": "hero.py"
+ },
+ "sound": {
+  "cut_whoosh": false,
+  "reveal_fx": false,
+  "label_ticks": false,
+  "events": [
+   {
+    "shot": "s08",
+    "t": 1.01,
+    "kind": "pop",
+    "gain": 0
+   }
+  ],
+  "music": "pad",
+  "music_under_db": 23,
+  "fade_out": 2.2,
+  "sfx_peak_db": -3,
+  "tail": 1.6
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "lines": [
+    0
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "p0": 0,
+    "p1": 1
+   },
+   "camera": {
+    "az": 28,
+    "el": 9,
+    "orbit": 14,
+    "push": 0.05,
+    "vcenter": 0.58
+   },
+   "flows": [
+    {
+     "path": "heatA2",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.0
+    },
+    {
+     "path": "heatA3",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.07
+    },
+    {
+     "path": "heatA4",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.14
+    },
+    {
+     "path": "heatA5",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.21
+    },
+    {
+     "path": "heatA6",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.28
+    }
+   ],
+   "labels": [
+    {
+     "text": "Popcorn kernel",
+     "part": "kernel",
+     "t": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "lines": [
+    1
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "p0": 1,
+    "p1": 2
+   },
+   "camera": {
+    "az": -38,
+    "el": 13,
+    "orbit": 14,
+    "push": 0.06,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Tough, sealed hull",
+     "anchor": "hull_top",
+     "t": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "lines": [
+    2
+   ],
+   "reveal": "cutaway",
+   "badge": {
+    "n": 1,
+    "text": "Water"
+   },
+   "hero_args": {
+    "p0": 2,
+    "p1": 3,
+    "cut": true
+   },
+   "camera": {
+    "az": 82,
+    "el": 15,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Hard starch",
+     "anchor": "goo",
+     "t": 0.9
+    },
+    {
+     "text": "Water, ~14%",
+     "anchor": "drop",
+     "t": 2.6,
+     "above": false
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "lines": [
+    3
+   ],
+   "reveal": "cutaway",
+   "badge": {
+    "n": 2,
+    "text": "Heat"
+   },
+   "hero_args": {
+    "p0": 3,
+    "p1": 4,
+    "cut": true
+   },
+   "camera": {
+    "az": 100,
+    "el": 13,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.58
+   },
+   "flows": [
+    {
+     "path": "heatA4",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.0
+    },
+    {
+     "path": "heatA5",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.07
+    },
+    {
+     "path": "heatA6",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.14
+    },
+    {
+     "path": "heatA7",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.21
+    },
+    {
+     "path": "heatA0",
+     "color": "heat",
+     "radius": 0.011,
+     "strength": 1.8,
+     "delay": 0.28
+    }
+   ],
+   "labels": [
+    {
+     "text": "Over 100 °C",
+     "at": [
+      1.22,
+      0.17,
+      -0.02
+     ],
+     "t": 1.2
+    },
+    {
+     "text": "Steam",
+     "anchor": "drop",
+     "t": 3.4,
+     "above": false
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "lines": [
+    4
+   ],
+   "reveal": "cutaway",
+   "badge": {
+    "n": 3,
+    "text": "Pressure"
+   },
+   "hero_args": {
+    "p0": 4,
+    "p1": 5,
+    "cut": true
+   },
+   "camera": {
+    "az": 70,
+    "el": 16,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.58
+   },
+   "flows": [
+    {
+     "path": "steam_swirl",
+     "color": "air",
+     "radius": 0.016
+    }
+   ],
+   "labels": [
+    {
+     "text": "Trapped steam",
+     "part": "pressure",
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "lines": [
+    5
+   ],
+   "reveal": "cutaway",
+   "badge": {
+    "n": 4,
+    "text": "Goo"
+   },
+   "hero_args": {
+    "p0": 5,
+    "p1": 6,
+    "cut": true
+   },
+   "camera": {
+    "az": 92,
+    "el": 12,
+    "orbit": 14,
+    "push": 0.05,
+    "vcenter": 0.58
+   },
+   "flows": [
+    {
+     "path": "steam_swirl",
+     "color": "air",
+     "radius": 0.016
+    }
+   ],
+   "labels": [
+    {
+     "text": "Soft, hot goo",
+     "anchor": "goo",
+     "t": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "lines": [
+    6
+   ],
+   "reveal": "cutaway",
+   "hero_args": {
+    "p0": 6,
+    "p1": 6.5,
+    "cut": true
+   },
+   "camera": {
+    "az": 112,
+    "el": 15,
+    "orbit": 10,
+    "push": 0.07,
+    "vcenter": 0.58
+   },
+   "flows": [
+    {
+     "path": "steam_swirl",
+     "color": "air",
+     "radius": 0.018
+    }
+   ],
+   "labels": [
+    {
+     "text": "180 °C",
+     "anchor": "hull_top",
+     "t": 0.7
+    },
+    {
+     "text": "10x air pressure",
+     "part": "pressure",
+     "t": 2.1,
+     "above": false
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "lines": [
+    7
+   ],
+   "reveal": "none",
+   "badge": {
+    "n": 5,
+    "text": "Pop"
+   },
+   "hero_args": {
+    "p0": 6.5,
+    "p1": 7.6
+   },
+   "camera": {
+    "az": 50,
+    "el": 10,
+    "orbit": 8,
+    "push": 0.04,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Shell splits",
+     "anchor": "crack",
+     "t": 1.15
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "lines": [
+    8
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "p0": 7.9,
+    "p1": 9.0
+   },
+   "camera": {
+    "az": 76,
+    "el": 8,
+    "orbit": 10,
+    "push": 0.0,
+    "track": "kernel",
+    "track_amount": 0.8,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Starch leg",
+     "anchor": "leg_tip",
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    9
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "p0": 9.0,
+    "p1": 10.0,
+    "frame": "air"
+   },
+   "camera": {
+    "az": 38,
+    "el": 12,
+    "orbit": 16,
+    "push": 0.0,
+    "track": "kernel",
+    "track_amount": 0.9,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Steam escaping",
+     "anchor": "crack",
+     "t": 2.6
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "lines": [
+    10
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "p0": 10.0,
+    "p1": 11.0,
+    "frame": "air",
+    "width_box": 3.0
+   },
+   "camera": {
+    "az": 62,
+    "el": 10,
+    "orbit": 14,
+    "push": 0.0,
+    "track": "kernel",
+    "track_amount": 0.9,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Foam sets",
+     "anchor": "foam",
+     "t": 3.4
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "lines": [
+    11
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "p0": 11.0,
+    "p1": 12.0,
+    "frame": "popcorn"
+   },
+   "camera": {
+    "az": 20,
+    "el": 11,
+    "orbit": 18,
+    "push": 0.04,
+    "vcenter": 0.58
+   },
+   "labels": [
+    {
+     "text": "Leftover hull",
+     "anchor": "hull_piece",
+     "t": 1.0,
+     "above": false
+    }
+   ]
+  }
+ ]
+}

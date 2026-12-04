@@ -21,7 +21,9 @@ Start with `python engine/setup/doctor.py` - it names what is missing and the fi
 | Voice says a word oddly | TTS pronunciation | respell it in `script.txt` ("Li-ion" -> "lithium ion") and re-run |
 | `speech ratio` gate fails | music too loud for a quiet voice | the mix lowers the music automatically; if it still fails the voice is too quiet or too short - try another `--speaker` |
 | `ffmpeg failed while encoding` | out of disk or bad codec build | free space; ensure ffmpeg has libx264 (`ffmpeg -encoders | grep 264`) |
+| Hero animation does nothing | the hero dict has no `animate`, or it keeps state between calls | `h["animate"] = fn(s, t)` must set everything from (s, t) alone: frames render in any order, stills render one frame |
 | Final render very slow | 1080x1920 x 32 samples x ~1100 frames | expected (about 2 s per frame on an Apple M4, ~40 min total); run it in the background and always draft first |
+| Installer stops with `E: Unable to locate package libegl1` | stale apt package lists (fresh container) | the installer now runs `apt-get update` first; on an old copy run `sudo apt-get update` and re-run it |
 | `libEGL.so.1: cannot open shared object file` (Linux) | headless server / container without OpenGL libraries | `sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libxkbcommon0 libsm6 libxi6 libxrender1 libxxf86vm1 libxfixes3` (the installer does this). Without a GPU, Mesa's software renderer is used: it works but a draft frame takes ~10 s and a final frame minutes |
 | `GLOW unavailable: Cannot add node of type CompositorNodeRLayers` | Blender 4.x compositor API | use Blender 5.x (installer pins 5.2.5); the Short renders without bloom otherwise |
 | `split: found only N pauses` (gemini) | the take runs lines together | the take is cached; ask before spending another request (stronger "short breath between lines" in `voice_style.txt`) |

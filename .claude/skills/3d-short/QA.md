@@ -17,7 +17,7 @@ One frame per shot at 70% of the shot, overlay included.
 
 ## B. Numbers (`python engine/make_short.py` prints these in `verify`; `out/<slug>/audio_report.json` has the audio)
 
-- [ ] 1080x1920, 30 fps, H.264 + AAC, length 28-62 s (target 35-45).
+- [ ] 1080x1920 (or the `--res` asked for), 30 fps, H.264 + AAC; the length follows the script (verify flags only < 15 s or > 90 s).
 - [ ] Integrated loudness -14 LUFS (+-1), true peak <= -1 dBTP.
 - [ ] Speech-to-music ratio >= 15 dB (the mix stage fails otherwise).
 - [ ] Every script line is audible and complete (listen to the first and last line: `ffmpeg -i short.mp4 -ss 0 -t 5 -f null -` is not enough - open the file or ask the user).
@@ -42,5 +42,5 @@ One frame per shot at 70% of the shot, overlay included.
 | Hero cropped in a focus shot | lower `focus_amount` (<= 0.5) and `push` (<= 0.1) |
 | Labels crowded | stagger `t` by 0.6 s, set `"above": false` on every second one, drop to 3 labels |
 | Flow lines invisible | raise `copies`, add `radius` 0.025, check the path name exists in the hero's `flows` |
-| Too long (> 45 s) | cut a line from SCRIPT; re-run (voice and timing recalculate) |
+| Too long for what was asked | your own script: cut a line; a user's script: tell them the length, never cut it silently |
 | Flat/washed look | do not add lights; check no part uses pure white material |

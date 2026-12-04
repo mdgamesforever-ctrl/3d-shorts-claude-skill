@@ -80,7 +80,8 @@ def measure(path):
     return float(j["input_i"]), float(j["input_tp"])
 
 
-def build(voice_wav, events, out_wav, duration=None):
+def build(voice_wav, events, out_wav, duration=None, music_style="full", music_under_db=17.0, fade_out=1.6, sfx_peak_db=-9.0):
+    """music_style / music_under_db / fade_out come from shots.json "sound" (see WORKFLOW.md)."""
     voice = read_mono(voice_wav)
     total = int((duration or len(voice) / SR) * SR)
     voice = np.pad(voice, (0, max(0, total - len(voice))))[:total]
@@ -89,14 +90,14 @@ def build(voice_wav, events, out_wav, duration=None):
     mask = np.repeat(active, wn)
     mask = np.pad(mask, (0, max(0, total - len(mask))))[:total]
     v_active_db = rms_db(voice[mask]) if mask.any() else rms_db(voice)
-    bed = BED.make_bed(total / SR)
+    bed = BED.make_bed(total / SR, style=music_style, fade_out=fade_out)
     bed = np.pad(bed, (0, max(0, total - len(bed))))[:total]
     # bed level: 17 dB under speech RMS while speaking, +5 dB louder in the gaps (it "breathes" between lines)
-    bed_gain_db = v_active_db - 17.0 - rms_db(bed)
+    bed_gain_db = v_active_db - float(music_under_db) - rms_db(bed)
     sfx_track = SFX.place(events, total / SR)
     sfx_track = np.pad(sfx_track, (0, max(0, total - len(sfx_track))))[:total]
     vpeak = float(np.abs(voice).max())
-    sfx_scale = vpeak * 10 ** (-9 / 20) / max(1e-6, float(np.abs(sfx_track).max()))
+    sfx_scale = vpeak * 10 ** (sfx_peak_db / 20) / max(1e-6, float(np.abs(sfx_track).max())) if events else 0.0
     for attempt in range(12):
         gain = 10 ** (bed_gain_db / 20) * (1.0 + 0.7 * (1 - env))         # louder between lines
         under = bed * gain + sfx_track * sfx_scale * 0.7
@@ -109,6 +110,8 @@ def build(voice_wav, events, out_wav, duration=None):
     if ratio < 15.0:
         print(f"mix: WARNING speech-ratio {ratio:.1f} dB is still under 15 dB", flush=True)
     mix = voice + under
+    end = int(min(0.4, fade_out) * SR)                    # last few hundred ms of everything to exact zero: a clean ending
+    mix[-end:] *= np.linspace(1, 0, end)
     mix /= max(1.0, float(np.abs(mix).max()) / 0.9)
     tmp = out_wav + ".pre.wav"
     write_stereo(tmp, mix)

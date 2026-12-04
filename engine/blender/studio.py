@@ -396,16 +396,22 @@ def _project_fit(cam, f, W, H, P, tgt, dirv, dist):
     return f * Pc[:, 0] / -Pc[:, 2] + 0.5, f * Pc[:, 1] / -Pc[:, 2] * (W / H) + 0.5
 
 
-def frame_hero(objs, az_deg, el_deg, extra=None, target_w=0.86, cap_w=0.94, vcenter=0.54):
+CAPTION_TOP = 0.35         # captions live at 66-80% of the height from the top = 20-34% from the bottom: keep the hero above
+
+
+def frame_hero(objs, az_deg, el_deg, extra=None, target_w=0.86, cap_w=0.94, vcenter=0.54, points=None, push=0.0,
+               v_floor=CAPTION_TOP, v_top=0.91):
     """Compute camera distance + lens shift so the hero is `target_w` of the frame width (flow lines `extra` stay inside
     `cap_w`), centred at `vcenter` of the frame height from the bottom (keeps clear of caption / platform UI).
+    The hero's height (after the shot's `push`) is also kept between `v_floor` and `v_top` (fractions from the bottom),
+    so a tall hero never slides under the captions.  `points` (N x 3) replaces the hero geometry for the fit.
     Evaluates at the given azimuth only; place_camera() calls it at both ends of an orbit and takes the larger distance."""
     sc = bpy.context.scene
     bpy.context.view_layer.update()
     cam = sc.camera
     cam.data.lens = 60
     cam.data.shift_x = cam.data.shift_y = 0
-    P = hero_points(objs)
+    P = hero_points(objs) if points is None else np.asarray(points, dtype=float)
     Pe = P if not extra else np.concatenate([P, hero_points(extra)])
     tgt = Vector((P.min(0) + P.max(0)) / 2)
     az, el = math.radians(az_deg), math.radians(el_deg)
@@ -422,6 +428,13 @@ def frame_hero(objs, az_deg, el_deg, extra=None, target_w=0.86, cap_w=0.94, vcen
         if wd <= cap_w * 1.002:
             break
         dist *= wd / cap_w
+    allowed = 2 * min(vcenter - v_floor, v_top - vcenter) if v_floor is not None else None
+    for _ in range(8 if allowed else 0):                  # height after the push must fit between v_floor and v_top
+        u_, v_ = _project_fit(cam, f, W, H, P, tgt, dirv, dist * (1.0 - push))
+        span = v_.max() - v_.min()
+        if span <= allowed * 1.002:
+            break
+        dist *= span / allowed
     u_, v_ = _project_fit(cam, f, W, H, P, tgt, dirv, dist)
     return {"distance": dist, "target": tgt,
             "shift_x": float((u_.max() + u_.min()) / 2 - 0.5),

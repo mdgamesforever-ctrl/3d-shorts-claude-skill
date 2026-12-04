@@ -2,7 +2,7 @@
 
 Everything is drawn per output frame at 30 fps on top of the rendered Blender frame, so overlay changes never need a
 re-render.  Safe areas (1080x1920): captions sit at 66-80% of the height, labels stay inside the 6% side margins, nothing is
-placed in the bottom 18% (platform buttons) or the top 8%.
+placed in the bottom 18% (platform buttons) or the top 8%, and label pills never enter the caption band.
 """
 import os, math, re
 from PIL import Image, ImageDraw, ImageFont
@@ -14,6 +14,7 @@ CORAL = (232, 87, 63)
 INK = (8, 38, 40)
 WHITE = (255, 255, 255)
 MINT = (95, 242, 192)
+CAPTION_BAND = (0.635, 0.80)        # fraction of the height (from the top) reserved for captions: labels stay above it
 _fonts = {}
 
 
@@ -165,7 +166,7 @@ class Overlay:
             for (qx0, qy0, qx1, qy1) in placed:                          # keep pills apart
                 if px < qx1 and px + w > qx0 and abs(py - qy0) < h + 14 * self.s:
                     py = qy0 + h + 18 * self.s
-            py = max(self.H * 0.08, min(self.H * 0.78 - h, py))
+            py = max(self.H * 0.08, min(self.H * CAPTION_BAND[0] - h, py))       # never into the caption band
             placed.append((px, py, px + w, py + h))
             al = int(255 * a)
             ex = px if side == "right" else px + w                            # leader attaches to the near edge

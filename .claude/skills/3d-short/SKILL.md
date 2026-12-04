@@ -5,7 +5,7 @@ description: Make a finished vertical 3D explainer Short (1080x1920, 30 fps, ~40
 
 # 3d-short - one prompt in, finished Short out
 
-The user gives a topic. You deliver `out/<slug>/short.mp4` (1080x1920, 30 fps, 35-45 s, -14 LUFS) plus a cover image.
+The user gives a topic. You deliver `out/<slug>/short.mp4` (1080x1920, 30 fps, usually 35-45 s - a user-supplied script sets its own length, -14 LUFS) plus a cover image.
 Everything runs locally: Blender (3D), ffmpeg, Python, and the free Piper voice. No account, no API key needed.
 
 ## Files in this skill
@@ -27,7 +27,7 @@ The working example is `projects/demo-jet-engine/` - copy its shape for every ne
    (Blender, ffmpeg, Python packages, a ~75 MB voice) and **wait for a yes**, then run `bash engine/setup/install.sh --yes` (about 6 minutes, prints little; run it in the background and wait)
    (Windows: `engine\setup\install.ps1`).
 2. **Plan**: pick the hero object and the 4 stages of how it works. Write `projects/<slug>/brief.md` (5 lines) and `script.txt`
-   (100-140 words, one idea per line - see SCRIPT.md). Tell the user the hook line and the 4 stages; do not wait for an answer unless the topic is unclear.
+   (100-140 words when you write it, one idea per line - see SCRIPT.md; a script the user gives is used exactly). Tell the user the hook line and the 4 stages; do not wait for an answer unless the topic is unclear.
 3. **Build the hero**: a `projects/<slug>/hero.py` that returns a hero dict (see `engine/blender/props/kit.py`, example `props/jet_engine.py`), or import a free
    CC0/CC-BY `.glb` (see WORKFLOW.md "Hero from a GLB"). Look at one still before going on.
 4. **Shots**: write `projects/<slug>/shots.json` - one shot per script line group, a camera, a reveal, flows, labels.

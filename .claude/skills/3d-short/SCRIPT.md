@@ -1,7 +1,9 @@
-# Script - 100-140 words, 35-45 seconds
+# Script - the length follows the script
 
-Narration is spoken by a text-to-speech voice at about 3.4 words a second, so **140 words = about 37 s** with the default voice
-(the demo script is 140 words / 37.1 s). Under 90 words feels thin; over 150 breaks the 45 s target.
+Narration is spoken by a text-to-speech voice at about 3.4 words a second (Piper; Gemini "quick" delivery is close to 2.6),
+so **140 words = about 37 s** with the default voice (the demo script is 140 words / 37.1 s; the popcorn script is
+147 words / 56 s with Gemini). When you write the script, aim for 100-140 words (35-45 s). When the user gives the script,
+keep it exactly and let the length follow it: nothing blocks a longer Short; the engine only warns outside 15-90 s.
 
 ## Shape (9 lines numbered 0-8, one idea each; 10 is fine)
 
@@ -35,7 +37,7 @@ Each line should fit one shot of 3-5 s (8-16 words).
 ## Checks before voice
 
 ```bash
-grep -v "^#" projects/<slug>/script.txt | wc -w      # 100-140 (comments excluded)
+grep -v "^#" projects/<slug>/script.txt | wc -w      # 100-140 when you write it (comments excluded); a user script is kept as given
 ```
 - Lines are numbered from 0 in `shots.json`; the number of non-empty, non-`#` lines = what the shots must cover.
 - Every stage you name in the script has a shot, a badge and a label.

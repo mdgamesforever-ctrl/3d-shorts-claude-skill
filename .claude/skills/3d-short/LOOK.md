@@ -51,7 +51,8 @@ A typical Short: hook (none) -> 4 stage shots (cutaway / xray) -> payoff (none o
 - Labels: white pill, 48 px, max 18 characters, inside the 5% side margins, never in the bottom 18% or top 8%.
 - Step badge: coral circle with the step number + word, top-left, only in stage shots.
 - Title: first 1.9 s only, top.
-- Sound design: whoosh on every cut, rise + hit on reveals, a tick as each label pops in; music is a quiet synthetic pad, 17-19 dB under the voice.
+- Sound design (default): whoosh on every cut, rise + hit on reveals, a tick as each label pops in; music is a quiet synthetic pad, 17-19 dB under the voice.
+  A project can switch every effect off and place its own (`shots.json` `"sound"`, see WORKFLOW.md) - e.g. popcorn: no whoosh/rise/hit/tick, one `pop` at the burst, pad-only music 23 dB under, clean fade.
 
 ## Known weak spots (judge before you ship)
 

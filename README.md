@@ -67,7 +67,7 @@ More ideas: `.claude/skills/3d-short/examples/prompts.md`.
 ## How it works
 
 ```
-prompt -> brief + script (100-140 words)
+prompt -> brief + script (100-140 words, or your own script at any length)
        -> hero object (Blender, procedural or a free .glb)
        -> shots.json (camera, reveal, flow lines, labels per shot)
        -> voice (Piper, local)  -> timing

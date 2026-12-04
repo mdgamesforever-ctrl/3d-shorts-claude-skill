@@ -2,7 +2,12 @@
 """One command: project folder -> finished 9:16 Short.
 
   python engine/make_short.py projects/<slug> [--draft] [--from <stage>] [--voice piper|gemini|elevenlabs] [--speaker N]
-                              [--only-shot s03]
+                              [--only-shot s03] [--res 720x1280] [--samples 8] [--step 1]
+                              [--stills] [--clip s08-2:s08+3] [--estimate]
+
+  --stills    one still per shot (frame at 70% of the shot, with overlay) -> out/<slug>/stills/sNN.jpg + contact.jpg
+  --clip A:B  render and encode only that window (seconds, or shot-relative like s08-2) -> out/<slug>/clip.mp4
+  --estimate  time a few frames at the chosen --res/--samples and print the full-render estimate (renders nothing else)
 
 Stages (each is skipped when its output is newer than its inputs; --from <stage> forces a stage and everything after it):
   validate -> voice -> timing -> render -> audio -> assemble -> verify
@@ -18,6 +23,7 @@ from common import ROOT, find_blender, blender_version, venv_python, MIN_BLENDER
 STAGES = ["validate", "voice", "timing", "render", "audio", "assemble", "verify"]
 REVEALS = ("none", "cutaway", "xray", "explode")
 FLOW_COLORS = ("air", "heat", "fuel", "electric")
+LEN_MIN, LEN_MAX = 15, 90          # seconds; the script decides the length, this only flags extremes
 
 
 def die(msg, hint=None):
@@ -83,16 +89,28 @@ def validate(project):
     return cfg
 
 
-def do_voice(project, out, a):
+def sound_cfg(cfg):
+    """shots.json "sound" (all optional): {"cut_whoosh": true, "reveal_fx": true, "label_ticks": true,
+    "events": [{"shot": "s08", "t": 0.1, "kind": "pop", "gain": 0}], "music": "full"|"pad", "music_under_db": 17,
+    "fade_out": 1.6, "sfx_peak_db": -9, "tail": 0.9}"""
+    d = {"cut_whoosh": True, "reveal_fx": True, "label_ticks": True, "events": [], "music": "full", "music_under_db": 17.0,
+         "fade_out": 1.6, "sfx_peak_db": -9.0, "tail": 0.9}
+    d.update(cfg.get("sound", {}))
+    return d
+
+
+def do_voice(project, out, a, cfg):
     vdir = os.path.join(out, "voice")
     script = os.path.join(project, "script.txt")
     marker = os.path.join(vdir, "engine.txt")
-    sig = f"{a.voice}|{a.speaker}"
+    tail = float(sound_cfg(cfg)["tail"])
+    sig = f"{a.voice}|{a.speaker}|{tail}"
     same = os.path.exists(marker) and open(marker).read() == sig
     if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt")):
         print("voice: up to date")
         return
-    cmd = [venv_python(), os.path.join(HERE, "voice", "tts.py"), script, vdir, "--engine", a.voice, "--speaker", str(a.speaker)]
+    cmd = [venv_python(), os.path.join(HERE, "voice", "tts.py"), script, vdir, "--engine", a.voice, "--speaker", str(a.speaker),
+           "--tail", str(tail)]
     if subprocess.run(cmd).returncode != 0:
         die("voice synthesis failed", "voice / Piper section")
     open(marker, "w").write(sig)
@@ -112,9 +130,66 @@ def do_timing(cfg, out):
     print(f"timing: {total:.1f}s total, shots {min(s['seconds'] for s in timing):.1f}-{max(s['seconds'] for s in timing):.1f}s")
     if short:
         print(f"  warning: shots under 2.2 s ({short}) - merge them with a neighbour (WORKFLOW.md, Shot length)")
-    if not (28 <= total <= 62):
-        print(f"  warning: total length {total:.0f}s - a Short should be 30-60 s")
+    if not (LEN_MIN <= total <= LEN_MAX):
+        print(f"  warning: total length {total:.0f}s - the length follows the script, but a Short over {LEN_MAX} s or under {LEN_MIN} s is unusual")
     return timing
+
+
+def render_mode(a):
+    """-> (mode dir name, (W, H), samples, step)"""
+    if a.stills:
+        return "stills", (540, 960), a.samples or 16, 1
+    if a.clip:
+        return "clip", tuple(map(int, (a.res or "540x960").split("x"))), a.samples or 8, a.step or 1
+    if a.res:
+        W, H = map(int, a.res.split("x"))
+        return f"final_{W}x{H}", (W, H), a.samples or 32, a.step or 1
+    if a.draft:
+        return "draft", (540, 960), a.samples or 8, a.step or 3
+    return "final", (1080, 1920), a.samples or 32, a.step or 1
+
+
+def parse_clip(spec, timing):
+    def one(x):
+        x = x.strip()
+        for tm in timing:
+            if x.startswith(tm["id"]):
+                rest = x[len(tm["id"]):]
+                return tm["start"] + (float(rest) if rest else 0.0)
+        return float(x)
+    a_, b_ = spec.split(":")
+    return max(0.0, one(a_)), min(timing[-1]["end"], one(b_))
+
+
+def shot_ranges(a, timing):
+    """{shot id: (k0, k1)} local frame ranges to render; None = the whole shot."""
+    fps = 30
+    if a.stills:                       # 70% into the shot, but inside its spoken line and clear of a caption pop-in
+        from overlay.draw import caption_chunks
+        tj = json.load(open(a.timing_path))
+        chunks = caption_chunks(tj["lines"])
+        shots = {s["id"]: s for s in a.cfg["shots"]}
+        r = {}
+        for tm in timing:
+            n = max(2, int(round(tm["seconds"] * fps)))
+            line_end = tj["lines"][shots[tm["id"]]["lines"][-1]]["end"]
+            t = min(tm["start"] + 0.7 * tm["seconds"], line_end - 0.3)
+            c = next((c for c in chunks if c[0] <= t < c[1]), None)
+            if c and t - c[0] < 0.15:
+                t = c[0] + 0.15
+            k = max(0, min(n - 1, int((t - tm["start"]) * fps)))
+            r[tm["id"]] = (k, k + 1)
+        return r
+    if a.clip:
+        c0, c1 = parse_clip(a.clip, timing)
+        r = {}
+        for tm in timing:
+            if tm["end"] <= c0 or tm["start"] >= c1:
+                continue
+            n = max(2, int(round(tm["seconds"] * fps)))
+            r[tm["id"]] = (max(0, int((c0 - tm["start"]) * fps) - 1), min(n, int((c1 - tm["start"]) * fps) + 2))
+        return r
+    return {tm["id"]: None for tm in timing}
 
 
 def do_render(project, cfg, timing, out, a):
@@ -124,7 +199,8 @@ def do_render(project, cfg, timing, out, a):
     v = blender_version(blender)
     if v and v < MIN_BLENDER:
         die(f"Blender {v[0]}.{v[1]} is too old (need {MIN_BLENDER[0]}.{MIN_BLENDER[1]}+)", "Blender section")
-    mode = "draft" if a.draft else "final"
+    mode, res, samples, step = render_mode(a)
+    ranges = shot_ranges(a, timing)
     froot = os.path.join(out, mode, "frames")
     hero_sig = json.dumps(cfg["hero"], sort_keys=True)
     hero_files = []
@@ -139,8 +215,11 @@ def do_render(project, cfg, timing, out, a):
         if a.only_shot and tm["id"] != a.only_shot:
             continue
         sid = tm["id"]
+        if sid not in ranges:
+            continue
+        rng = ranges[sid]
         d = os.path.join(froot, sid)
-        sig = hashlib.sha1((json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{mode}|{code_sig}").encode()).hexdigest()
+        sig = hashlib.sha1((json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{tm['start']:.3f}|{mode}|{res}|{samples}|{step}|{rng}|{code_sig}").encode()).hexdigest()
         sp = os.path.join(d, "spec.sig")
         if os.path.exists(os.path.join(d, "meta.json")) and os.path.exists(sp) and open(sp).read() == sig:
             print(f"render {sid}: up to date")
@@ -149,9 +228,10 @@ def do_render(project, cfg, timing, out, a):
             shutil.rmtree(d)                                           # spec changed -> stale frames
         os.makedirs(d, exist_ok=True)
         cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "shots.py"), "--",
-               "--project", project, "--shot", sid, "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}"]
-        if a.draft:
-            cmd.append("--draft")
+               "--project", project, "--shot", sid, "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}",
+               "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", str(step)]
+        if rng:
+            cmd += ["--range", f"{rng[0]}:{rng[1]}"]
         os.makedirs(os.path.join(out, mode, "logs"), exist_ok=True)
         log = os.path.join(out, mode, "logs", f"{sid}.log")
         t0 = time.time()
@@ -159,7 +239,7 @@ def do_render(project, cfg, timing, out, a):
             p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             for ln in p.stdout:
                 lf.write(ln)
-                if ln.startswith(f"[{sid}]") and "frame" in ln and "done" not in ln and int(ln.split("frame ")[1].split("/")[0]) % 60 == 0:
+                if ln.startswith(f"[{sid}]") and "frame" in ln and "done" not in ln and int(ln.split("frame ")[1].split("/")[0]) % 30 == 0:
                     print("  " + ln.strip(), flush=True)
             rc = p.wait()
         tail = open(log).read().splitlines()[-18:]
@@ -171,16 +251,20 @@ def do_render(project, cfg, timing, out, a):
 
 
 def build_events(cfg, timing):
+    snd = sound_cfg(cfg)
     ev = []
     for i, (s, tm) in enumerate(zip(cfg["shots"], timing)):
         t0 = tm["start"]
-        if i > 0:
+        if i > 0 and snd["cut_whoosh"]:
             ev.append([max(0.0, t0 - 0.12), "whoosh", -3])
-        if s.get("reveal", "none") != "none":
+        if s.get("reveal", "none") != "none" and snd["reveal_fx"]:
             ev += [[t0 + 0.15, "rise", -6], [t0 + 1.0, "hit", -1]]
-        for k, lb in enumerate(s.get("labels", [])):
+        for k, lb in enumerate(s.get("labels", []) if snd["label_ticks"] else []):
             ev.append([t0 + float(lb.get("t", 0.7 + 0.45 * k)), "tick", -8])
-    return ev
+    starts = {tm["id"]: tm["start"] for tm in timing}
+    for e in snd["events"]:                                  # explicit events, timed relative to a shot
+        ev.append([starts.get(e.get("shot"), 0.0) + float(e.get("t", 0.0)), e.get("kind", "pop"), float(e.get("gain", 0))])
+    return sorted(ev)
 
 
 def do_audio(cfg, timing, out):
@@ -188,12 +272,14 @@ def do_audio(cfg, timing, out):
     voice = os.path.join(out, "voice", "voice.wav")
     mixp = os.path.join(out, "mix.wav")
     ev = build_events(cfg, timing)
-    sig = hashlib.sha1((json.dumps(ev) + str(os.path.getmtime(voice))).encode()).hexdigest()
+    snd = sound_cfg(cfg)
+    opts = dict(music_style=snd["music"], music_under_db=snd["music_under_db"], fade_out=snd["fade_out"], sfx_peak_db=snd["sfx_peak_db"])
+    sig = hashlib.sha1((json.dumps(ev) + json.dumps(opts, sort_keys=True) + str(os.path.getmtime(voice))).encode()).hexdigest()
     sp = mixp + ".sig"
     if os.path.exists(mixp) and os.path.exists(sp) and open(sp).read() == sig:
         print("audio: up to date")
         return mixp
-    res = MIX.build(voice, [tuple(e) for e in ev], mixp)
+    res = MIX.build(voice, [tuple(e) for e in ev], mixp, **opts)
     open(sp, "w").write(sig)
     json.dump(res, open(os.path.join(out, "audio_report.json"), "w"))
     return mixp
@@ -202,10 +288,30 @@ def do_audio(cfg, timing, out):
 def do_assemble(project, cfg, timing, out, a):
     import assemble as AS
     from overlay.draw import Overlay
-    mode = "draft" if a.draft else "final"
+    mode = render_mode(a)[0]
     tj = json.load(open(os.path.join(out, "timing.json")))
-    tl = AS.Timeline(cfg, timing, os.path.join(out, mode, "frames"))
+    if a.stills:
+        sdir = os.path.join(out, "stills")
+        paths = []
+        for tm in timing:
+            tl1 = AS.Timeline(cfg, [tm], os.path.join(sdir, "frames"))
+            ov = Overlay(cfg, tj["lines"], tl1.W, tl1.H)
+            k = tl1.meta[tm["id"]]["frames"][0]["k"]
+            im = AS.frame_at(tl1, ov, tm["start"] + (k + 0.5) / 30.0, first=(tm["id"] == timing[0]["id"]))
+            p = os.path.join(sdir, f"{tm['id']}.jpg")
+            im.save(p, quality=92)
+            paths.append(p)
+        AS.grid(paths, os.path.join(sdir, "contact.jpg"))
+        print("stills:", sdir)
+        return None
+    tl = AS.Timeline(cfg, timing if not a.clip else [t for t in timing if t["id"] in shot_ranges(a, timing)], os.path.join(out, mode, "frames"))
     ov = Overlay(cfg, tj["lines"], tl.W, tl.H)
+    if a.clip:
+        c0, c1 = parse_clip(a.clip, timing)
+        mp4 = os.path.join(out, "clip.mp4")
+        AS.encode(tl, ov, c1 - c0, os.path.join(out, "mix.wav"), mp4, draft=True, t_offset=c0, first_id=timing[0]["id"])
+        print(f"clip: {c0:.2f}-{c1:.2f} s")
+        return mp4
     contact = os.path.join(out, mode, "contact.jpg")
     AS.contact_sheet(tl, ov, contact)
     print("contact sheet:", contact)
@@ -222,14 +328,49 @@ def do_verify(mp4, a):
     v = next(s for s in j["streams"] if s["codec_type"] == "video")
     au = next((s for s in j["streams"] if s["codec_type"] == "audio"), None)
     dur = float(j["format"]["duration"])
-    exp = (540, 960) if a.draft else (1080, 1920)
-    ok = [(v["width"], v["height"]) == exp, v["r_frame_rate"] == "30/1", au is not None, 28 <= dur <= 62]
+    exp = render_mode(a)[1]
+    ok = [(v["width"], v["height"]) == exp, v["r_frame_rate"] == "30/1", au is not None, a.clip or LEN_MIN <= dur <= LEN_MAX]
     print(f"verify: {v['width']}x{v['height']} {v['r_frame_rate']} fps, {dur:.1f}s, audio={au['codec_name'] if au else 'MISSING'}  ->  "
-          + ("OK" if all(ok) else "CHECK (length outside 28-62 s or format mismatch)"))
+          + ("OK" if all(ok) else f"CHECK (length outside {LEN_MIN}-{LEN_MAX} s or format mismatch)"))
     rep = os.path.join(os.path.dirname(mp4), "audio_report.json")
     if os.path.exists(rep):
         print("audio:", open(rep).read())
     return all(ok)
+
+
+def do_estimate(project, cfg, timing, out, a):
+    """Render 2 frames of 3 shots at the chosen resolution/samples and extrapolate to the whole Short."""
+    blender = find_blender()
+    mode, res, samples, step = render_mode(a)
+    picks = [timing[0], timing[len(timing) // 2], timing[-3]]
+    per = []
+    for tm in picks:
+        d = os.path.join(out, "estimate", tm["id"])
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+        n = max(2, int(round(tm["seconds"] * 30)))
+        k = n // 2
+        cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "shots.py"), "--", "--project", project,
+               "--shot", tm["id"], "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}",
+               "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", "1", "--range", f"{k}:{k + 2}"]
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        setup_t = time.time() - t0
+        if r.returncode != 0:
+            print(r.stdout[-1500:])
+            die("estimate render failed")
+        for ln in r.stdout.splitlines():
+            if "done" in ln and ln.startswith(f"[{tm['id']}]"):
+                print("  " + ln.strip())
+        per.append((tm["id"], setup_t))
+    sec_per_frame = [t / 2 for _, t in per]                 # includes Blender start-up + scene build, so it is an upper bound
+    frames = int(round(timing[-1]["end"] * 30))
+    avg = sum(sec_per_frame) / len(sec_per_frame)
+    est = avg * frames / step
+    print(f"estimate: {res[0]}x{res[1]}, {samples} samples, every {step} frame(s): {frames // step} frames x ~{avg:.1f} s "
+          f"= ~{est / 60:.0f} min (+ ~2 min audio/encode)")
+    json.dump({"res": res, "samples": samples, "frames": frames, "sec_per_frame": sec_per_frame, "minutes": round(est / 60, 1)},
+              open(os.path.join(out, "estimate.json"), "w"))
 
 
 def main():
@@ -240,23 +381,35 @@ def main():
     ap.add_argument("--voice", default=os.environ.get("SHORTS_VOICE", "piper"))
     ap.add_argument("--speaker", type=int, default=int(os.environ.get("SHORTS_SPEAKER", 0)))
     ap.add_argument("--only-shot")
+    ap.add_argument("--res", help="render size WxH, e.g. 720x1280 (final mode)")
+    ap.add_argument("--samples", type=int)
+    ap.add_argument("--step", type=int)
+    ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--clip")
+    ap.add_argument("--estimate", action="store_true")
     a = ap.parse_args()
     project = os.path.abspath(a.project)
     slug = os.path.basename(project.rstrip("/\\"))
     out = os.path.join(ROOT, "out", slug)
     os.makedirs(out, exist_ok=True)
     cfg = validate(project)
+    a.cfg, a.timing_path = cfg, os.path.join(out, "timing.json")
     if a.from_stage in ("voice",):                    # keep voice/takes: content-hash cached, and paid voices cost requests
         for f in ("voice.wav", "lines.json", "engine.txt"):
             if os.path.exists(os.path.join(out, "voice", f)):
                 os.remove(os.path.join(out, "voice", f))
-    do_voice(project, out, a)
+    do_voice(project, out, a, cfg)
     timing = do_timing(cfg, out)
+    if a.estimate:
+        do_estimate(project, cfg, timing, out, a)
+        return
     do_render(project, cfg, timing, out, a)
     if a.only_shot:
         return
     do_audio(cfg, timing, out)
     mp4 = do_assemble(project, cfg, timing, out, a)
+    if mp4 is None:
+        return
     ok = do_verify(mp4, a)
     print(f"\nDONE: {mp4}" + ("" if ok else "   (format check flagged - see above)"))
 

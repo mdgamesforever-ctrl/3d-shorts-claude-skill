@@ -68,7 +68,21 @@ def rise(dur=0.9, seed=3):
     return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
 
 
-KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise}
+def pop(dur=0.32, seed=4):
+    """One clean popcorn 'pop': a bright, very short burst (band-limited noise, 1.2-7 kHz, ~6 ms) on a hollow body tone
+    that drops 620 -> 300 Hz in 60 ms.  Smooth 1.5 ms onset and an exponential tail to true zero: no click, no crackle."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 300 + 320 * np.exp(-t * 45)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.0015, 0.045)
+    burst = _bp(_rng(seed).standard_normal(n).astype(np.float32), 1200, 7000) * _env(n, 0.0008, 0.006) * 0.9
+    low = np.sin(2 * np.pi * 110 * t) * _env(n, 0.002, 0.03) * 0.35
+    out = body + burst + low
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.04 * SR))          # last 40 ms fade to silence
+    return (out / (np.abs(out).max() + 1e-9) * 0.9).astype(np.float32)
+
+
+KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop}
 
 
 def place(events, total_seconds):

@@ -46,9 +46,23 @@ class Timeline:
         return self._cache[1]
 
 
-def frame_at(tl, ov, t):
+def frame_at(tl, ov, t, first=None):
     i, shot, tin, path, anchors = tl.at(t)
-    return ov.compose(tl.base(path), t, shot, tin, anchors, first_shot=(i == 0))
+    return ov.compose(tl.base(path), t, shot, tin, anchors, first_shot=(i == 0) if first is None else first)
+
+
+def grid(paths, out_jpg, cols=4, thumb_w=270):
+    """Lay out still images in a labelled grid."""
+    from PIL import ImageDraw
+    ims = [Image.open(p).convert("RGB") for p in paths]
+    th = int(thumb_w * ims[0].height / ims[0].width)
+    rows = (len(ims) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * thumb_w, rows * th), (10, 10, 10))
+    for n, (p, im) in enumerate(zip(paths, ims)):
+        im = im.resize((thumb_w, th), Image.LANCZOS)
+        ImageDraw.Draw(im).text((8, 6), os.path.splitext(os.path.basename(p))[0], fill=(255, 255, 255))
+        sheet.paste(im, ((n % cols) * thumb_w, (n // cols) * th))
+    sheet.save(out_jpg, quality=90)
 
 
 def contact_sheet(tl, ov, out_jpg, cols=5, thumb_w=270):
@@ -68,15 +82,18 @@ def contact_sheet(tl, ov, out_jpg, cols=5, thumb_w=270):
     sheet.save(out_jpg, quality=88)
 
 
-def encode(tl, ov, total_seconds, audio_wav, out_mp4, draft=False):
+def encode(tl, ov, total_seconds, audio_wav, out_mp4, draft=False, t_offset=0.0, first_id=None):
+    """t_offset > 0 encodes a window starting there (video and audio), e.g. a short clip around one moment."""
     n = int(round(total_seconds * FPS))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{tl.W}x{tl.H}", "-r", str(FPS), "-i", "-",
-           "-i", audio_wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast" if draft else "medium",
+           "-ss", f"{t_offset:.3f}", "-i", audio_wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast" if draft else "medium",
            "-crf", "24" if draft else "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total_seconds:.3f}",
            "-movflags", "+faststart", out_mp4]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n):
-        p.stdin.write(frame_at(tl, ov, i / FPS).tobytes())
+        t = t_offset + i / FPS
+        first = None if first_id is None else (tl.at(t)[1]["id"] == first_id)
+        p.stdin.write(frame_at(tl, ov, t, first=first).tobytes())
         if i % 150 == 0:
             print(f"  encode {i}/{n}", flush=True)
     p.stdin.close()

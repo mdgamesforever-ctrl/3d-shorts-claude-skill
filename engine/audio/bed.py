@@ -20,7 +20,8 @@ def _note(f, dur, kind="pad"):
     return (w * np.exp(-t * 7) * np.minimum(1, t / 0.004)).astype(np.float32)
 
 
-def make_bed(duration, bpm=92, seed=7):
+def make_bed(duration, bpm=92, seed=7, style="full", fade_out=1.6):
+    """style "full" = pad + low pulse + plucks (default); "pad" = the soft chord pad only (calm, nothing percussive)."""
     rng = np.random.default_rng(seed)
     n = int(duration * SR)
     out = np.zeros(n + 2 * SR, np.float32)
@@ -35,6 +36,8 @@ def make_bed(duration, bpm=92, seed=7):
             i = int(t0 * SR)
             if i < len(out):
                 out[i:i + len(w)] += w[: len(out) - i]
+        if style == "pad":
+            continue
         for q in range(4):                                       # soft low pulse on every beat
             i = int((t0 + q * beat) * SR)
             nn = int(0.25 * SR)
@@ -51,7 +54,7 @@ def make_bed(duration, bpm=92, seed=7):
                     out[i:i + len(w)] += w
     out = out[:n]
     out = sosfilt(butter(2, 3800, btype="low", fs=SR, output="sos"), out).astype(np.float32)
-    fade_in, fade_out = int(1.0 * SR), int(1.6 * SR)
+    fade_in, fo = int(1.0 * SR), int(fade_out * SR)
     out[:fade_in] *= np.linspace(0, 1, fade_in)
-    out[-fade_out:] *= np.linspace(1, 0, fade_out)
+    out[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2          # smooth (equal-power) fade to exact zero
     return out / (np.abs(out).max() + 1e-9) * 0.9

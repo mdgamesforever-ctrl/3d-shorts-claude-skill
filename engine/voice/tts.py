@@ -298,6 +298,7 @@ def main():
     ap.add_argument("--speaker", type=int, default=int(os.environ.get("SHORTS_SPEAKER", DEFAULT_SPEAKER)))
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--audition", action="store_true")
+    ap.add_argument("--tail", type=float, default=TAIL, help="silence after the last line (room for the music to fade out)")
     ap.add_argument("--style", default=None, help="gemini delivery notes (default: <project>/voice_style.txt)")
     a = ap.parse_args()
     os.makedirs(os.path.join(a.outdir, "takes"), exist_ok=True)
@@ -324,7 +325,7 @@ def main():
             meta.append({"id": i, "text": text, "start": round(t + pad_in, 3), "end": round(t + len(w) / RATE - pad_out, 3)})
             chunks.append(w)
             t += len(w) / RATE
-            gap = gaps[i] if i < len(lines) - 1 else TAIL
+            gap = gaps[i] if i < len(lines) - 1 else a.tail
             chunks.append(np.zeros(int(gap * RATE), np.float32))
             t += gap
     for i, text in enumerate(lines if a.engine != "gemini" else []):
@@ -332,7 +333,7 @@ def main():
         meta.append({"id": i, "text": text, "start": round(t, 3), "end": round(t + len(w) / RATE, 3)})
         chunks.append(w)
         t += len(w) / RATE
-        gap = GAP if i < len(lines) - 1 else TAIL
+        gap = GAP if i < len(lines) - 1 else a.tail
         chunks.append(np.zeros(int(gap * RATE), np.float32))
         t += gap
     voice = np.concatenate(chunks)

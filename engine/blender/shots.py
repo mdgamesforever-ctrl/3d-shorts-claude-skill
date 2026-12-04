@@ -1,7 +1,13 @@
 """Render one shot of a project to PNG frames + meta.json (runs INSIDE Blender; make_short.py calls it).
 
   blender -b --factory-startup -P shots.py -- --project projects/<slug> --shot s01 --outdir out/<slug>/frames/s01 \
-          --seconds 4.2 [--t0 0.0] [--draft] [--samples N] [--step N]
+          --seconds 4.2 [--t0 0.0] [--draft] [--samples N] [--step N] [--res 720x1280] [--range K0:K1]
+
+--range renders only frame indices K0 <= k < K1 of the shot (stills and short clips); meta.json then lists only those.
+A hero may animate: if its dict has "animate", shots.py calls hero["animate"](s, t) before every frame (s = shot progress
+0..1, t = seconds since the start of the Short); it must be a pure function of (s, t) - it moves objects, rewrites mesh
+vertices, changes materials.  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
+camera "track": "<part>" makes the camera follow that part as it moves (track_amount 0..1, default 1).
 
 Reads <project>/shots.json (see WORKFLOW.md for the schema).  Per frame it writes f_<k>.png (k = frame index inside the
 shot at 30 fps) and finally meta.json with the projected pixel position of every label anchor for the overlay stage.
@@ -18,7 +24,8 @@ import studio as S
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = {"project": None, "shot": None, "outdir": None, "seconds": 4.0, "t0": 0.0, "draft": False, "samples": None, "step": None}
+    a = {"project": None, "shot": None, "outdir": None, "seconds": 4.0, "t0": 0.0, "draft": False, "samples": None, "step": None,
+         "res": None, "range": None}
     i = 0
     while i < len(argv):
         k = argv[i].lstrip("-")
@@ -68,9 +75,17 @@ def main():
     step = int(a["step"] or (3 if a["draft"] else 1))
     samples = int(a["samples"] or (8 if a["draft"] else 32))
     res = (540, 960) if a["draft"] else (1080, 1920)
+    if a["res"]:
+        res = tuple(int(v) for v in str(a["res"]).lower().split("x"))
+    k_lo, k_hi = 0, n
+    if a["range"]:
+        k_lo, k_hi = (int(v) for v in str(a["range"]).split(":"))
 
     hero = load_hero(cfg["hero"], project, shot.get("hero_args"))
     all_objs = [o for v in hero["parts"].values() for o in v]
+    anim = hero.get("animate")
+    if anim:
+        anim(0.0, float(a["t0"]))
     P = S.hero_points(all_objs)
     floor_z = float(P[:, 2].min()) - 0.08
     cam = shot.get("camera", {})
@@ -132,8 +147,10 @@ def main():
     set_explode(1.0)
     extra = flow_objs or None
     orbit = float(cam.get("orbit", 18))
+    fpts = np.array(hero["frame_points"], dtype=float) if hero.get("frame_points") is not None else None
     fits = [S.frame_hero(all_objs if reveal != "explode" else body, az0 + orbit * d, el0, extra=extra,
-                         target_w=float(cam.get("width", 0.86))) for d in (-0.5, 0.5)]
+                         target_w=float(cam.get("width", 0.86)), points=fpts, push=float(cam.get("push", 0.08)),
+                         vcenter=float(cam.get("vcenter", 0.54))) for d in (-0.5, 0.5)]
     fit = max(fits, key=lambda f: f["distance"])
     set_explode(0.0)
 
@@ -165,13 +182,25 @@ def main():
         else:
             focus = tuple(f)
 
+    track = cam.get("track")
+    track_amt = float(cam.get("track_amount", 1.0))
+
+    def part_centre(nm):
+        Pp = S.hero_points(objs_of(hero, [nm]), 800)
+        return (Pp.min(0) + Pp.max(0)) / 2
+
+    c_fit = part_centre(track) if track else None
     sc = bpy.context.scene
     frames_meta = []
     t_start = time.time()
     spin_items = [(objs_of(hero, [nm]), rps) for nm, rps in hero["spin"].items() if nm not in hero["shell"] or reveal not in ("cutaway",)]
     for k in range(0, n, step):
+        if not (k_lo <= k < k_hi):
+            continue
         s = k / (n - 1)
         t = float(a["t0"]) + k / fps
+        if anim:
+            anim(s, t)
         for objs, rps in spin_items:
             for o in objs:
                 o.rotation_euler.x = math.radians(rps * 360.0 * t)
@@ -180,7 +209,11 @@ def main():
             g = S.smooth01(max(0.0, (s - fo["delay"]) / 0.55))
             fo.data.bevel_factor_end = max(0.001, g)
             fo.hide_render = g <= 0.002
-        S.place_camera(fit, az0, el0, orbit_deg=orbit, push=float(cam.get("push", 0.08)), focus=focus,
+        fit_k = fit
+        if track:
+            off = (part_centre(track) - c_fit) * track_amt
+            fit_k = dict(fit, target=tuple(np.array(fit["target"]) + off))
+        S.place_camera(fit_k, az0, el0, orbit_deg=orbit, push=float(cam.get("push", 0.08)), focus=focus,
                        focus_amount=float(cam.get("focus_amount", 0.55)), s=s)
         frames_meta.append({"k": k, "anchors": S.project_points(anchor_points())})
         out = os.path.join(a["outdir"], f"f_{k:05d}.png")
