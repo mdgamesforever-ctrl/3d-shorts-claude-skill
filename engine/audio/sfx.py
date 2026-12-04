@@ -82,14 +82,107 @@ def pop(dur=0.32, seed=4):
     return (out / (np.abs(out).max() + 1e-9) * 0.9).astype(np.float32)
 
 
-KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop}
+def _fade(x, attack, release):
+    """Raised-cosine attack and release (seconds) so a sustained sound never starts or stops with a step."""
+    n = len(x)
+    a, r = min(n // 2, int(attack * SR)), min(n // 2, int(release * SR))
+    if a > 0:
+        x[:a] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, a))).astype(np.float32)
+    if r > 0:
+        x[-r:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, r))).astype(np.float32)
+    return x
+
+
+def _wobble(n, rng, rate=3.0, depth=0.25):
+    """Slow random amplitude movement (a real stream is never perfectly steady)."""
+    k = max(4, int(n / SR * rate) + 4)
+    pts = rng.standard_normal(k)
+    env = np.interp(np.linspace(0, k - 1, n), np.arange(k), pts)
+    env = np.convolve(env, np.hanning(2049) / np.hanning(2049).sum(), mode="same") if n > 4096 else env
+    return (1.0 + depth * env / (np.abs(env).max() + 1e-9)).astype(np.float32)
+
+
+def flow(dur=2.0, seed=11, attack=0.12, release=0.06):
+    """Fuel rushing through a metal nozzle: broadband liquid noise, weighted to 150-2500 Hz with two soft pipe resonances,
+    slow random swell.  Measured against a reference of running water: no tonal whine, no hiss above 6 kHz."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    w = rng.standard_normal(n).astype(np.float32)
+    body = _bp(w, 150, 2500)
+    res = 0.35 * _bp(w, 520, 640) + 0.25 * _bp(w, 1100, 1300)
+    low = 0.5 * sosfilt(butter(2, 220, btype="low", fs=SR, output="sos"), w).astype(np.float32)
+    out = (body + res + low) * _wobble(n, rng, 4.0, 0.22)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def hiss(dur=2.0, seed=12, attack=0.15, release=0.04):
+    """Air drawn through a tiny hole: soft band-limited noise 2.5-8 kHz with a faint narrow whistle near 5.4 kHz."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    w = rng.standard_normal(n).astype(np.float32)
+    out = _bp(w, 2500, 8000) + 0.6 * _bp(w, 5250, 5550)
+    out = out * _wobble(n, rng, 5.0, 0.18)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
+
+
+def gurgle(dur=2.0, seed=13, rate=22.0, attack=0.2, release=0.2):
+    """Fuel splashing into a tank: individual bubbles (Minnaert resonances 350-1500 Hz, each a short sine that rises in
+    pitch as it decays, the way a real bubble rings) at random times, over a soft low splash rumble."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    out = np.zeros(n + SR // 4, np.float32)
+    k = rng.poisson(rate * dur)
+    for _ in range(k):
+        i = int(rng.uniform(0, n))
+        f0 = rng.uniform(350, 1500)
+        tau = rng.uniform(0.012, 0.045)
+        m = int(tau * 5 * SR)
+        tt = np.arange(m) / SR
+        f = f0 * (1 + 0.9 * tt / (tau * 5))
+        b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / tau) * np.minimum(1, tt / 0.0015)
+        out[i:i + m] += (b * rng.uniform(0.3, 1.0)).astype(np.float32)[: len(out) - i]
+    out = out[:n]
+    w = rng.standard_normal(n).astype(np.float32)
+    out += 0.35 * sosfilt(butter(2, [80, 600], btype="band", fs=SR, output="sos"), w).astype(np.float32) * _wobble(n, rng, 3.0, 0.4)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def click(dur=0.16, seed=14):
+    """One sharp metallic latch click: a 1 ms bright contact transient plus the short inharmonic ring of small steel
+    parts (modes 1.9-8.2 kHz, 15-55 ms) and a 20 ms low knock of the aluminium body.  Decays to true zero."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    tr = _bp(rng.standard_normal(n).astype(np.float32), 2000, 12000) * _env(n, 0.0002, 0.0012)
+    ring = np.zeros(n, np.float32)
+    for f, d, a in ((1930, 0.040, 0.5), (3270, 0.055, 0.7), (4590, 0.030, 0.45), (6260, 0.022, 0.35), (8180, 0.015, 0.25)):
+        ring += (a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * np.exp(-t / d)).astype(np.float32)
+    ring *= np.minimum(1.0, t / 0.0004).astype(np.float32)
+    knock = (np.sin(2 * np.pi * 210 * t) * _env(n, 0.0008, 0.02) * 0.6).astype(np.float32)
+    out = 1.2 * tr + 0.55 * ring + knock
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.03 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
+
+
+KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop,
+         "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click}
+SUSTAINED = ("flow", "hiss", "gurgle")
 
 
 def place(events, total_seconds):
-    """events: [(time_s, kind, gain_db)] -> one mono track of total_seconds."""
+    """events: [(time_s, kind, gain_db[, dur_s])] -> one mono track of total_seconds.  Sustained kinds (flow, hiss,
+    gurgle) take a duration; each event gets its own random seed so repeats never sound identical."""
     out = np.zeros(int(total_seconds * SR) + SR, np.float32)
-    for t, kind, gdb in events:
-        w = KINDS[kind]() * (10 ** (gdb / 20))
+    for k_, e in enumerate(events):
+        t, kind, gdb = e[0], e[1], e[2]
+        if kind in SUSTAINED:
+            w = KINDS[kind](dur=float(e[3]) if len(e) > 3 else 2.0, seed=100 + k_)
+        else:
+            w = KINDS[kind]()
+        w = w * (10 ** (gdb / 20))
         i = int(t * SR)
         j = min(len(out), i + len(w))
         if i < len(out):

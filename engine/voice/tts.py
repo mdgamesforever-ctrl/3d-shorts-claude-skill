@@ -299,6 +299,7 @@ def main():
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--audition", action="store_true")
     ap.add_argument("--tail", type=float, default=TAIL, help="silence after the last line (room for the music to fade out)")
+    ap.add_argument("--lead", type=float, default=LEAD, help="silence before the first line (0 = the voice starts on frame 0)")
     ap.add_argument("--style", default=None, help="gemini delivery notes (default: <project>/voice_style.txt)")
     a = ap.parse_args()
     os.makedirs(os.path.join(a.outdir, "takes"), exist_ok=True)
@@ -312,7 +313,7 @@ def main():
     lines = read_lines(a.script)
     if not lines:
         sys.exit("script.txt has no lines")
-    chunks, meta, t = [np.zeros(int(LEAD * RATE), np.float32)], [], LEAD
+    chunks, meta, t = [np.zeros(int(a.lead * RATE), np.float32)], [], a.lead
     if a.engine == "gemini":
         style = a.style
         sp = os.path.join(os.path.dirname(os.path.abspath(a.script)), "voice_style.txt")

@@ -386,6 +386,43 @@ def build_studio(aspect="9:16", res=None, samples=32, floor_z=-1.25, az_deg=35, 
     return {"camera": cam, "collection": coll}
 
 
+def use_cycles(samples, denoise=True, bounces=None, threshold=0.02):
+    """Switch the studio to Cycles (CPU): real refraction for liquids and glass, OpenImageDenoise for low sample counts.
+    Same world, lights, colour management and compositor glow as the EEVEE look."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    cy = sc.cycles
+    cy.device = "CPU"
+    cy.samples = int(samples)
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = float(threshold)
+    cy.use_denoising = bool(denoise)
+    try:
+        cy.denoiser = "OPENIMAGEDENOISE"
+        cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        cy.denoising_prefilter = "ACCURATE"
+    except Exception:
+        pass
+    b = dict(max=12, diffuse=2, glossy=4, transmission=12, transparent=8, volume=0)
+    b.update(bounces or {})
+    cy.max_bounces = b["max"]
+    cy.diffuse_bounces = b["diffuse"]
+    cy.glossy_bounces = b["glossy"]
+    cy.transmission_bounces = b["transmission"]
+    cy.transparent_max_bounces = b["transparent"]
+    cy.volume_bounces = b["volume"]
+    cy.caustics_reflective = False
+    cy.caustics_refractive = False
+    cy.blur_glossy = 1.0
+    cy.sample_clamp_indirect = 6.0
+    try:
+        sc.render.threads_mode = "AUTO"
+        cy.tile_size = 2048
+    except Exception:
+        pass
+    sc.render.film_transparent = False
+
+
 # ------------------------------------------------------------------ camera
 def _project_fit(cam, f, W, H, P, tgt, dirv, dist):
     cam.location = tgt + dirv * dist
@@ -400,7 +437,7 @@ CAPTION_TOP = 0.35         # captions live at 66-80% of the height from the top 
 
 
 def frame_hero(objs, az_deg, el_deg, extra=None, target_w=0.86, cap_w=0.94, vcenter=0.54, points=None, push=0.0,
-               v_floor=CAPTION_TOP, v_top=0.91):
+               v_floor=CAPTION_TOP, v_top=0.91, lens=60.0):
     """Compute camera distance + lens shift so the hero is `target_w` of the frame width (flow lines `extra` stay inside
     `cap_w`), centred at `vcenter` of the frame height from the bottom (keeps clear of caption / platform UI).
     The hero's height (after the shot's `push`) is also kept between `v_floor` and `v_top` (fractions from the bottom),
@@ -409,7 +446,7 @@ def frame_hero(objs, az_deg, el_deg, extra=None, target_w=0.86, cap_w=0.94, vcen
     sc = bpy.context.scene
     bpy.context.view_layer.update()
     cam = sc.camera
-    cam.data.lens = 60
+    cam.data.lens = lens
     cam.data.shift_x = cam.data.shift_y = 0
     P = hero_points(objs) if points is None else np.asarray(points, dtype=float)
     Pe = P if not extra else np.concatenate([P, hero_points(extra)])

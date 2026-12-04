@@ -23,7 +23,7 @@ from common import ROOT, find_blender, blender_version, venv_python, MIN_BLENDER
 STAGES = ["validate", "voice", "timing", "render", "audio", "assemble", "verify"]
 REVEALS = ("none", "cutaway", "xray", "explode")
 FLOW_COLORS = ("air", "heat", "fuel", "electric")
-LEN_MIN, LEN_MAX = 15, 90          # seconds; the script decides the length, this only flags extremes
+LEN_MIN, LEN_MAX = 15, 179         # seconds (up to 2:59); the script decides the length, this only flags extremes
 
 
 def die(msg, hint=None):
@@ -59,15 +59,34 @@ def validate(project):
     if not shots:
         err.append('"shots" is empty')
     nlines = len([l for l in open(script, encoding="utf-8").read().splitlines() if l.strip() and not l.strip().startswith("#")])
-    ids, expect = set(), 0
-    for s in shots:
+    ids, expect, frac_end = set(), 0, None
+    for i, s in enumerate(shots):
         sid = s.get("id", "?")
         if sid in ids:
             err.append(f"duplicate shot id {sid}")
         ids.add(sid)
         if s.get("reveal", "none") not in REVEALS:
             err.append(f"{sid}: reveal must be one of {REVEALS}")
+        if s.get("flash"):                                  # flash-forward: fixed length, plays over the start of line 0
+            if i != 0 or not float(s.get("seconds", 0)) > 0:
+                err.append(f'{sid}: a "flash" shot must be the first shot and give "seconds"')
+            continue
         ls = s.get("lines")
+        fr = s.get("frac")                                  # [f0, f1]: this shot covers that part of ONE line
+        if fr is not None:
+            ok = ls and len(ls) == 1 and 0 <= fr[0] < fr[1] <= 1
+            if ok and frac_end is not None and frac_end[0] == ls[0]:
+                ok = abs(fr[0] - frac_end[1]) < 1e-6
+            elif ok:
+                ok = ls[0] == expect and fr[0] == 0
+            if not ok:
+                err.append(f"{sid}: frac {fr} must split one line into consecutive parts starting at 0 (line {ls})")
+            frac_end = (ls[0], fr[1]) if fr[1] < 1 else None
+            expect = ls[0] + 1 if ok else expect
+            continue
+        if frac_end is not None:
+            err.append(f"{sid}: line {frac_end[0]} is split with frac but its last part does not end at 1")
+            frac_end = None
         if not ls or ls != list(range(ls[0], ls[0] + len(ls))) or ls[0] != expect:
             err.append(f"{sid}: lines must be consecutive and continue from line {expect} (got {ls})")
         else:
@@ -92,9 +111,10 @@ def validate(project):
 def sound_cfg(cfg):
     """shots.json "sound" (all optional): {"cut_whoosh": true, "reveal_fx": true, "label_ticks": true,
     "events": [{"shot": "s08", "t": 0.1, "kind": "pop", "gain": 0}], "music": "full"|"pad", "music_under_db": 17,
-    "fade_out": 1.6, "sfx_peak_db": -9, "tail": 0.9}"""
+    "fade_out": 1.6, "sfx_peak_db": -9, "tail": 0.9, "lead": 0.45, "end_fade": 0.4}
+    events may use "at" (seconds into the Short) instead of "shot" + "t", and "dur" for sustained sounds (flow, hiss, gurgle)."""
     d = {"cut_whoosh": True, "reveal_fx": True, "label_ticks": True, "events": [], "music": "full", "music_under_db": 17.0,
-         "fade_out": 1.6, "sfx_peak_db": -9.0, "tail": 0.9}
+         "fade_out": 1.6, "sfx_peak_db": -9.0, "tail": 0.9, "lead": 0.45}
     d.update(cfg.get("sound", {}))
     return d
 
@@ -103,14 +123,14 @@ def do_voice(project, out, a, cfg):
     vdir = os.path.join(out, "voice")
     script = os.path.join(project, "script.txt")
     marker = os.path.join(vdir, "engine.txt")
-    tail = float(sound_cfg(cfg)["tail"])
-    sig = f"{a.voice}|{a.speaker}|{tail}"
+    tail, lead = float(sound_cfg(cfg)["tail"]), float(sound_cfg(cfg)["lead"])
+    sig = f"{a.voice}|{a.speaker}|{tail}|{lead}"
     same = os.path.exists(marker) and open(marker).read() == sig
     if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt")):
         print("voice: up to date")
         return
     cmd = [venv_python(), os.path.join(HERE, "voice", "tts.py"), script, vdir, "--engine", a.voice, "--speaker", str(a.speaker),
-           "--tail", str(tail)]
+           "--tail", str(tail), "--lead", str(lead)]
     if subprocess.run(cmd).returncode != 0:
         die("voice synthesis failed", "voice / Piper section")
     open(marker, "w").write(sig)
@@ -122,7 +142,16 @@ def do_timing(cfg, out):
     timing, t = [], 0.0
     for i, s in enumerate(cfg["shots"]):
         last = i == len(cfg["shots"]) - 1
-        end = total if last else round((lines[s["lines"][-1]]["end"] + lines[s["lines"][-1] + 1]["start"]) / 2, 3)
+        fr = s.get("frac")
+        if s.get("flash"):
+            end = round(float(s["seconds"]), 3)
+        elif last:
+            end = total
+        elif fr and fr[1] < 1:
+            ln = lines[s["lines"][0]]
+            end = round(ln["start"] + fr[1] * (ln["end"] - ln["start"]), 3)
+        else:
+            end = round((lines[s["lines"][-1]]["end"] + lines[s["lines"][-1] + 1]["start"]) / 2, 3)
         timing.append({"id": s["id"], "start": round(t, 3), "end": end, "seconds": round(end - t, 3)})
         t = end
     json.dump({"total": total, "shots": timing, "lines": lines}, open(os.path.join(out, "timing.json"), "w"), indent=1)
@@ -172,7 +201,8 @@ def shot_ranges(a, timing):
         r = {}
         for tm in timing:
             n = max(2, int(round(tm["seconds"] * fps)))
-            line_end = tj["lines"][shots[tm["id"]]["lines"][-1]]["end"]
+            ls_ = shots[tm["id"]].get("lines") or [0]
+            line_end = max(tm["end"], tm["start"] + 0.5) if shots[tm["id"]].get("flash") or shots[tm["id"]].get("frac") else tj["lines"][ls_[-1]]["end"]
             t = min(tm["start"] + 0.7 * tm["seconds"], line_end - 0.3)
             c = next((c for c in chunks if c[0] <= t < c[1]), None)
             if c and t - c[0] < 0.15:
@@ -295,7 +325,8 @@ def build_events(cfg, timing):
             ev.append([t0 + float(lb.get("t", 0.7 + 0.45 * k)), "tick", -8])
     starts = {tm["id"]: tm["start"] for tm in timing}
     for e in snd["events"]:                                  # explicit events, timed relative to a shot
-        ev.append([starts.get(e.get("shot"), 0.0) + float(e.get("t", 0.0)), e.get("kind", "pop"), float(e.get("gain", 0))])
+        t_ev = float(e["at"]) if "at" in e else starts.get(e.get("shot"), 0.0) + float(e.get("t", 0.0))
+        ev.append([t_ev, e.get("kind", "pop"), float(e.get("gain", 0))] + ([float(e["dur"])] if "dur" in e else []))
     return sorted(ev)
 
 
@@ -305,7 +336,8 @@ def do_audio(cfg, timing, out):
     mixp = os.path.join(out, "mix.wav")
     ev = build_events(cfg, timing)
     snd = sound_cfg(cfg)
-    opts = dict(music_style=snd["music"], music_under_db=snd["music_under_db"], fade_out=snd["fade_out"], sfx_peak_db=snd["sfx_peak_db"])
+    opts = dict(music_style=snd["music"], music_under_db=snd["music_under_db"], fade_out=snd["fade_out"], sfx_peak_db=snd["sfx_peak_db"],
+                end_fade=snd.get("end_fade", 0.4), sfx_under_db=snd.get("sfx_under_db"))
     sig = hashlib.sha1((json.dumps(ev) + json.dumps(opts, sort_keys=True) + str(os.path.getmtime(voice))).encode()).hexdigest()
     sp = mixp + ".sig"
     if os.path.exists(mixp) and os.path.exists(sp) and open(sp).read() == sig:

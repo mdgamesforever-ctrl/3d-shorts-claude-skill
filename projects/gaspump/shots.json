@@ -1,0 +1,1200 @@
+{
+ "title": "How a gas pump knows your tank is full",
+ "hero": {
+  "script": "hero.py"
+ },
+ "render": {
+  "engine": "cycles",
+  "denoise": true,
+  "adaptive": 0.05,
+  "persistent": true
+ },
+ "caption_y": 0.65,
+ "caption_snap": true,
+ "title_card": false,
+ "label_px": 58,
+ "label_right": 0.85,
+ "sound": {
+  "cut_whoosh": false,
+  "reveal_fx": false,
+  "label_ticks": false,
+  "events": [
+   {
+    "at": 0.0,
+    "kind": "flow",
+    "gain": -6,
+    "dur": 0.74
+   },
+   {
+    "at": 0.0,
+    "kind": "hiss",
+    "gain": -14,
+    "dur": 0.22
+   },
+   {
+    "at": 0.0,
+    "kind": "gurgle",
+    "gain": -9,
+    "dur": 0.94
+   },
+   {
+    "at": 24.34,
+    "kind": "flow",
+    "gain": -6,
+    "dur": 42.97
+   },
+   {
+    "at": 39.54,
+    "kind": "hiss",
+    "gain": -14,
+    "dur": 9.932
+   },
+   {
+    "at": 26.021,
+    "kind": "gurgle",
+    "gain": -9,
+    "dur": 42.889
+   },
+   {
+    "at": 67.31,
+    "kind": "click",
+    "gain": 0
+   },
+   {
+    "at": 77.892,
+    "kind": "flow",
+    "gain": -7,
+    "dur": 3.23
+   },
+   {
+    "at": 77.992,
+    "kind": "hiss",
+    "gain": -15,
+    "dur": 3.13
+   },
+   {
+    "at": 78.242,
+    "kind": "gurgle",
+    "gain": -10,
+    "dur": 2.88
+   }
+  ],
+  "music": "full",
+  "music_under_db": 17,
+  "sfx_under_db": 9,
+  "sfx_peak_db": -6,
+  "fade_out": 1.2,
+  "lead": 0.0,
+  "tail": 0.05,
+  "end_fade": 0.03
+ },
+ "shots": [
+  {
+   "id": "ff",
+   "lines": [],
+   "reveal": "none",
+   "hero_args": {
+    "view": "ff",
+    "tau_offset": 81.122
+   },
+   "flash": true,
+   "seconds": 1.0,
+   "camera": {
+    "az": 64,
+    "el": 14,
+    "orbit": 0,
+    "push": 0.32,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92,
+    "focus": [
+     0.9,
+     0.0,
+     -0.55
+    ],
+    "focus_amount": 0.5,
+    "fit_az": [
+     64
+    ]
+   },
+   "labels": []
+  },
+  {
+   "id": "s00",
+   "lines": [
+    0
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "all"
+   },
+   "camera": {
+    "az": 118,
+    "el": 17,
+    "orbit": 16,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Nozzle",
+     "t": 0.12,
+     "anchor": "body"
+    },
+    {
+     "text": "Tank",
+     "t": 0.92,
+     "anchor": "tank"
+    }
+   ]
+  },
+  {
+   "id": "s01a",
+   "lines": [
+    1
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "body"
+   },
+   "frac": [
+    0,
+    0.36
+   ],
+   "camera": {
+    "az": 38,
+    "el": 22,
+    "orbit": 14,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s01b",
+   "lines": [
+    1
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "body"
+   },
+   "frac": [
+    0.36,
+    0.66
+   ],
+   "camera": {
+    "az": 142,
+    "el": 6,
+    "orbit": 12,
+    "push": 0.08,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s01c",
+   "lines": [
+    1
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "nozzle"
+   },
+   "frac": [
+    0.66,
+    1
+   ],
+   "camera": {
+    "az": 92,
+    "el": 10,
+    "orbit": 10,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s02",
+   "lines": [
+    2
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "valve"
+   },
+   "camera": {
+    "az": 70,
+    "el": 8,
+    "orbit": 12,
+    "push": 0.08,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Spring",
+     "t": 0.97,
+     "part": "spring"
+    },
+    {
+     "text": "Main valve",
+     "t": 1.99,
+     "anchor": "main valve"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "lines": [
+    3
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "lever"
+   },
+   "camera": {
+    "az": 106,
+    "el": -4,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Handle",
+     "t": 1.32,
+     "anchor": "handle"
+    },
+    {
+     "text": "Plunger",
+     "t": 2.92,
+     "anchor": "plunger"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "lines": [
+    4
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "balls"
+   },
+   "camera": {
+    "az": 80,
+    "el": 20,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Metal balls",
+     "t": 0.67,
+     "anchor": "metal balls"
+    }
+   ]
+  },
+  {
+   "id": "s05a",
+   "lines": [
+    5
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "pin"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 122,
+    "el": 10,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Pin",
+     "t": 0.62,
+     "anchor": "pin"
+    }
+   ]
+  },
+  {
+   "id": "s05b",
+   "lines": [
+    5
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "balls"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 54,
+    "el": 4,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Ledge",
+     "t": 1.57,
+     "anchor": "ledge"
+    }
+   ]
+  },
+  {
+   "id": "s06a",
+   "lines": [
+    6
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "lever"
+   },
+   "frac": [
+    0,
+    0.4
+   ],
+   "camera": {
+    "az": 72,
+    "el": 12,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Pivot",
+     "t": 0.65,
+     "anchor": "pivot"
+    }
+   ]
+  },
+  {
+   "id": "s06b",
+   "lines": [
+    6
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "body"
+   },
+   "frac": [
+    0.4,
+    1
+   ],
+   "camera": {
+    "az": 100,
+    "el": 18,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s07a",
+   "lines": [
+    7
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "venturi"
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "camera": {
+    "az": 60,
+    "el": 8,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s07b",
+   "lines": [
+    7
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "throat"
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "camera": {
+    "az": 116,
+    "el": 24,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Venturi",
+     "t": 1.95,
+     "anchor": "venturi"
+    }
+   ]
+  },
+  {
+   "id": "s08a",
+   "lines": [
+    8
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "chamber"
+   },
+   "frac": [
+    0,
+    0.55
+   ],
+   "camera": {
+    "az": 94,
+    "el": 30,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Chamber",
+     "t": 2.04,
+     "anchor": "chamber"
+    }
+   ]
+  },
+  {
+   "id": "s08b",
+   "lines": [
+    8
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "diaphragm"
+   },
+   "frac": [
+    0.55,
+    1
+   ],
+   "camera": {
+    "az": 58,
+    "el": 14,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Diaphragm",
+     "t": 1.32,
+     "anchor": "diaphragm"
+    }
+   ]
+  },
+  {
+   "id": "s09a",
+   "lines": [
+    9
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "chamber"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 126,
+    "el": 14,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Tube",
+     "t": 0.85,
+     "anchor": "tube_top"
+    }
+   ]
+  },
+  {
+   "id": "s09b",
+   "lines": [
+    9
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "spout"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 72,
+    "el": 6,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Spout",
+     "t": 1.41,
+     "anchor": "spout_mid"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    10
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "tip"
+   },
+   "camera": {
+    "az": 96,
+    "el": 12,
+    "orbit": 12,
+    "push": 0.08,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Hole",
+     "t": 1.42,
+     "anchor": "hole"
+    }
+   ]
+  },
+  {
+   "id": "s11a",
+   "lines": [
+    11
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "tip"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 50,
+    "el": 20,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Air",
+     "t": 0.29,
+     "anchor": "air"
+    }
+   ]
+  },
+  {
+   "id": "s11b",
+   "lines": [
+    11
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "chamber"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 136,
+    "el": 4,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s12",
+   "lines": [
+    12
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "tank"
+   },
+   "camera": {
+    "az": 80,
+    "el": 22,
+    "orbit": 14,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Tank",
+     "t": 2.46,
+     "anchor": "tank"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "lines": [
+    13
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "tipwide"
+   },
+   "camera": {
+    "az": 100,
+    "el": 8,
+    "orbit": 10,
+    "push": 0.1,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Hole",
+     "t": 1.33,
+     "anchor": "hole"
+    }
+   ]
+  },
+  {
+   "id": "s14a",
+   "lines": [
+    14
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "tipwide"
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "camera": {
+    "az": 74,
+    "el": 16,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s14b",
+   "lines": [
+    14
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "chamber"
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "camera": {
+    "az": 102,
+    "el": 24,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s15a",
+   "lines": [
+    15
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "diaphragm"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 72,
+    "el": 20,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Diaphragm",
+     "t": 1.01,
+     "anchor": "diaphragm"
+    }
+   ]
+  },
+  {
+   "id": "s15b",
+   "lines": [
+    15
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "pin"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 110,
+    "el": 8,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Pin",
+     "t": 1.28,
+     "anchor": "pin"
+    }
+   ]
+  },
+  {
+   "id": "s16a",
+   "lines": [
+    16
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "pin"
+   },
+   "frac": [
+    0,
+    0.42
+   ],
+   "camera": {
+    "az": 60,
+    "el": 4,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Thinner at one spot",
+     "t": 0.97,
+     "anchor": "thin spot"
+    }
+   ]
+  },
+  {
+   "id": "s16b",
+   "lines": [
+    16
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "balls"
+   },
+   "frac": [
+    0.42,
+    1
+   ],
+   "camera": {
+    "az": 126,
+    "el": 18,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Balls",
+     "t": 1.37,
+     "anchor": "metal balls"
+    }
+   ]
+  },
+  {
+   "id": "s17a",
+   "lines": [
+    17
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "latch"
+   },
+   "frac": [
+    0,
+    0.52
+   ],
+   "camera": {
+    "az": 80,
+    "el": 6,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Plunger",
+     "t": 0.56,
+     "anchor": "plunger"
+    }
+   ]
+  },
+  {
+   "id": "s17b",
+   "lines": [
+    17
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "lever"
+   },
+   "frac": [
+    0.52,
+    1
+   ],
+   "camera": {
+    "az": 122,
+    "el": 10,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Pivot",
+     "t": 1.32,
+     "anchor": "pivot"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "lines": [
+    18
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "valve"
+   },
+   "camera": {
+    "az": 54,
+    "el": 14,
+    "orbit": 12,
+    "push": 0.07,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Spring",
+     "t": 0.57,
+     "part": "spring"
+    }
+   ]
+  },
+  {
+   "id": "s19a",
+   "lines": [
+    19
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "lever"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 94,
+    "el": -6,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Handle",
+     "t": 1.75,
+     "anchor": "handle"
+    }
+   ]
+  },
+  {
+   "id": "s19b",
+   "lines": [
+    19
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "valve"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 132,
+    "el": 10,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Valve",
+     "t": 0.99,
+     "anchor": "main valve"
+    }
+   ]
+  },
+  {
+   "id": "s20a",
+   "lines": [
+    20
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "latch"
+   },
+   "frac": [
+    0,
+    0.52
+   ],
+   "camera": {
+    "az": 60,
+    "el": 10,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Spring",
+     "t": 1.01,
+     "part": "plunger spring"
+    },
+    {
+     "text": "Plunger",
+     "t": 2.15,
+     "anchor": "plunger"
+    }
+   ]
+  },
+  {
+   "id": "s20b",
+   "lines": [
+    20
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "balls"
+   },
+   "frac": [
+    0.52,
+    1
+   ],
+   "camera": {
+    "az": 100,
+    "el": 22,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Balls",
+     "t": 1.0,
+     "anchor": "metal balls"
+    }
+   ]
+  },
+  {
+   "id": "s21a",
+   "lines": [
+    21
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "nozzle"
+   },
+   "frac": [
+    0,
+    0.3
+   ],
+   "camera": {
+    "az": 76,
+    "el": 12,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s21b",
+   "lines": [
+    21
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "neck"
+   },
+   "frac": [
+    0.3,
+    0.62
+   ],
+   "camera": {
+    "az": 104,
+    "el": 22,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Fuel",
+     "t": 1.64,
+     "anchor": "neck"
+    }
+   ]
+  },
+  {
+   "id": "s21c",
+   "lines": [
+    21
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "view": "ff"
+   },
+   "frac": [
+    0.62,
+    1
+   ],
+   "camera": {
+    "az": 48,
+    "el": 14,
+    "orbit": 32,
+    "push": 0.0,
+    "vcenter": 0.67,
+    "v_floor": 0.43,
+    "v_top": 0.92,
+    "fit_az": [
+     64
+    ]
+   },
+   "labels": [
+    {
+     "text": "Vapor system",
+     "t": 1.58,
+     "anchor": "vapor system"
+    }
+   ]
+  }
+ ]
+}

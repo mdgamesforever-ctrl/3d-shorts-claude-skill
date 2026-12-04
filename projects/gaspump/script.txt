@@ -1,0 +1,22 @@
+This nozzle can't see inside your tank. So how does it know it's full?
+No camera. No computer. Just springs, metal balls, and air. Let's cut it open.
+At rest, a spring holds the main valve shut.
+When you squeeze, the handle pivots on a part called the plunger.
+Tiny metal balls lock that plunger in place.
+A thin pin in the middle pushes the balls outward, against a ledge.
+So the pivot holds, the handle lifts the valve, and fuel rushes through.
+Just past the valve, the fuel squeezes through a narrow gap called a venturi.
+That creates suction in a small chamber, sealed by a flexible diaphragm.
+But a thin tube runs from that chamber all the way down the spout.
+It ends at this tiny hole near the tip.
+Air gets sucked in through the hole, so the suction never builds up.
+Meanwhile, fuel keeps rising inside your tank.
+Until it covers the hole.
+Now air can't get in, and the suction builds fast.
+It pulls the diaphragm up, and the diaphragm pulls the pin.
+The pin is thinner at one spot. As it slides up, the balls slip inward.
+The plunger breaks free and drops. The handle loses its pivot.
+The spring slams the valve shut. Click.
+Even if you're still squeezing, the handle can't hold the valve open.
+Let go, and another spring pushes the plunger back up. The balls lock again.
+So when it clicks, stop. Squeezing in more can spill fuel or damage your car's vapor system.

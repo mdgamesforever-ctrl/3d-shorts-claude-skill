@@ -1,8 +1,10 @@
 """2D overlay for the Short (Pillow): title card, step badge, label pills with leader lines, captions.
 
 Everything is drawn per output frame at 30 fps on top of the rendered Blender frame, so overlay changes never need a
-re-render.  Safe areas (1080x1920): captions sit at 66-80% of the height, labels stay inside the 6% side margins, nothing is
-placed in the bottom 18% (platform buttons) or the top 8%, and label pills never enter the caption band.
+re-render.  Safe areas (1080x1920, Unsealed Lab rules): captions are centred at 65% of the height and snap in (no fade),
+labels stay out of the left 5% and the right 15% (platform buttons), nothing is placed in the bottom 18% or the top 8%,
+and label pills never overlap the caption band.  shots.json may override: "caption_y" (0.65), "caption_snap" (true),
+"title_card" (false), "label_px" (58), "label_right" (0.85).
 """
 import os, math, re
 from PIL import Image, ImageDraw, ImageFont
@@ -14,7 +16,8 @@ CORAL = (232, 87, 63)
 INK = (8, 38, 40)
 WHITE = (255, 255, 255)
 MINT = (95, 242, 192)
-CAPTION_BAND = (0.635, 0.80)        # fraction of the height (from the top) reserved for captions: labels stay above it
+CAPTION_Y = 0.65                    # caption centre, fraction of the height from the top
+CAPTION_HALF = 0.055                # labels keep this far (fraction of H) from the caption centre, both sides
 _fonts = {}
 
 
@@ -82,6 +85,7 @@ class Overlay:
         self.s = W / 1080.0
         self.chunks = caption_chunks(lines)
         self.title = cfg.get("title", "")
+        self.cap_y = float(cfg.get("caption_y", CAPTION_Y))
 
     # ------------------------------------------------------------ pieces
     def _caption(self, layer, t):
@@ -90,11 +94,11 @@ class Overlay:
         if not cur:
             return
         a, b, text = cur
-        k = ease((t - a) / 0.08)                                  # tiny pop-in
+        k = 1.0 if self.cfg.get("caption_snap", True) else ease((t - a) / 0.08)      # snap in: no fade, no slide
         fnt = font(FONT_BOLD, int(88 * self.s))
         lines = wrap(d, text.upper() if self.cfg.get("caption_caps", False) else text, fnt, self.W * 0.86)
         lh = int(100 * self.s)
-        y0 = int(self.H * 0.70) - (len(lines) * lh) // 2 + int((1 - k) * 12 * self.s)
+        y0 = int(self.H * self.cap_y) - (len(lines) * lh) // 2 - int(12 * self.s) + int((1 - k) * 12 * self.s)
         for i, ln in enumerate(lines):
             w = d.textlength(ln, font=fnt)
             d.text(((self.W - w) / 2, y0 + i * lh), ln, font=fnt, fill=WHITE + (int(255 * k),),
@@ -137,7 +141,8 @@ class Overlay:
 
     def _labels(self, layer, labels, anchors_now, t_in_shot):
         d = ImageDraw.Draw(layer)
-        fnt = font(FONT_SEMI, int(48 * self.s))
+        fnt = font(FONT_SEMI, int(float(self.cfg.get("label_px", 58)) * self.s))
+        right = float(self.cfg.get("label_right", 0.85))
         placed = []
         items = []
         for i, lb in enumerate(labels):
@@ -145,7 +150,7 @@ class Overlay:
             if not an:
                 continue
             t0 = float(lb.get("t", 0.7 + 0.45 * i))
-            a = ease((t_in_shot - t0) / 0.28)
+            a = (1.0 if t_in_shot >= t0 else 0.0) if self.cfg.get("caption_snap", True) else ease((t_in_shot - t0) / 0.28)
             if not an[2]:
                 a *= 0.0
             if a <= 0.01:
@@ -156,17 +161,20 @@ class Overlay:
             ax, ay = an[0], an[1]
             text = lb["text"]
             tw = d.textlength(text, font=fnt)
-            padx, h = int(34 * self.s), int(84 * self.s)
+            padx, h = int(34 * self.s), int(fnt.size * 1.75)
             w = tw + padx * 2 + int(34 * self.s)
-            side = lb.get("side") or ("right" if ax < self.W * 0.5 else "left")
+            side = lb.get("side") or ("right" if ax < self.W * 0.45 else "left")
             dx = int(60 * self.s)
             px = ax + dx if side == "right" else ax - dx - w
-            px = max(self.W * 0.05, min(self.W * 0.95 - w, px))
-            py = ay - int(150 * self.s) * (1 if lb.get("above", True) else -1) - h / 2
+            px = max(self.W * 0.05, min(self.W * right - w, px))               # never in the right 15%
+            py = ay - int(float(lb.get("rise", 150)) * self.s) * (1 if lb.get("above", True) else -1) - h / 2
             for (qx0, qy0, qx1, qy1) in placed:                          # keep pills apart
                 if px < qx1 and px + w > qx0 and abs(py - qy0) < h + 14 * self.s:
                     py = qy0 + h + 18 * self.s
-            py = max(self.H * 0.08, min(self.H * CAPTION_BAND[0] - h, py))       # never into the caption band
+            band0, band1 = self.H * (self.cap_y - CAPTION_HALF), self.H * (self.cap_y + CAPTION_HALF)
+            if py + h > band0 and py < band1:                                   # never over the captions: nearest side
+                py = band0 - h if (py + h / 2) < (band0 + band1) / 2 else band1
+            py = max(self.H * 0.08, min(self.H * 0.82 - h, py))
             placed.append((px, py, px + w, py + h))
             al = int(255 * a)
             ex = px if side == "right" else px + w                            # leader attaches to the near edge
@@ -184,7 +192,7 @@ class Overlay:
     def compose(self, base, t_global, shot, t_in_shot, anchors_now, first_shot):
         """base: RGB PIL image from Blender -> RGB image with overlay."""
         layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-        if first_shot:
+        if first_shot and self.cfg.get("title_card", False):
             self._title(layer, t_global)
         elif shot.get("badge"):
             self._badge(layer, shot["badge"], t_in_shot)

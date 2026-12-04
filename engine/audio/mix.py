@@ -80,8 +80,12 @@ def measure(path):
     return float(j["input_i"]), float(j["input_tp"])
 
 
-def build(voice_wav, events, out_wav, duration=None, music_style="full", music_under_db=17.0, fade_out=1.6, sfx_peak_db=-9.0):
-    """music_style / music_under_db / fade_out come from shots.json "sound" (see WORKFLOW.md)."""
+def build(voice_wav, events, out_wav, duration=None, music_style="full", music_under_db=17.0, fade_out=1.6, sfx_peak_db=-9.0,
+          end_fade=0.4, sfx_under_db=None):
+    """music_style / music_under_db / fade_out come from shots.json "sound" (see WORKFLOW.md).  end_fade = the fade of the
+    whole mix at the very end (0.03 = cut on the last word without a click); the music always fades over fade_out.
+    sfx_under_db: if set, the effects track's RMS while someone speaks is placed this many dB under the voice RMS
+    (sustained sounds such as flowing fuel); otherwise its peak sits sfx_peak_db under the voice peak."""
     voice = read_mono(voice_wav)
     total = int((duration or len(voice) / SR) * SR)
     voice = np.pad(voice, (0, max(0, total - len(voice))))[:total]
@@ -98,6 +102,11 @@ def build(voice_wav, events, out_wav, duration=None, music_style="full", music_u
     sfx_track = np.pad(sfx_track, (0, max(0, total - len(sfx_track))))[:total]
     vpeak = float(np.abs(voice).max())
     sfx_scale = vpeak * 10 ** (sfx_peak_db / 20) / max(1e-6, float(np.abs(sfx_track).max())) if events else 0.0
+    if events and sfx_under_db is not None:
+        live = mask & (np.abs(sfx_track) > 0)
+        if live.any():
+            sfx_scale = 10 ** ((v_active_db - float(sfx_under_db) - rms_db(sfx_track[live])) / 20)
+        sfx_scale = min(sfx_scale, vpeak * 10 ** (sfx_peak_db / 20) / max(1e-6, float(np.abs(sfx_track).max())))
     for attempt in range(12):
         gain = 10 ** (bed_gain_db / 20) * (1.0 + 0.7 * (1 - env))         # louder between lines
         under = bed * gain + sfx_track * sfx_scale * 0.7
@@ -110,8 +119,10 @@ def build(voice_wav, events, out_wav, duration=None, music_style="full", music_u
     if ratio < 15.0:
         print(f"mix: WARNING speech-ratio {ratio:.1f} dB is still under 15 dB", flush=True)
     mix = voice + under
-    end = int(min(0.4, fade_out) * SR)                    # last few hundred ms of everything to exact zero: a clean ending
-    mix[-end:] *= np.linspace(1, 0, end)
+    end = max(16, int(min(end_fade, fade_out) * SR))     # the end of everything to exact zero: a clean ending
+    mix[-end:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, end))).astype(np.float32)
+    beg = int(0.004 * SR)                                   # 4 ms at the start: frame 0 never starts on a step
+    mix[:beg] *= np.linspace(0, 1, beg).astype(np.float32)
     mix /= max(1.0, float(np.abs(mix).max()) / 0.9)
     tmp = out_wav + ".pre.wav"
     write_stereo(tmp, mix)

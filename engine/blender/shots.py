@@ -4,6 +4,8 @@
           --seconds 4.2 [--t0 0.0] [--draft] [--samples N] [--step N] [--res 720x1280] [--range K0:K1]
 
 --range renders only frame indices K0 <= k < K1 of the shot (stills and short clips); meta.json then lists only those.
+A shot's camera "fit_az" (list of azimuths) fixes the azimuths the distance fit is taken at, so two shots with the same
+view and fit_az frame the hero identically (a seamless loop from the last shot back into the first).
 A hero may animate: if its dict has "animate", shots.py calls hero["animate"](s, t) before every frame (s = shot progress
 0..1, t = seconds since the start of the Short); it must be a pure function of (s, t) - it moves objects, rewrites mesh
 vertices, changes materials.  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
@@ -91,6 +93,12 @@ def main():
     cam = shot.get("camera", {})
     az0, el0 = float(cam.get("az", 35)), float(cam.get("el", 9))
     S.build_studio("9:16", res=res, samples=samples, floor_z=floor_z, az_deg=az0, el_deg=el0)
+    rc = cfg.get("render", {})
+    if str(rc.get("engine", "")).lower() == "cycles":
+        S.use_cycles(samples, denoise=rc.get("denoise", True), bounces=rc.get("bounces"), threshold=rc.get("adaptive", 0.02))
+        bpy.context.scene.render.use_persistent_data = bool(rc.get("persistent", False))
+    if hero.get("after_studio"):
+        hero["after_studio"]()
 
     shell = objs_of(hero, hero["shell"])
     body = [o for nme, v in hero["parts"].items() if nme not in hero["shell"] for o in v]
@@ -148,9 +156,12 @@ def main():
     extra = flow_objs or None
     orbit = float(cam.get("orbit", 18))
     fpts = np.array(hero["frame_points"], dtype=float) if hero.get("frame_points") is not None else None
-    fits = [S.frame_hero(all_objs if reveal != "explode" else body, az0 + orbit * d, el0, extra=extra,
+    fit_azs = [float(a_) for a_ in cam["fit_az"]] if cam.get("fit_az") else [az0 - orbit / 2, az0 + orbit / 2]
+    fits = [S.frame_hero(all_objs if reveal != "explode" else body, az_f, el0, extra=extra,
                          target_w=float(cam.get("width", 0.86)), points=fpts, push=float(cam.get("push", 0.08)),
-                         vcenter=float(cam.get("vcenter", 0.54))) for d in (-0.5, 0.5)]
+                         vcenter=float(cam.get("vcenter", 0.54)), v_floor=cam.get("v_floor", S.CAPTION_TOP),
+                         v_top=float(cam.get("v_top", 0.91)), lens=float(cam.get("lens", 60)))
+            for az_f in fit_azs]
     fit = max(fits, key=lambda f: f["distance"])
     set_explode(0.0)
 
