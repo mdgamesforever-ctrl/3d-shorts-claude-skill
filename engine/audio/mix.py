@@ -97,13 +97,17 @@ def build(voice_wav, events, out_wav, duration=None):
     sfx_track = np.pad(sfx_track, (0, max(0, total - len(sfx_track))))[:total]
     vpeak = float(np.abs(voice).max())
     sfx_scale = vpeak * 10 ** (-9 / 20) / max(1e-6, float(np.abs(sfx_track).max()))
-    for attempt in range(6):
+    for attempt in range(12):
         gain = 10 ** (bed_gain_db / 20) * (1.0 + 0.7 * (1 - env))         # louder between lines
         under = bed * gain + sfx_track * sfx_scale * 0.7
         ratio = rms_db(voice[mask]) - rms_db(under[mask]) if mask.any() else 99.0
         if ratio >= 15.0:
             break
         bed_gain_db -= 2.0
+        if attempt >= 2:                       # many reveals = many rise/hit effects: the bed alone cannot fix it
+            sfx_scale *= 10 ** (-1.5 / 20)
+    if ratio < 15.0:
+        print(f"mix: WARNING speech-ratio {ratio:.1f} dB is still under 15 dB", flush=True)
     mix = voice + under
     mix /= max(1.0, float(np.abs(mix).max()) / 0.9)
     tmp = out_wav + ".pre.wav"
