@@ -73,6 +73,15 @@ def word_time(k, word):
     return st.Ls[k] + f * (st.Le[k] - st.Ls[k])
 
 
+# The story clock is frozen in out/gaspump/story_timing.json (see hero.Story).  If the voice was re-split since
+# (e.g. junk trimmed from the end of the take), the last line is shorter in the video than in the story: its split
+# points keep their absolute times (fractions of the new line), and the last shot plays its story span slightly
+# faster so it still ends on the last word and on the moment the flash-forward starts from.
+_vl = os.path.join(H.ROOT, "out", "gaspump", "voice", "lines.json")
+VL = json.load(open(_vl)) if os.path.exists(_vl) else {"duration": st.T, "lines": [{"end": e} for e in st.Le]}
+K_LAST = len(st.Ls) - 1
+LE_VOICE = VL["lines"][K_LAST]["end"]
+
 shots, t_prev = [], 0.0
 for (sid, k, frac, view, az, el, orbit, push, labels, extra) in PLAN:
     sh = {"id": sid, "lines": [k] if k is not None else [], "reveal": "none", "hero_args": {"view": view}}
@@ -84,12 +93,17 @@ for (sid, k, frac, view, az, el, orbit, push, labels, extra) in PLAN:
             sh["frac"] = list(frac)
         start = t_prev
         ln_s, ln_e = st.Ls[k], st.Le[k]
+        if frac and k == K_LAST:                             # same absolute split times in the (shorter) voice line
+            fv = lambda x: 0 if x <= 0 else (1 if x >= 1 else round(x * (ln_e - ln_s) / (LE_VOICE - ln_s), 5))
+            sh["frac"] = [fv(frac[0]), fv(frac[1])]
         if frac and frac[1] < 1:
             end = ln_s + frac[1] * (ln_e - ln_s)
         elif k + 1 < len(st.Ls):
             end = (ln_e + st.Ls[k + 1]) / 2
         else:
             end = T
+    if k == K_LAST and not (frac and frac[1] < 1):
+        sh["hero_args"]["tau_map"] = [round(start, 4), None, round(start, 4), round(T, 4)]   # video end filled in below
     cam = {"az": az, "el": el, "orbit": orbit, "push": push, "vcenter": 0.67, "v_floor": 0.43, "v_top": 0.92}
     cam.update(extra)
     sh["camera"] = cam
@@ -106,6 +120,8 @@ for (sid, k, frac, view, az, el, orbit, push, labels, extra) in PLAN:
     shots.append(sh)
     t_prev = end
 
+VT = VL["duration"]                                          # video length = voice length (no extra tail)
+shots[-1]["hero_args"]["tau_map"][1] = round(VT, 4)
 ev = []
 
 
@@ -140,7 +156,7 @@ cfg = {
     "render": {"engine": "cycles", "denoise": True, "adaptive": 0.05, "persistent": True},
     "caption_y": 0.65, "caption_snap": True, "title_card": False, "label_px": 58, "label_right": 0.85,
     "sound": {"cut_whoosh": False, "reveal_fx": False, "label_ticks": False, "events": ev, "music": "full",
-              "music_under_db": 17, "sfx_under_db": 9, "sfx_peak_db": -6, "fade_out": 1.2, "lead": 0.0, "tail": 0.05,
+              "music_under_db": 17, "sfx_under_db": 9, "sfx_peak_db": -6, "fade_out": 1.2, "lead": 0.0, "tail": 0.0,
               "end_fade": 0.03},
     "shots": shots,
 }

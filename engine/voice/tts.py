@@ -65,6 +65,39 @@ def write_wav(path, a):
         w.writeframes((a * 32767).astype(np.int16).tobytes())
 
 
+def strip_stream_junk(a, frame=0.01, quiet_db=-50.0, min_quiet=0.12, max_junk=0.5):
+    """Drop a short burst of non-speech at the very end of a take (some TTS streams end with ~0.2 s of loud DC-offset
+    garbage after the last word's silence).  A tail is junk when it follows >= min_quiet s of near silence, lasts
+    < max_junk s and is mostly DC (|frame mean| / frame RMS > 0.25 - speech is centred on zero)."""
+    n = int(frame * RATE)
+    m = len(a) // n
+    if m < 10:
+        return a, 0.0
+    fr = a[: m * n].reshape(m, n)
+    rms = np.sqrt((fr ** 2).mean(1)) + 1e-9
+    db = 20 * np.log10(rms)
+    i, run = m - 1, 0
+    while i >= 0 and i > m - 1 - int((max_junk + min_quiet) / frame):
+        run = run + 1 if db[i] < quiet_db else 0
+        if run >= int(min_quiet / frame):
+            break
+        i -= 1
+    else:
+        return a, 0.0
+    j = i + run                                       # first frame after the quiet run
+    tail = fr[j:]
+    if len(tail) == 0 or len(tail) * frame >= max_junk:
+        return a, 0.0
+    loud = tail[np.sqrt((tail ** 2).mean(1)) > 10 ** (quiet_db / 20)]
+    if len(loud) == 0:
+        return a, 0.0
+    dc = float(np.mean(np.abs(loud.mean(1)) / (np.sqrt((loud ** 2).mean(1)) + 1e-9)))
+    if dc < 0.25:
+        return a, 0.0
+    cut = (i + 2) * n                                 # keep a little of the silence before the junk
+    return a[:cut], round((len(a) - cut) / RATE, 3)
+
+
 def trim_silence(a, thresh=0.004, keep=0.06):
     idx = np.where(np.abs(a) > thresh)[0]
     if len(idx) == 0:
@@ -238,6 +271,9 @@ def gemini_lines(lines, outdir, takes_dir, style):
         synth_gemini(prompt, p)
     raw, sr = read_wav(p)
     a = resample(raw, sr)
+    a, junk = strip_stream_junk(a)
+    if junk:
+        print(f"gemini: dropped {junk:.2f} s of non-speech junk at the end of the take")
     segs, rep = split_take(a, lines)
     pad_in, pad_out = 0.03, 0.06                       # keep soft onsets / tails
     clips, gaps = [], []
@@ -248,7 +284,7 @@ def gemini_lines(lines, outdir, takes_dir, style):
     os.makedirs(os.path.join(outdir, "lines"), exist_ok=True)
     for k, c in enumerate(clips):
         write_wav(os.path.join(outdir, "lines", f"{k:02d}.wav"), c)
-    rep.update({"take": os.path.basename(p), "take_seconds": round(len(a) / RATE, 2),
+    rep.update({"take": os.path.basename(p), "take_seconds": round(len(a) / RATE, 2), "junk_dropped_s": junk,
                 "segments": [[round(b, 2), round(e, 2)] for b, e in segs], "style": style.strip()})
     json.dump(rep, open(os.path.join(outdir, "split_report.json"), "w"), indent=1)
     print("split:", json.dumps({k: rep[k] for k in ("pauses_found", "cut_pauses_s", "longest_unused_pause_s", "rate_ratio")}))
