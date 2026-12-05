@@ -18,6 +18,6 @@ HINGE_Z = 0.60                        # flap hinges (top and bottom)
 R_RIM, R_RIM_TUBE = 1.85, 0.155
 Y_RIM = 0.0
 # vents (rear panel): two round holes, 45 deg either side of the top, on the flat rear panel radius
-VENT_R = 0.22
-VENT_RFLAT = 1.75
+VENT_R = 0.25
+VENT_RFLAT = 2.55
 VENT_ANG = (45.0, 135.0)              # degrees, measured from +X in the XZ plane (90 = straight up)

@@ -306,17 +306,21 @@ def mat_nylon(name="nylon", col="#ecebe6", weave=180.0, uv="rest"):
     vs = N(nt, "ShaderNodeSeparateXYZ")
     L(nt, vv, vs.inputs[0])
     vd = vs.outputs["Y"]
-    patch = maprange(nt, vd, 0.40, 0.43, 1.0, 0.0)
+    patch = maprange(nt, vd, 0.47, 0.50, 1.0, 0.0)
     vdash = maprange(nt, math_(nt, "SINE", math_(nt, "MULTIPLY", vs.outputs["X"], 140.0)), -0.2, 0.6, 0.0, 1.0)
-    vrow = math_(nt, "MULTIPLY", maprange(nt, math_(nt, "ABSOLUTE", math_(nt, "SUBTRACT", vd, 0.36)), 0.0, 0.012, 1.0, 0.0), vdash)
+    vrow = math_(nt, "MULTIPLY", maprange(nt, math_(nt, "ABSOLUTE", math_(nt, "SUBTRACT", vd, 0.41)), 0.0, 0.012, 1.0, 0.0), vdash)
     stitch = math_(nt, "MAXIMUM", stitch, vrow)
     h = math_(nt, "ADD", math_(nt, "MULTIPLY", weavef, 0.6), math_(nt, "MULTIPLY", stitch, 1.6))
     h = math_(nt, "ADD", h, math_(nt, "MULTIPLY", math_(nt, "MAXIMUM", band, patch), 0.5))
+    h = math_(nt, "SUBTRACT", h, math_(nt, "MULTIPLY", maprange(nt, vd, 0.24, 0.28, 1.0, 0.0), 1.5))
     L(nt, bump(nt, h, 0.22, 0.003), p.inputs["Normal"])
     c0 = mix_rgb(nt, weavef, hexl(col, 0.93), hexl(col, 1.0))
     c1 = mix_rgb(nt, math_(nt, "MULTIPLY", math_(nt, "MAXIMUM", band, patch), 0.5), c0, hexl("#d8d5cc"))
     c2 = mix_rgb(nt, stitch, c1, hexl("#bdb7a6"))
-    L(nt, c2, p.inputs["Base Color"])
+    hole = maprange(nt, vd, 0.25, 0.265, 1.0, 0.0)             # the vent opening itself: you look into the shaded bag
+    c3 = mix_rgb(nt, hole, c2, hexl("#3b3933"))
+    L(nt, c3, p.inputs["Base Color"])
+    L(nt, maprange(nt, vd, 0.25, 0.265, 0.95, 0.5), p.inputs["Roughness"])
     return m
 
 

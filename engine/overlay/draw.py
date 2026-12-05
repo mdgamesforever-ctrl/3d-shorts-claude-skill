@@ -165,7 +165,7 @@ class Overlay:
         d.text((x + wmax + int(16 * self.s), y + int(30 * self.s)), tm.get("unit", "ms"), font=fu, fill=MINT + (255,),
                stroke_width=int(6 * self.s), stroke_fill=INK + (255,))
 
-    def _labels(self, layer, labels, anchors_now, t_in_shot):
+    def _labels(self, layer, labels, anchors_now, t_in_shot, top=0.08):
         d = ImageDraw.Draw(layer)
         fnt = font(FONT_SEMI, int(float(self.cfg.get("label_px", 58)) * self.s))
         right = float(self.cfg.get("label_right", 0.85))
@@ -200,7 +200,7 @@ class Overlay:
             band0, band1 = self.H * (self.cap_y - CAPTION_HALF), self.H * (self.cap_y + CAPTION_HALF)
             if py + h > band0 and py < band1:                                   # never over the captions: nearest side
                 py = band0 - h if (py + h / 2) < (band0 + band1) / 2 else band1
-            py = max(self.H * 0.08, min(self.H * 0.82 - h, py))
+            py = max(self.H * top, min(self.H * 0.82 - h, py))
             placed.append((px, py, px + w, py + h))
             al = int(255 * a)
             ex = px if side == "right" else px + w                            # leader attaches to the near edge
@@ -222,7 +222,10 @@ class Overlay:
             self._title(layer, t_global)
         elif shot.get("badge"):
             self._badge(layer, shot["badge"], t_in_shot)
-        self._labels(layer, shot.get("labels", []), anchors_now, t_in_shot)
+        tm = self.cfg.get("timer")
+        timer_on = bool(tm) and float(tm["from"]) <= t_global < float(tm["to"])
+        top = (float(tm.get("y", 0.1)) + 0.075) if timer_on else 0.08          # labels stay below the running clock
+        self._labels(layer, shot.get("labels", []), anchors_now, t_in_shot, top)
         self._timer(layer, t_global)
         self._caption(layer, t_global)
         out = base.convert("RGBA")

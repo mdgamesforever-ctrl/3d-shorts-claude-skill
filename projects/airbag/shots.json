@@ -241,8 +241,8 @@
     0.45
    ],
    "camera": {
-    "az": 118,
-    "el": 8,
+    "az": 106,
+    "el": 9,
     "orbit": 8,
     "push": 0.03,
     "vcenter": 0.675,
@@ -266,8 +266,8 @@
     1
    ],
    "camera": {
-    "az": 72,
-    "el": 26,
+    "az": 128,
+    "el": 32,
     "orbit": 12,
     "push": 0.06,
     "vcenter": 0.675,
@@ -651,7 +651,7 @@
    "reveal": "none",
    "hero_args": {
     "set": "wheel",
-    "view": "cover"
+    "view": "cover_full"
    },
    "frac": [
     0.5,
@@ -842,8 +842,8 @@
     1
    ],
    "camera": {
-    "az": -58,
-    "el": 26,
+    "az": -96,
+    "el": 50,
     "orbit": 12,
     "push": 0.05,
     "vcenter": 0.675,
@@ -898,8 +898,8 @@
     1
    ],
    "camera": {
-    "az": -46,
-    "el": 34,
+    "az": -128,
+    "el": 46,
     "orbit": 10,
     "push": 0.06,
     "vcenter": 0.675,
@@ -925,8 +925,8 @@
     "view": "press"
    },
    "camera": {
-    "az": 112,
-    "el": 15,
+    "az": 6,
+    "el": 12,
     "orbit": 14,
     "push": 0.04,
     "vcenter": 0.675,
@@ -950,7 +950,7 @@
     0.45
    ],
    "camera": {
-    "az": 58,
+    "az": 168,
     "el": 14,
     "orbit": 12,
     "push": 0.04,
@@ -968,17 +968,17 @@
    "reveal": "none",
    "hero_args": {
     "set": "wheel",
-    "view": "fabric"
+    "view": "bagclose"
    },
    "frac": [
     0.45,
     1
    ],
    "camera": {
-    "az": 84,
-    "el": 30,
+    "az": 24,
+    "el": 22,
     "orbit": 10,
-    "push": 0.05,
+    "push": 0.06,
     "vcenter": 0.675,
     "v_floor": 0.43,
     "v_top": 0.92
@@ -987,7 +987,7 @@
     {
      "text": "Cornstarch or talc",
      "t": 0.28,
-     "anchor": "bag"
+     "anchor": "dust"
     }
    ]
   },
@@ -1006,7 +1006,7 @@
     0.55
    ],
    "camera": {
-    "az": 124,
+    "az": -172,
     "el": 12,
     "orbit": 16,
     "push": 0.05,

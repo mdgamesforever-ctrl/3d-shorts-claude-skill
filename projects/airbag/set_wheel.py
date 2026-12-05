@@ -34,6 +34,8 @@ VIEWS = {
     "filter": (-0.62, -0.12, 0.12, 0.5, -0.5, 0.0),
     "pack": (-0.35, 0.5, -0.9, 0.9, -0.9, 0.0),
     "cover": (-0.1, 0.5, -0.75, 0.75, -0.9, 0.0),
+    "cover_full": (-0.4, 0.5, -1.0, 1.0, -1.05, 1.05),
+    "bagclose": (0.2, 2.8, -1.6, 1.6, -1.6, 1.6),
     "front": (-0.6, 0.6, -1.3, 1.3, -1.3, 1.3),
     "burst": (-0.8, 3.6, -2.6, 2.6, -2.6, 2.6),
     "bag": (-0.8, 3.6, -2.6, 2.6, -2.6, 2.6),
@@ -66,7 +68,7 @@ def M():
         "rod": Lb.mat_metal("rod", "#c9cdd0", 0.18, 0.03, 200.0),
         "pad": Lb.mat_leather("pad", "#26282a"),
         "plate": Lb.mat_brushed("plate", "#aeb3b6", 0.3),
-        "bag": Lb.mat_nylon("nylon", "#ecebe6"),
+        "bag": Lb.mat_nylon("nylon", "#d3cfc4"),
     }
 
 
@@ -454,7 +456,7 @@ def pellet_mat(kind, name):
     at = Lb.N(nt, "ShaderNodeAttribute"); at.attribute_type = "OBJECT"; at.attribute_name = "glow"
     hot = Lb.noise(nt, v, 40.0, 3.0, 0.6)
     flick = Lb.maprange(nt, hot.outputs["Fac"], 0.35, 0.65, 0.4, 1.0)
-    Lb.L(nt, Lb.math_(nt, "MULTIPLY", Lb.math_(nt, "MULTIPLY", at.outputs["Fac"], flick), 14.0), Lb.inp(p, "Emission Strength"))
+    Lb.L(nt, Lb.math_(nt, "MULTIPLY", Lb.math_(nt, "MULTIPLY", at.outputs["Fac"], flick), 1.5), Lb.inp(p, "Emission Strength"))
     ch = Lb.N(nt, "ShaderNodeAttribute"); ch.attribute_type = "OBJECT"; ch.attribute_name = "char"
     Lb.L(nt, Lb.mix_rgb(nt, ch.outputs["Fac"], Lb.hexl(col), Lb.hexl("#3a2a20")), p.inputs["Base Color"])
     return m
@@ -691,16 +693,35 @@ class Bag:
         sub = ob.modifiers.new("sub", "SUBSURF")
         sub.levels = 2
         sub.render_levels = 2
-        self.cutter = None
+        E = set()
+        for a_, b_, c_ in F:
+            for u_, v_ in ((a_, b_), (b_, c_), (c_, a_)):
+                E.add((min(u_, v_), max(u_, v_)))
+        self.adj = np.array(sorted(E), np.int64)
+        self.deg = np.bincount(self.adj.ravel(), minlength=len(rest)).astype(np.float32)
+        self.full = None
         if cut:
-            self.cutter = Lb.cut_box(name="bagcut")
-            b = ob.modifiers.new("cut", "BOOLEAN")
-            b.operation = "DIFFERENCE"
-            b.solver = "EXACT"
-            b.use_self = True                       # the folded cloth (thickened) intersects itself
-            b.use_hole_tolerant = True
-            b.object = self.cutter
+            # cut view: every frame the cloth is bisected exactly at x = 0 (fast planar cut that keeps the UVs) and the
+            # solidify modifier then shows the fabric's thickness on the section edge
+            self.full = me.copy()
+            self.full.name = "bag_full"
         self.ob = ob
+        self.cut = cut
+
+    def _taubin(self, P, it):
+        A, deg = self.adj, self.deg
+        for _ in range(it):
+            for lam in (0.5, -0.53):
+                S = np.zeros_like(P)
+                np.add.at(S, A[:, 0], P[A[:, 1]])
+                np.add.at(S, A[:, 1], P[A[:, 0]])
+                P = P + lam * (S / deg[:, None] - P)
+        return P
+
+    def smooth_w(self, f):
+        """How much the taut-fabric smoothing applies at sim frame f: none in the pack, full when the bag is tight,
+        less as it empties (then the real wrinkles matter)."""
+        return ramp(f, 6.0, 20.0) * (1.0 - 0.6 * ramp(f, 95.0, 130.0))
 
     def frame(self, f):
         f = min(max(f, 1.0), self.nf) - 1.0
@@ -711,12 +732,25 @@ class Bag:
 
     def set(self, f, swell=0.0):
         P = self.frame(f)
+        w = self.smooth_w(f)
+        if w > 0.01:
+            P = P + w * (self._taubin(P.astype(np.float64), 9) - P)
         if swell > 0 and f <= 1.0 + 1e-6:          # gas filling the folded pack before the seam lets go
             P = P.copy()
             P[:, 1] = G.Y_MOUTH + (P[:, 1] - G.Y_MOUTH) * (1.0 + 0.26 * swell)
             P[:, 0] *= 1.0 + 0.03 * swell
             P[:, 2] *= 1.0 + 0.03 * swell
-        self.ob.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
+        if not self.cut:
+            self.ob.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
+            self.ob.data.update()
+            return P
+        self.full.vertices.foreach_set("co", P.astype(np.float32).ravel())
+        bm = bmesh.new()
+        bm.from_mesh(self.full)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0.0, 0.0, 0.0),
+                               plane_no=(1.0, 0.0, 0.0), clear_outer=True)
+        bm.to_mesh(self.ob.data)
+        bm.free()
         self.ob.data.update()
         return P
 
@@ -875,6 +909,8 @@ def build(st, view="wheel", cut=False, tau_offset=0.0, pellets="gn", hide=(), lo
         # ---- block
         fb = f if not loop else 1.0
         yb = lin(fb, [tuple(k) for k in bkeys]) if fb >= bkeys[0][0] else 40.0
+        if not loop:                   # the test rig pulls the block back once the stroke is over (the bag stays crumpled)
+            yb += 5.0 * ramp(m, 125.0, 300.0)
         for o, l0 in blk_rest:
             o.location = (l0.x, l0.y + yb + 0.0, l0.z + 0.1)
             o.hide_render = yb > 20 or "block" in hide
