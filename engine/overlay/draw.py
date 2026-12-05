@@ -151,6 +151,8 @@ class Overlay:
                 continue
             t0 = float(lb.get("t", 0.7 + 0.45 * i))
             a = (1.0 if t_in_shot >= t0 else 0.0) if self.cfg.get("caption_snap", True) else ease((t_in_shot - t0) / 0.28)
+            if "until" in lb and t_in_shot >= float(lb["until"]):                 # gone before a loop point
+                a = 0.0
             if not an[2]:
                 a *= 0.0
             if a <= 0.01:

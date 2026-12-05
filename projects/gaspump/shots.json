@@ -115,7 +115,8 @@
     "focus_amount": 0.5,
     "fit_az": [
      64
-    ]
+    ],
+    "fit_push": 0
    },
    "labels": []
   },
@@ -1197,8 +1198,9 @@
    "labels": [
     {
      "text": "Vapor system",
-     "t": 1.58,
-     "anchor": "vapor system"
+     "t": 0.12,
+     "anchor": "vapor system",
+     "until": 1.56
     }
    ]
   }

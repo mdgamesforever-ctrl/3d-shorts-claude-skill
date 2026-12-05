@@ -22,7 +22,7 @@ T = st.T
 
 # id, line, frac, view, az, el, orbit, push, labels [(text, anchor-or-part, word in the line)], extra camera
 PLAN = [
-    ("ff", None, None, "ff", 64, 14, 0, 0.32, [], {"focus": [0.9, 0.0, -0.55], "focus_amount": 0.5, "fit_az": [64]}),
+    ("ff", None, None, "ff", 64, 14, 0, 0.32, [], {"focus": [0.9, 0.0, -0.55], "focus_amount": 0.5, "fit_az": [64], "fit_push": 0}),
     ("s00", 0, None, "all", 118, 17, 16, 0.06, [("Nozzle", "body", "nozzle"), ("Tank", "tank", "tank")], {}),
     ("s01a", 1, (0, 0.36), "body", 38, 22, 14, 0.05, [], {}),
     ("s01b", 1, (0.36, 0.66), "body", 142, 6, 12, 0.08, [], {}),
@@ -122,6 +122,14 @@ for (sid, k, frac, view, az, el, orbit, push, labels, extra) in PLAN:
 
 VT = VL["duration"]                                          # video length = voice length (no extra tail)
 shots[-1]["hero_args"]["tau_map"][1] = round(VT, 4)
+# the last shot's label comes in with "damage your car's vapor system" and is gone 0.3 s before the end, so the last
+# frame is clean like the flash-forward's first frame (seamless loop)
+_ln = LINES[K_LAST]
+_t_word = st.Ls[K_LAST] + (_ln.lower().find("damage") / len(_ln)) * (LE_VOICE - st.Ls[K_LAST])
+_s0 = shots[-1]["hero_args"]["tau_map"][0]
+for lb in shots[-1]["labels"]:
+    lb["t"] = round(max(0.12, _t_word - _s0), 2)
+    lb["until"] = round(VT - _s0 - 0.3, 2)
 ev = []
 
 

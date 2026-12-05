@@ -5,7 +5,9 @@
 
 --range renders only frame indices K0 <= k < K1 of the shot (stills and short clips); meta.json then lists only those.
 A shot's camera "fit_az" (list of azimuths) fixes the azimuths the distance fit is taken at, so two shots with the same
-view and fit_az frame the hero identically (a seamless loop from the last shot back into the first).
+view and fit_az frame the hero identically (a seamless loop from the last shot back into the first); "fit_push" (default:
+the shot's push) is the push the fit keeps room for - give a pushing flash-forward "fit_push": 0 so it starts exactly
+where a non-pushing last shot ends.
 A hero may animate: if its dict has "animate", shots.py calls hero["animate"](s, t) before every frame (s = shot progress
 0..1, t = seconds since the start of the Short); it must be a pure function of (s, t) - it moves objects, rewrites mesh
 vertices, changes materials.  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
@@ -158,7 +160,7 @@ def main():
     fpts = np.array(hero["frame_points"], dtype=float) if hero.get("frame_points") is not None else None
     fit_azs = [float(a_) for a_ in cam["fit_az"]] if cam.get("fit_az") else [az0 - orbit / 2, az0 + orbit / 2]
     fits = [S.frame_hero(all_objs if reveal != "explode" else body, az_f, el0, extra=extra,
-                         target_w=float(cam.get("width", 0.86)), points=fpts, push=float(cam.get("push", 0.08)),
+                         target_w=float(cam.get("width", 0.86)), points=fpts, push=float(cam.get("fit_push", cam.get("push", 0.08))),
                          vcenter=float(cam.get("vcenter", 0.54)), v_floor=cam.get("v_floor", S.CAPTION_TOP),
                          v_top=float(cam.get("v_top", 0.91)), lens=float(cam.get("lens", 60)))
             for az_f in fit_azs]
