@@ -85,7 +85,7 @@
   "sfx_peak_db": -6,
   "fade_out": 1.2,
   "lead": 0.0,
-  "tail": 0.05,
+  "tail": 0.0,
   "end_fade": 0.03
  },
  "shots": [
@@ -115,7 +115,8 @@
     "focus_amount": 0.5,
     "fit_az": [
      64
-    ]
+    ],
+    "fit_push": 0
    },
    "labels": []
   },
@@ -1120,7 +1121,7 @@
    },
    "frac": [
     0,
-    0.3
+    0.32041
    ],
    "camera": {
     "az": 76,
@@ -1143,8 +1144,8 @@
     "view": "neck"
    },
    "frac": [
-    0.3,
-    0.62
+    0.32041,
+    0.66219
    ],
    "camera": {
     "az": 104,
@@ -1170,10 +1171,16 @@
    ],
    "reveal": "none",
    "hero_args": {
-    "view": "ff"
+    "view": "ff",
+    "tau_map": [
+     78.8528,
+     80.71,
+     78.8528,
+     81.122
+    ]
    },
    "frac": [
-    0.62,
+    0.66219,
     1
    ],
    "camera": {
@@ -1191,8 +1198,9 @@
    "labels": [
     {
      "text": "Vapor system",
-     "t": 1.58,
-     "anchor": "vapor system"
+     "t": 0.12,
+     "anchor": "vapor system",
+     "until": 1.56
     }
    ]
   }

@@ -573,7 +573,10 @@ class Story:
 
     def __init__(self):
         tj = None
-        for p in (os.path.join(ROOT, "out", "gaspump", "timing.json"), os.path.join(ROOT, "out", "gaspump", "voice", "lines.json")):
+        # story_timing.json (if present) freezes the story clock: a later re-split of the voice cannot shift the motion
+        # of shots that are already rendered
+        for p in (os.path.join(ROOT, "out", "gaspump", "story_timing.json"), os.path.join(ROOT, "out", "gaspump", "timing.json"),
+                  os.path.join(ROOT, "out", "gaspump", "voice", "lines.json")):
             if os.path.exists(p):
                 tj = json.load(open(p))
                 break
@@ -785,7 +788,9 @@ class Story:
 
 
 # ====================================================================== the hero
-def build(view="all", tau_offset=0.0, quick=False):
+def build(view="all", tau_offset=0.0, quick=False, tau_map=None):
+    """tau_map [v0, v1, s0, s1]: video seconds v0..v1 show story seconds s0..s1 (a shot slightly faster than real time,
+    so it can end on the last word and still land on the story moment the flash-forward starts from)."""
     global COLL
     M = mats()
     st = Story()
@@ -1030,6 +1035,9 @@ def build(view="all", tau_offset=0.0, quick=False):
 
     def animate(s, t):
         tau = t + tau_offset
+        if tau_map:
+            v0, v1, s0, s1 = tau_map
+            tau = s0 + (t - v0) * (s1 - s0) / (v1 - v0)
         # cut open: the near halves lift away toward the camera and out of frame
         c = ramp(tau, *st.t_cut)
         c0 = 0.06 * ramp(tau, *st.t_crack)
