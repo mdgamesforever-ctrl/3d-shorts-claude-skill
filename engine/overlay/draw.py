@@ -5,6 +5,9 @@ re-render.  Safe areas (1080x1920, Unsealed Lab rules): captions are centred at 
 labels stay out of the left 5% and the right 15% (platform buttons), nothing is placed in the bottom 18% or the top 8%,
 and label pills never overlap the caption band.  shots.json may override: "caption_y" (0.65), "caption_snap" (true),
 "title_card" (false), "label_px" (58), "label_right" (0.85).
+A top-level "timer": {"from": t0, "to": t1, "keys": [[t, value], ...], "unit": "ms", "x": 0.06, "y": 0.1} draws a
+running clock (value interpolated linearly between keys, clamped at 0) in the top-left from t0 to t1 (Short time);
+it snaps in and out like the captions.
 """
 import os, math, re
 from PIL import Image, ImageDraw, ImageFont
@@ -139,6 +142,29 @@ class Overlay:
         d.text((cx + r + int(20 * self.s), cy - int(36 * self.s)), badge.get("text", ""), font=f2, fill=WHITE + (int(255 * a),),
                stroke_width=int(7 * self.s), stroke_fill=INK + (int(255 * a),))
 
+    def _timer(self, layer, t):
+        tm = self.cfg.get("timer")
+        if not tm or not (float(tm["from"]) <= t < float(tm["to"])):
+            return
+        ks = tm["keys"]
+        if t <= ks[0][0]:
+            v = ks[0][1]
+        elif t >= ks[-1][0]:
+            v = ks[-1][1]
+        else:
+            v = next(v0 + (v1 - v0) * (t - t0) / (t1 - t0) for (t0, v0), (t1, v1) in zip(ks, ks[1:]) if t0 <= t <= t1)
+        v = max(0.0, v)
+        d = ImageDraw.Draw(layer)
+        fnt = font(FONT_BOLD, int(92 * self.s))
+        fu = font(FONT_SEMI, int(54 * self.s))
+        num = f"{v:.1f}"
+        x, y = int(self.W * float(tm.get("x", 0.06))), int(self.H * float(tm.get("y", 0.1)))
+        wmax = d.textlength("88.8", font=fnt)                       # fixed width: digits do not jitter
+        w = d.textlength(num, font=fnt)
+        d.text((x + wmax - w, y), num, font=fnt, fill=WHITE + (255,), stroke_width=int(8 * self.s), stroke_fill=INK + (255,))
+        d.text((x + wmax + int(16 * self.s), y + int(30 * self.s)), tm.get("unit", "ms"), font=fu, fill=MINT + (255,),
+               stroke_width=int(6 * self.s), stroke_fill=INK + (255,))
+
     def _labels(self, layer, labels, anchors_now, t_in_shot):
         d = ImageDraw.Draw(layer)
         fnt = font(FONT_SEMI, int(float(self.cfg.get("label_px", 58)) * self.s))
@@ -197,6 +223,7 @@ class Overlay:
         elif shot.get("badge"):
             self._badge(layer, shot["badge"], t_in_shot)
         self._labels(layer, shot.get("labels", []), anchors_now, t_in_shot)
+        self._timer(layer, t_global)
         self._caption(layer, t_global)
         out = base.convert("RGBA")
         out.alpha_composite(layer)

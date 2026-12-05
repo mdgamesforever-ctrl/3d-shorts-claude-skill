@@ -262,6 +262,8 @@ def do_render(project, cfg, timing, out, a):
         hero_files.append(os.path.join(HERE, "blender", "props", cfg["hero"]["module"] + ".py"))
     if "script" in cfg["hero"]:
         hero_files.append(os.path.join(project, cfg["hero"]["script"]))
+    for dep in cfg["hero"].get("deps", []):            # files the hero script imports or reads (modules, baked caches)
+        hero_files.append(dep if os.path.isabs(dep) else os.path.join(project, dep))
     code_sig = "".join(hashlib.sha1(open(p, "rb").read()).hexdigest() for p in sorted(
         [os.path.join(HERE, "blender", n) for n in ("studio.py", "shots.py", "hero_import.py")] + [os.path.join(HERE, "blender", "props", "kit.py")] + hero_files) if os.path.exists(p))
     shots = {s["id"]: s for s in cfg["shots"]}

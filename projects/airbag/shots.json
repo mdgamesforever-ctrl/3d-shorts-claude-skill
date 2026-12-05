@@ -1,0 +1,1049 @@
+{
+ "title": "How an airbag works",
+ "hero": {
+  "script": "hero.py",
+  "deps": [
+   "lib.py",
+   "geo.py",
+   "story.py",
+   "set_wheel.py",
+   "set_car.py",
+   "set_acu.py",
+   "../../out/airbag/cache/bag.npz"
+  ]
+ },
+ "render": {
+  "engine": "cycles",
+  "denoise": true,
+  "adaptive": 0.05,
+  "persistent": true
+ },
+ "caption_y": 0.65,
+ "caption_snap": true,
+ "title_card": false,
+ "label_px": 58,
+ "label_right": 0.85,
+ "timer": {
+  "from": 13.525,
+  "to": 42.645,
+  "keys": [
+   [
+    13.27,
+    0.0
+   ],
+   [
+    13.77,
+    -1.0
+   ],
+   [
+    15.532,
+    -0.05
+   ],
+   [
+    16.045,
+    0.0
+   ],
+   [
+    17.44,
+    0.6
+   ],
+   [
+    21.45,
+    2.0
+   ],
+   [
+    25.56,
+    2.8
+   ],
+   [
+    29.42,
+    4.5
+   ],
+   [
+    32.71,
+    8.0
+   ],
+   [
+    35.308,
+    9.6
+   ],
+   [
+    36.8,
+    12.0
+   ],
+   [
+    39.878,
+    30.0
+   ],
+   [
+    42.74,
+    31.5
+   ],
+   [
+    43.145,
+    32.671
+   ]
+  ],
+  "unit": "ms",
+  "x": 0.06,
+  "y": 0.1
+ },
+ "sound": {
+  "cut_whoosh": false,
+  "reveal_fx": false,
+  "label_ticks": false,
+  "events": [
+   {
+    "at": 0.0,
+    "kind": "whump",
+    "gain": -5,
+    "dur": 1.0
+   },
+   {
+    "at": 4.96,
+    "kind": "crunch",
+    "gain": -3
+   },
+   {
+    "at": 16.045,
+    "kind": "crack",
+    "gain": -5
+   },
+   {
+    "at": 16.195,
+    "kind": "vent",
+    "gain": -19,
+    "dur": 22.998
+   },
+   {
+    "at": 35.308,
+    "kind": "whump",
+    "gain": -2,
+    "dur": 5.37
+   },
+   {
+    "at": 44.102,
+    "kind": "vent",
+    "gain": -9,
+    "dur": 7.288
+   }
+  ],
+  "music": "full",
+  "music_under_db": 17,
+  "sfx_under_db": 6,
+  "sfx_peak_db": -4,
+  "fade_out": 1.2,
+  "lead": 0.0,
+  "tail": 0.05,
+  "end_fade": 0.03
+ },
+ "shots": [
+  {
+   "id": "ff",
+   "lines": [],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "burst",
+    "tau_offset": 60.602
+   },
+   "flash": true,
+   "seconds": 1.0,
+   "camera": {
+    "az": 62.0,
+    "el": 9,
+    "orbit": 0,
+    "push": 0.0,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92,
+    "fit_az": [
+     62.0
+    ]
+   },
+   "labels": []
+  },
+  {
+   "id": "s00a",
+   "lines": [
+    0
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "wheel"
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "camera": {
+    "az": 104,
+    "el": 7,
+    "orbit": 14,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Steering wheel",
+     "t": 0.12,
+     "anchor": "wheel"
+    }
+   ]
+  },
+  {
+   "id": "s00b",
+   "lines": [
+    0
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "module",
+    "cut": true
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "camera": {
+    "az": 20,
+    "el": 12,
+    "orbit": 12,
+    "push": 0.08,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Small explosive",
+     "t": 0.28,
+     "anchor": "propellant"
+    }
+   ]
+  },
+  {
+   "id": "s01a",
+   "lines": [
+    1
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "car",
+    "view": "crash"
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "camera": {
+    "az": 118,
+    "el": 8,
+    "orbit": 8,
+    "push": 0.03,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s01b",
+   "lines": [
+    1
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "car",
+    "view": "front"
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "camera": {
+    "az": 72,
+    "el": 26,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s02",
+   "lines": [
+    2
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "acu",
+    "view": "mems"
+   },
+   "camera": {
+    "az": -68,
+    "el": 40,
+    "orbit": 16,
+    "push": 0.08,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Sensor",
+     "t": 0.7,
+     "anchor": "sensor"
+    }
+   ]
+  },
+  {
+   "id": "s03a",
+   "lines": [
+    3
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "acu",
+    "view": "board"
+   },
+   "frac": [
+    0,
+    0.72
+   ],
+   "camera": {
+    "az": -42,
+    "el": 36,
+    "orbit": 14,
+    "push": 0.06,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Computer",
+     "t": 2.74,
+     "anchor": "computer"
+    }
+   ]
+  },
+  {
+   "id": "s03b",
+   "lines": [
+    3
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "car",
+    "view": "xray",
+    "xray": true
+   },
+   "frac": [
+    0.72,
+    1
+   ],
+   "camera": {
+    "az": 110,
+    "el": 22,
+    "orbit": 10,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Signal",
+     "t": 0.74,
+     "anchor": "harness"
+    }
+   ]
+  },
+  {
+   "id": "s04a",
+   "lines": [
+    4
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "module",
+    "cut": true
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 30,
+    "el": 8,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Igniter",
+     "t": 1.49,
+     "anchor": "igniter"
+    }
+   ]
+  },
+  {
+   "id": "s04b",
+   "lines": [
+    4
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "igniter",
+    "cut": true
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 8,
+    "el": 20,
+    "orbit": 10,
+    "push": 0.06,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Propellant",
+     "t": 1.48,
+     "anchor": "propellant"
+    }
+   ]
+  },
+  {
+   "id": "s05a",
+   "lines": [
+    5
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "pellets",
+    "cut": true
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 24,
+    "el": 32,
+    "orbit": 12,
+    "push": 0.06,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s05b",
+   "lines": [
+    5
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "inflator",
+    "cut": true
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": -4,
+    "el": 6,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Nitrogen gas",
+     "t": 1.17,
+     "anchor": "ports"
+    }
+   ]
+  },
+  {
+   "id": "s06a",
+   "lines": [
+    6
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "pellets",
+    "cut": true,
+    "pellets": "azide"
+   },
+   "frac": [
+    0,
+    0.48
+   ],
+   "camera": {
+    "az": -12,
+    "el": 24,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Sodium azide",
+     "t": 1.4,
+     "anchor": "propellant"
+    }
+   ]
+  },
+  {
+   "id": "s06b",
+   "lines": [
+    6
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "pellets",
+    "cut": true
+   },
+   "frac": [
+    0.48,
+    1
+   ],
+   "camera": {
+    "az": 34,
+    "el": 14,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Guanidine nitrate",
+     "t": 1.1,
+     "anchor": "propellant"
+    }
+   ]
+  },
+  {
+   "id": "s07a",
+   "lines": [
+    7
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "filter",
+    "cut": true
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 14,
+    "el": 18,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Metal filter",
+     "t": 1.57,
+     "anchor": "filter"
+    }
+   ]
+  },
+  {
+   "id": "s07b",
+   "lines": [
+    7
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "filter",
+    "cut": true
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": -22,
+    "el": 34,
+    "orbit": 10,
+    "push": 0.08,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s08a",
+   "lines": [
+    8
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "pack",
+    "cut": true
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 22,
+    "el": 10,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Folded nylon bag",
+     "t": 0.83,
+     "anchor": "bag_pack"
+    }
+   ]
+  },
+  {
+   "id": "s08b",
+   "lines": [
+    8
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "cover"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": 66,
+    "el": 12,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Wheel cover",
+     "t": 1.03,
+     "anchor": "cover"
+    }
+   ]
+  },
+  {
+   "id": "s09a",
+   "lines": [
+    9
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "cover",
+    "cut": true
+   },
+   "frac": [
+    0,
+    0.55
+   ],
+   "camera": {
+    "az": 6,
+    "el": 6,
+    "orbit": 10,
+    "push": 0.06,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Hidden weak line",
+     "t": 1.55,
+     "anchor": "weak line"
+    }
+   ]
+  },
+  {
+   "id": "s09b",
+   "lines": [
+    9
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "front"
+   },
+   "frac": [
+    0.55,
+    1
+   ],
+   "camera": {
+    "az": 80,
+    "el": 16,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s10a",
+   "lines": [
+    10
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "burst"
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "camera": {
+    "az": 48,
+    "el": 7,
+    "orbit": 14,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s10b",
+   "lines": [
+    10
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "bag"
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "camera": {
+    "az": 104,
+    "el": 14,
+    "orbit": 12,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s11",
+   "lines": [
+    11
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "bag"
+   },
+   "camera": {
+    "az": 146,
+    "el": 18,
+    "orbit": 14,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s12a",
+   "lines": [
+    12
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "press"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 72,
+    "el": 10,
+    "orbit": 12,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s12b",
+   "lines": [
+    12
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "back"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": -58,
+    "el": 26,
+    "orbit": 12,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Holes",
+     "t": 0.61,
+     "anchor": "vent0"
+    }
+   ]
+  },
+  {
+   "id": "s13a",
+   "lines": [
+    13
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "press"
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "camera": {
+    "az": 28,
+    "el": 9,
+    "orbit": 12,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s13b",
+   "lines": [
+    13
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "vent"
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "camera": {
+    "az": -46,
+    "el": 34,
+    "orbit": 10,
+    "push": 0.06,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Gas escapes",
+     "t": 0.12,
+     "anchor": "vent1"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "lines": [
+    14
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "press"
+   },
+   "camera": {
+    "az": 112,
+    "el": 15,
+    "orbit": 14,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s15a",
+   "lines": [
+    15
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "powder"
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "camera": {
+    "az": 58,
+    "el": 14,
+    "orbit": 12,
+    "push": 0.04,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s15b",
+   "lines": [
+    15
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "fabric"
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "camera": {
+    "az": 84,
+    "el": 30,
+    "orbit": 10,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": [
+    {
+     "text": "Cornstarch or talc",
+     "t": 0.28,
+     "anchor": "bag"
+    }
+   ]
+  },
+  {
+   "id": "s16a",
+   "lines": [
+    16
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "powder"
+   },
+   "frac": [
+    0,
+    0.55
+   ],
+   "camera": {
+    "az": 124,
+    "el": 12,
+    "orbit": 16,
+    "push": 0.05,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92
+   },
+   "labels": []
+  },
+  {
+   "id": "s16b",
+   "lines": [
+    16
+   ],
+   "reveal": "none",
+   "hero_args": {
+    "set": "wheel",
+    "view": "burst",
+    "loop": true
+   },
+   "frac": [
+    0.55,
+    1
+   ],
+   "camera": {
+    "az": 56.0,
+    "el": 9,
+    "orbit": 12,
+    "push": 0.0,
+    "vcenter": 0.675,
+    "v_floor": 0.43,
+    "v_top": 0.92,
+    "fit_az": [
+     62.0
+    ]
+   },
+   "labels": []
+  }
+ ]
+}

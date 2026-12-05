@@ -167,9 +167,99 @@ def click(dur=0.16, seed=14):
     return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
 
 
+def _lp(x, f, order=2):
+    return sosfilt(butter(order, f, btype="low", fs=SR, output="sos"), x).astype(np.float32)
+
+
+def crunch(dur=1.6, seed=21):
+    """A car hitting a concrete barrier, heard from outside (muffled): a deep body thump (45-110 Hz, the car's mass
+    stopping), then ~0.4 s of sheet metal buckling - dozens of short low-mid transients, each with a dull inharmonic
+    panel ring (180-1400 Hz, 8-40 ms) - a few plastic cracks, and a small scatter of glass from the headlights, all
+    through a 2.6 kHz low-pass so it sounds like it came through air and a wall, not a microphone in the engine bay."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n + SR, np.float32)
+    f = 55 + 55 * np.exp(-t * 18)
+    out[:n] += (np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.003, 0.16) * 1.0).astype(np.float32)
+    out[:n] += _lp(rng.standard_normal(n).astype(np.float32), 300) * _env(n, 0.002, 0.09) * 2.5
+    for _ in range(46):
+        i = int(SR * (0.004 + rng.gamma(1.6, 0.075)))
+        if i >= n:
+            continue
+        m = int(0.06 * SR)
+        tt = np.arange(m) / SR
+        g = rng.uniform(0.25, 1.0) * np.exp(-i / SR / 0.35)
+        ev = _bp(rng.standard_normal(m).astype(np.float32), 250, 3000) * np.exp(-tt / 0.004)
+        for _k in range(3):
+            fr_ = rng.uniform(180, 1400)
+            ev += 0.4 * np.sin(2 * np.pi * fr_ * tt + rng.uniform(0, 6.3)) * np.exp(-tt / rng.uniform(0.008, 0.04))
+        ev *= np.minimum(1.0, tt / 0.0005)
+        out[i:i + m] += (ev * g).astype(np.float32)
+    for _ in range(14):                                   # glass: short high rings, falling and bouncing
+        i = int(SR * rng.uniform(0.03, 0.7))
+        m = int(0.05 * SR)
+        tt = np.arange(m) / SR
+        fr_ = rng.uniform(3500, 7000)
+        ev = np.sin(2 * np.pi * fr_ * tt) * np.exp(-tt / rng.uniform(0.006, 0.02)) * np.minimum(1.0, tt / 0.0003)
+        out[i:i + m] += (ev * rng.uniform(0.05, 0.16)).astype(np.float32)
+    out = _lp(out[:n], 2600)
+    out = _fade(out, 0.002, 0.25)
+    return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
+
+
+def crack(dur=0.5, seed=22):
+    """The igniter firing: a sharp, dry crack - a 0.3 ms broadband step (the bridge wire charge going off), a 2-9 kHz
+    burst of 4 ms, a hollow 160 Hz knock of the steel can and a short metallic ring (2.3 / 3.9 kHz) dying in 60 ms."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    tr = _bp(rng.standard_normal(n).astype(np.float32), 900, 14000) * _env(n, 0.0001, 0.0009) * 1.4
+    br = _bp(rng.standard_normal(n).astype(np.float32), 2000, 9000) * _env(n, 0.0003, 0.004)
+    knock = np.sin(2 * np.pi * (160 + 60 * np.exp(-t * 80)) * t) * _env(n, 0.0006, 0.03) * 0.7
+    ring = (0.25 * np.sin(2 * np.pi * 2300 * t) + 0.18 * np.sin(2 * np.pi * 3900 * t + 1.0)) * np.exp(-t / 0.06)
+    out = (tr + br + knock + ring * np.minimum(1.0, t / 0.0005)).astype(np.float32)
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.05 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
+
+
+def whump(dur=1.4, seed=23, attack=0.02, release=0.3):
+    """The bag inflating, slowed down with the picture: a deep pressure boom whose pitch first rises (40 -> 75 Hz, the
+    cushion filling) and then sags, the slap and flutter of nylon panels snapping taut (noise 150-1800 Hz, amplitude-
+    modulated at 18-30 Hz and settling) and a soft gas roar under it.  Sustained: its length follows the shot."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    u = t / dur
+    f = 40 + 35 * np.sin(np.pi * np.minimum(1.0, u / 0.7)) * (1 - 0.3 * u)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.minimum(1.0, u / 0.08) * np.exp(-np.maximum(0, u - 0.25) * 3.2))
+    w = rng.standard_normal(n).astype(np.float32)
+    am = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(30 - 12 * u) / SR)
+    flap = _bp(w, 150, 1800) * am * np.exp(-u * 2.4) * np.minimum(1.0, u / 0.05)
+    roar = _lp(w, 500) * np.exp(-u * 1.6) * 0.6
+    out = (1.1 * boom + 0.55 * flap + roar).astype(np.float32)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.9).astype(np.float32)
+
+
+def vent(dur=2.0, seed=24, attack=0.08, release=0.25):
+    """Gas pushed out of the bag's vent holes as the block presses in: turbulent jet noise (broadband 350-6500 Hz,
+    tilted down like a real jet) with a low rumble, swelling as the pressure rises and fading as the bag empties."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    u = np.arange(n) / max(1, n)
+    w = rng.standard_normal(n).astype(np.float32)
+    out = _bp(w, 350, 6500) + 0.8 * _bp(w, 350, 1500) + 0.5 * _lp(w, 250)
+    env = np.minimum(1.0, u / 0.15) * (1 - 0.75 * u)
+    out = (out * env * _wobble(n, rng, 6.0, 0.15)).astype(np.float32)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.75).astype(np.float32)
+
+
 KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop,
-         "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click}
-SUSTAINED = ("flow", "hiss", "gurgle")
+         "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click,
+         "crunch": crunch, "crack": crack, "whump": whump, "vent": vent}
+SUSTAINED = ("flow", "hiss", "gurgle", "whump", "vent")
 
 
 def place(events, total_seconds):

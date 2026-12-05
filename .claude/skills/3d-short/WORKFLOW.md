@@ -84,12 +84,13 @@ re-run once you know them. A GLB hero has no named flow paths and no spin, so us
 | Field | Meaning |
 |---|---|
 | `title` | shown in the first 1.9 s |
-| `hero` | `{"module": name}` (in `engine/blender/props/`), `{"script": "hero.py"}` (in the project) or `{"glb": ...}`; `"args": {...}` is passed to `build()` |
+| `hero` | `{"module": name}` (in `engine/blender/props/`), `{"script": "hero.py"}` (in the project) or `{"glb": ...}`; `"args": {...}` is passed to `build()`; `"deps": ["lib.py", ...]` lists other files the hero script imports or reads (paths relative to the project) so editing them re-renders the shots |
 | `shots[].lines` | consecutive script line numbers (0-based) this shot narrates; all lines must be covered in order |
 | `reveal` | `none`, `cutaway` (a wedge cut out, coral cut faces), `xray` (see-through shell), `explode` (modules slide apart; `explode_gap` 0.3-0.8) |
 | `camera` | `az`/`el` degrees, `orbit` = degrees swept during the shot (10-22), `push` 0-0.15 dolly-in, `focus` = part/anchor to drift towards with `focus_amount` <= 0.6, `open_side` for cutaway (`+Y` default), `width` (frame fill, 0.86), `vcenter` (0.54; the hero's height is always kept above the caption band), `track` + `track_amount` (follow a moving part) |
 | `hero_args` | per-shot arguments merged over `hero.args` and passed to `build()` |
-| `sound` (top level) | `{"cut_whoosh": true, "reveal_fx": true, "label_ticks": true, "events": [{"shot": "s08", "t": 1.0, "kind": "pop", "gain": 0}], "music": "full" or "pad", "music_under_db": 17, "fade_out": 1.6, "sfx_peak_db": -9, "tail": 0.9}` - every key optional; kinds `whoosh`, `hit`, `tick`, `rise`, `pop`; `tail` = silence after the last line so the music fades out cleanly |
+| `sound` (top level) | `{"cut_whoosh": true, "reveal_fx": true, "label_ticks": true, "events": [{"shot": "s08", "t": 1.0, "kind": "pop", "gain": 0}], "music": "full" or "pad", "music_under_db": 17, "fade_out": 1.6, "sfx_peak_db": -9, "tail": 0.9}` - every key optional; kinds `whoosh`, `hit`, `tick`, `rise`, `pop`, `click`, `crunch` (muffled car crash), `crack` (igniter / small charge), and sustained kinds with `"dur"`: `flow`, `hiss`, `gurgle`, `whump` (bag inflating), `vent` (gas jet); `tail` = silence after the last line so the music fades out cleanly |
+| `timer` (top level) | `{"from": t0, "to": t1, "keys": [[t, value], ...], "unit": "ms"}`: a running clock in the top-left between t0 and t1 (Short time), value interpolated between keys (slow-motion events) |
 | `badge` | `{"n": 1, "text": "Fan"}` step badge top-left (not in the first shot) |
 | `flows[]` | `path` (a name in the hero's `flows`), `color` (`air` mint, `heat` orange, `fuel` yellow, `electric` violet, or `#rrggbb`), `copies` = list of rotation angles about X (one line each), `swirl` degrees of twist, `radius`, `delay` s |
 | `hero_args` | optional per-shot arguments merged over `hero.args` and passed to `build()`: one hero can change state between shots (a valve open or shut, a water level). Example: `projects/siphon-toilet` |
