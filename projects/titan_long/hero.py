@@ -770,17 +770,14 @@ def build_exterior(cut=False):
 def lab_stand(xs=(-0.75, 0.75), r=0.837, name="stand", floor=-1.09):
     """A shop stand: a steel saddle hugging the hull bottom at each x, two posts, a foot beam on the floor."""
     steel = mat_simple("stand_steel", "#4d5559", 0.85, 0.45)
-    obs = []
-    for x in xs:
-        obs.append(lathe_arc(f"{name}_saddle{x}", [(x - 0.06, r + 0.002), (x + 0.06, r + 0.002), (x + 0.06, r + 0.08),
-                                                     (x - 0.06, r + 0.08)], [steel, steel], 215.0, 325.0))
-        for y in (0.42, -0.42):
-            zt = -math.sqrt(max(0.0, (r + 0.06) ** 2 - y * y))
-            obs.append(K.box((x, y, (zt + floor + 0.06) / 2 + 0.01), (0.10, 0.10, zt - floor - 0.06 + 0.04), f"{name}_post{x}{y}", steel))
-        obs.append(K.box((x, 0, floor + 0.03), (0.16, 1.25, 0.06), f"{name}_foot{x}", steel))
     out = []
     for x in xs:                                            # saddle, posts and foot are welded: one object per stand
-        grp = [o for o in obs if o.name.startswith((f"{name}_saddle{x}", f"{name}_post{x}", f"{name}_foot{x}"))]
+        grp = [lathe_arc(f"{name}_saddle{x}", [(x - 0.06, r + 0.002), (x + 0.06, r + 0.002), (x + 0.06, r + 0.08),
+                                                 (x - 0.06, r + 0.08)], [steel, steel], 215.0, 325.0)]
+        for y in (0.42, -0.42):
+            zt = -math.sqrt(max(0.0, (r + 0.06) ** 2 - y * y))
+            grp.append(K.box((x, y, (zt + floor + 0.06) / 2 + 0.01), (0.10, 0.10, zt - floor - 0.06 + 0.04), f"{name}_post{x}{y}", steel))
+        grp.append(K.box((x, 0, floor + 0.03), (0.16, 1.25, 0.06), f"{name}_foot{x}", steel))
         out.append(K.join(grp, f"{name}{x}"))
     return out
 
