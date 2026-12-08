@@ -662,6 +662,25 @@ def fair_level(x, y, z, p=3.2):
     return (abs(y) / a) ** p + (abs(z - zc) / b) ** p
 
 
+def skin_point(c, x_range, depth=0.005, nx=40, nt=720, p=3.2):
+    """Nearest point of the fairing's outer skin to point c (searched over x_range), pushed `depth` into the skin along
+    the line from c - a pylon from c to here meets the skin square-on (the line to the nearest point is the normal)."""
+    c = Vector(c)
+    best = None
+    for i in range(nx + 1):
+        x = x_range[0] + (x_range[1] - x_range[0]) * i / nx
+        a, b, zc = fair_abz(x)
+        for j in range(nt):
+            t = 2 * math.pi * j / nt
+            co, si = math.cos(t), math.sin(t)
+            q = Vector((x, a * math.copysign(abs(co) ** (2 / p), co), zc + b * math.copysign(abs(si) ** (2 / p), si)))
+            d = (q - c).length
+            if best is None or d < best[0]:
+                best = (d, q)
+    q = best[1]
+    return q + (q - c).normalized() * depth
+
+
 def into_skin(p_out, p_in, depth=0.015, n=400):
     """Point on the segment p_out -> p_in that sits `depth` inside the fairing's outer skin (the skin is 3 cm thick:
     a strut or pylon ending here is anchored in it without poking through into the hull space)."""
@@ -725,18 +744,18 @@ def build_exterior(cut=False):
         mt = K.cylinder((-3.05, 0, 0), (-2.85, 0, 0), 0.075, f"motor{k}", duct_m)
         for o in (d, hub, bl, mt):
             o.data.transform(Matrix.Translation((0, y, z)))
-        end = into_skin((-2.95, y, z), (-2.6, y * 0.4, z * 0.4))    # pylon from the motor into the tail skin
+        end = skin_point((-2.95, y, z), (-3.0, -2.5))              # pylon square-on into the tail skin
         py = K.cylinder((-2.95, y, z), tuple(end), 0.05, f"pylon{k}", duct_m)
         th.append(K.join([d, hub, bl, mt, py], f"thruster{k}"))
     parts["thrusters"] = th
     anchors["thrusters"] = (-3.2, 0.88, 0.62)
     steel = mat_simple("skid_steel", "#5b6266", 0.85, 0.42)
     sk = []
-    for y in (0.78, -0.78):
-        frame = [K.box((-0.2, y, -1.28), (4.9, 0.09, 0.12), f"skid{y}", steel)]
+    for y in (0.56, -0.56):                                # under the flatter part of the belly
+        frame = [K.box((-0.2, y, -1.32), (4.9, 0.09, 0.12), f"skid{y}", steel)]
         for x in (-2.0, -0.6, 0.8, 1.3):                  # struts: from the skid's top up into the fairing's skin
-            top = into_skin((x, y * 0.97, -1.22), (x, y * 0.97, 0.0)).z
-            frame.append(K.box((x, y * 0.97, (top - 1.22) / 2), (0.08, 0.07, top + 1.22), f"strut{x}{y}", steel))
+            top = into_skin((x, y * 0.97, -1.26), (x, y * 0.97, 0.0), depth=0.006).z
+            frame.append(K.box((x, y * 0.97, (top - 1.26) / 2), (0.08, 0.07, top + 1.26), f"strut{x}{y}", steel))
         sk.append(K.join(frame, f"skid_frame{y}"))
     parts["skids"] = sk
     lightm = mat_emit("lamp", "#fff4dc", 30.0)
@@ -1624,7 +1643,7 @@ def build(set="vessel", **kw):
         animate_fns.append(_bang)
 
     # ---- what holds what (engine/blender/gapcheck.py): ground surfaces, and parts free in water (with the reason)
-    free, ground, floor_z = {}, [], None
+    free, ground, floor_z, embed_ok = {}, [], None, {}
     deep = kw.get("env") == "deep" or (set == "sub" and kw.get("env", "deep") == "deep")
     if set in ("vessel", "compare") and not deep:        # lab: the hull (and the sphere) stand on shop stands on the floor
         floor_z = -1.30 if set == "compare" else -1.09
@@ -1649,6 +1668,7 @@ def build(set="vessel", **kw):
         ground.append("seafloor")
     if set == "sub" and kw.get("env") == "lot":
         ground.append("ground")
+        embed_ok["snowpiles"] = "snow mounds: each mound's lower half is below the asphalt, leaving a low heap"
     if set == "car":
         floor_z = -0.2
     clip = {"surface": (0.5, 4000.0), "car": (0.005, 200.0)}.get(set, (0.02, 400.0))
@@ -1659,7 +1679,6 @@ def build(set="vessel", **kw):
             cam.data.clip_start, cam.data.clip_end = clip
     after.append(_clip)
     h = K.hero_dict(h_parts, shell=[], modules=[], spin={}, anchors=anchors, flows=flows, notes=notes)
-    embed_ok = {}
     if set == "surface":
         embed_ok["ocean"] = "sea surface: the ship's hull floats in the water up to its waterline"
     if set == "seafloor":
@@ -1681,6 +1700,9 @@ def build(set="vessel", **kw):
 
 
 # ------------------------------------------------------------------ winter parking lot
+LOT_G = -2.1                                             # parking-lot asphalt height under the trailer
+
+
 def lot_props():
     asphalt, p = principled("asphalt", "#2b2c2c", 0.0, 0.92)
     nt = _nt(asphalt)
@@ -1695,22 +1717,24 @@ def lot_props():
     nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
     snowm = mat_simple("snow_pile", "#e9eef0", 0.0, 0.7, Subsurface_Weight=0.3)
     paint = mat_simple("line_paint", "#d8d3b8", 0.0, 0.8)
-    props = {"ground": [K.box((0, 0, -1.43), (60, 60, 0.1), "asphalt", asphalt)]}
-    lines = [K.box((x, 4.2, -1.375), (0.12, 5.0, 0.005), f"pline{x}", paint) for x in (-7.5, -4.5, 4.5, 7.5)]
+    G = LOT_G                                                # asphalt surface
+    props = {"ground": [K.box((0, 0, G - 0.05), (60, 60, 0.1), "asphalt", asphalt)]}
+    lines = [K.box((x, 4.2, G + 0.0025), (0.12, 5.0, 0.005), f"pline{x}", paint) for x in (-7.5, -4.5, 4.5, 7.5)]
     props["lines"] = lines
     rng = np.random.default_rng(4)
     piles = []
     for k in range(9):
-        s_ = K.sphere((rng.uniform(-14, 14), rng.choice([-7.5, 8.5]) + rng.uniform(-1, 1), -1.6), rng.uniform(0.8, 1.8), f"snowpile{k}", snowm)
+        s_ = K.sphere((rng.uniform(-14, 14), rng.choice([-7.5, 8.5]) + rng.uniform(-1, 1), G), rng.uniform(0.8, 1.8), f"snowpile{k}", snowm)
         s_.scale = (1.6, 1.0, 0.45)
         piles.append(s_)
     props["snowpiles"] = piles
     steel = mat_simple("trailer_steel", "#3b4246", 0.8, 0.5)
     tire = mat_simple("tire", "#151617", 0.0, 0.8)
-    tr = [K.box((0, y, -1.38 + 0.0), (6.4, 0.16, 0.2), f"trailer_beam{y}", steel) for y in (0.8, -0.8)]
-    for x in (-1.4, -0.6):
-        for y in (1.05, -1.05):
-            tr.append(K.cylinder((x, y - 0.13, -1.05), (x, y + 0.13, -1.05), 0.38, f"wheel{x}{y}", tire))
+    # trailer: two beams right under the sub's skids (skid bottoms at z -1.38), on two axles of wheels on the asphalt
+    top, r = -1.38, (-1.38 - 0.10 - G) / 2
+    tr = [K.join([K.box((0, y, top - 0.05), (6.4, 0.16, 0.10), f"trailer_beam{y}", steel)]
+                 + [K.cylinder((x, y - 0.13, G + r), (x, y + 0.13, G + r), r, f"wheel{x}{y}", tire) for x in (-1.6, -0.6)],
+                 f"trailer_side{y}") for y in (0.56, -0.56)]
     props["trailer"] = tr
     return props
 
