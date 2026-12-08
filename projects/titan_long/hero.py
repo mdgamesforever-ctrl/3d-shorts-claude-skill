@@ -642,6 +642,37 @@ FAIR = [(-3.30, 0.42, 0.42, 0.06), (-3.05, 0.70, 0.72, 0.04), (-2.65, 0.96, 0.98
 NOSE_X = 1.46
 
 
+def fair_abz(x):
+    """Fairing cross-section (a, b, zc) at x - the same interpolation build_fairing lofts."""
+    if x <= FAIR[0][0]:
+        return FAIR[0][1:]
+    for k in range(len(FAIR) - 1):
+        xa, aa, ba, za = FAIR[k]
+        xb, ab, bb, zb = FAIR[k + 1]
+        if xa <= x <= xb:
+            u = (x - xa) / (xb - xa)
+            e = u if k == 3 else u * u * (3 - 2 * u)
+            return aa + (ab - aa) * e, ba + (bb - ba) * e, za + (zb - za) * e
+    return FAIR[-1][1:]
+
+
+def fair_level(x, y, z, p=3.2):
+    """Superellipse value: < 1 inside the fairing's outer skin, 1 on it."""
+    a, b, zc = fair_abz(x)
+    return (abs(y) / a) ** p + (abs(z - zc) / b) ** p
+
+
+def into_skin(p_out, p_in, depth=0.015, n=400):
+    """Point on the segment p_out -> p_in that sits `depth` inside the fairing's outer skin (the skin is 3 cm thick:
+    a strut or pylon ending here is anchored in it without poking through into the hull space)."""
+    P0, P1 = Vector(p_out), Vector(p_in)
+    for i in range(n + 1):
+        q = P0.lerp(P1, i / n)
+        if fair_level(q.x, q.y, q.z) <= 1.0:
+            return q + (P1 - P0).normalized() * depth
+    return P1
+
+
 def build_fairing(mat_body, mat_tail, cut=False):
     bm = bmesh.new()
     rings = []
@@ -687,37 +718,43 @@ def build_exterior(cut=False):
     duct_m = mat_simple("duct", "#202325", 0.0, 0.45)
     prop_m = mat_simple("prop", "#3a3e40", 0.6, 0.35)
     th = []
-    for k, (y, z) in enumerate(((0.72, 0.50), (-0.72, 0.50), (0.72, -0.48), (-0.72, -0.48))):
+    for k, (y, z) in enumerate(((0.88, 0.62), (-0.88, 0.62), (0.88, -0.58), (-0.88, -0.58))):
         d = K.tube(-3.35, -3.0, 0.23, 0.205, f"duct{k}", duct_m)
         hub = K.cylinder((-3.27, 0, 0), (-3.05, 0, 0), 0.045, f"hub{k}", prop_m)
         bl = K.blade_ring(4, -3.17, 0.04, 0.2, 0.07, 0.01, 35, f"blades{k}", prop_m)
         mt = K.cylinder((-3.05, 0, 0), (-2.85, 0, 0), 0.075, f"motor{k}", duct_m)
         for o in (d, hub, bl, mt):
             o.data.transform(Matrix.Translation((0, y, z)))
-        py = K.cylinder((-2.95, y, z), (-2.75, y * 0.55, z * 0.55), 0.05, f"pylon{k}", duct_m)    # into the tail cone
-        th += [d, hub, bl, mt, py]
+        end = into_skin((-2.95, y, z), (-2.6, y * 0.4, z * 0.4))    # pylon from the motor into the tail skin
+        py = K.cylinder((-2.95, y, z), tuple(end), 0.05, f"pylon{k}", duct_m)
+        th.append(K.join([d, hub, bl, mt, py], f"thruster{k}"))
     parts["thrusters"] = th
-    anchors["thrusters"] = (-3.2, 0.72, 0.5)
+    anchors["thrusters"] = (-3.2, 0.88, 0.62)
     steel = mat_simple("skid_steel", "#5b6266", 0.85, 0.42)
     sk = []
     for y in (0.78, -0.78):
-        sk.append(K.box((-0.2, y, -1.28), (4.9, 0.09, 0.12), f"skid{y}", steel))
-        for x in (-2.0, -0.6, 0.8, 1.3):                  # struts run from the skid up into the fairing's belly
-            sk.append(K.box((x, y * 0.97, -1.07), (0.08, 0.07, 0.42), f"strut{x}{y}", steel))
+        frame = [K.box((-0.2, y, -1.28), (4.9, 0.09, 0.12), f"skid{y}", steel)]
+        for x in (-2.0, -0.6, 0.8, 1.3):                  # struts: from the skid's top up into the fairing's skin
+            top = into_skin((x, y * 0.97, -1.22), (x, y * 0.97, 0.0)).z
+            frame.append(K.box((x, y * 0.97, (top - 1.22) / 2), (0.08, 0.07, top + 1.22), f"strut{x}{y}", steel))
+        sk.append(K.join(frame, f"skid_frame{y}"))
     parts["skids"] = sk
     lightm = mat_emit("lamp", "#fff4dc", 30.0)
     housing = mat_simple("lamp_housing", "#2a2d2f", 0.6, 0.4)
     lp = []
-    for y in (0.78, -0.78):
-        h = K.box((NOSE_X + 0.06, y, 0.55), (0.14, 0.22, 0.12), f"lampbox{y}", housing)
-        e = K.box((NOSE_X + 0.135, y, 0.55), (0.01, 0.18, 0.08), f"lamp{y}", lightm)
+    for y in (0.86, -0.86):                                 # on the front bulkhead, clear of the titanium dome
+        h = K.box((NOSE_X + 0.06, y, 0.62), (0.14, 0.22, 0.12), f"lampbox{y}", housing)
+        e = K.box((NOSE_X + 0.135, y, 0.62), (0.01, 0.18, 0.08), f"lamp{y}", lightm)
         lp += [h, e]
-    for y in (0.5, -0.5):                                   # grab rails along the top
-        lp.append(K.cylinder((-1.8, y, 1.16), (0.9, y, 1.16), 0.02, f"rail{y}", mat_simple("rail_steel", "#9aa1a4", 0.9, 0.35)))
+    for y in (0.5, -0.5):                                   # grab rails along the top: rail + posts welded, posts in the skin
+        rs = mat_simple("rail_steel", "#9aa1a4", 0.9, 0.35)
+        grp = [K.cylinder((-1.8, y, 1.16), (0.9, y, 1.16), 0.02, f"rail{y}", rs)]
         for x in (-1.6, -0.4, 0.7):
-            lp.append(K.cylinder((x, y, 1.05), (x, y, 1.16), 0.015, f"railpost{x}{y}", mat_simple("rail_steel", "#9aa1a4", 0.9, 0.35)))
+            bot = into_skin((x, y, 1.16), (x, y, 0.0)).z
+            grp.append(K.cylinder((x, y, bot), (x, y, 1.16), 0.015, f"railpost{x}{y}", rs))
+        lp.append(K.join(grp, f"grab_rail{y}"))
     parts["lamps"] = lp
-    anchors["lamps"] = (NOSE_X + 0.13, 0.78, 0.55)
+    anchors["lamps"] = (NOSE_X + 0.13, 0.86, 0.62)
     if cut:                                                 # the cut removes the -Y half: its outside parts go with it
         for k_ in ("thrusters", "skids", "lamps"):
             keep = []
@@ -741,22 +778,25 @@ def lab_stand(xs=(-0.75, 0.75), r=0.837, name="stand", floor=-1.09):
             zt = -math.sqrt(max(0.0, (r + 0.06) ** 2 - y * y))
             obs.append(K.box((x, y, (zt + floor + 0.06) / 2 + 0.01), (0.10, 0.10, zt - floor - 0.06 + 0.04), f"{name}_post{x}{y}", steel))
         obs.append(K.box((x, 0, floor + 0.03), (0.16, 1.25, 0.06), f"{name}_foot{x}", steel))
-    return obs
+    out = []
+    for x in xs:                                            # saddle, posts and foot are welded: one object per stand
+        grp = [o for o in obs if o.name.startswith((f"{name}_saddle{x}", f"{name}_post{x}", f"{name}_foot{x}"))]
+        out.append(K.join(grp, f"{name}{x}"))
+    return out
 
 
 def cradle():
+    """The hull's cradle inside the fairing: at x = -0.75 and +0.75 a steel saddle hugs the hull bottom and stands on a
+    cross beam whose underside rests on the fairing's inner floor (skin 3 cm).  One welded frame."""
     steel = mat_simple("cradle_steel", "#606a70", 0.85, 0.45)
     obs = []
+    floor = fair_abz(0.0)[2] - fair_abz(0.0)[1] + 0.03          # fairing inner floor under the keel line
     for x in (-0.75, 0.75):
-        prof = [(x - 0.06, 0.0), (x + 0.06, 0.0)]
-        sad = lathe_arc(f"saddle{x}", [(x - 0.06, 0.84), (x + 0.06, 0.84), (x + 0.06, 0.92), (x - 0.06, 0.92)],
-                        [steel, steel], 210.0, 330.0)
-        leg = K.box((x, 0, -0.98), (0.12, 1.2, 0.12), f"cradle_beam{x}", steel)
-        obs += [sad, leg]
-        for y in (0.42, -0.42):
-            obs.append(K.box((x, y, -0.88), (0.10, 0.10, 0.22), f"cradle_post{x}{y}", steel))
-    obs.append(K.box((0, 0.5, -1.04), (1.7, 0.1, 0.1), "cradle_rail1", steel))
-    obs.append(K.box((0, -0.5, -1.04), (1.7, 0.1, 0.1), "cradle_rail2", steel))
+        sad = lathe_arc(f"saddle{x}", [(x - 0.06, R_OUT + 0.003), (x + 0.06, R_OUT + 0.003), (x + 0.06, 0.92), (x - 0.06, 0.92)],
+                        [steel, steel], 215.0, 325.0)
+        beam_top = -0.915
+        beam = K.box((x, 0, (beam_top + floor) / 2), (0.12, 0.5, beam_top - floor), f"cradle_beam{x}", steel)
+        obs.append(K.join([sad, beam], f"cradle{x}"))
     return obs
 
 
@@ -851,7 +891,7 @@ def env_deep(sub_lights=True, fill=1.0):
     _light("deep_rim", "AREA", (-7, 6, 3), (0, 0, 0), 700 * fill, "#4f93a8", size=6)
     if sub_lights:
         for y in (0.45, -0.45):
-            lights.append(_light(f"sub_spot{y}", "SPOT", (NOSE_X + 0.2, y * 1.7, 0.55), (9.0, y * 5, -1.5), 1800, "#fff1d6", 0.1, 60, 0.6))
+            lights.append(_light(f"sub_spot{y}", "SPOT", (NOSE_X + 0.2, y * 1.9, 0.62), (9.0, y * 5, -1.5), 1800, "#fff1d6", 0.1, 60, 0.6))
     return lights
 
 
