@@ -1724,8 +1724,9 @@ def lot_props():
     rng = np.random.default_rng(4)
     piles = []
     for k in range(9):
-        s_ = K.sphere((rng.uniform(-14, 14), rng.choice([-7.5, 8.5]) + rng.uniform(-1, 1), G), rng.uniform(0.8, 1.8), f"snowpile{k}", snowm)
-        s_.scale = (1.6, 1.0, 0.45)
+        c = Vector((rng.uniform(-14, 14), rng.choice([-7.5, 8.5]) + rng.uniform(-1, 1), G))
+        s_ = K.sphere(tuple(c), rng.uniform(0.8, 1.8), f"snowpile{k}", snowm)
+        s_.data.transform(Matrix.Translation(c) @ Matrix.Diagonal((1.6, 1.0, 0.45, 1.0)) @ Matrix.Translation(-c))  # a low heap on the asphalt
         piles.append(s_)
     props["snowpiles"] = piles
     steel = mat_simple("trailer_steel", "#3b4246", 0.8, 0.5)
