@@ -17,6 +17,7 @@ the channel rules below, whatever the topic.
 10. QUALITY OVER LENGTH: no filler, but the story sets the length (up to 2:59). Never skip a step to save time.
 11. Render at 1080x1920.
 12. No floating parts — every object rests on or is attached to its support. Run the gap check before rendering.
+13. No clipping — objects never pass through each other. Run the intersection check together with the gap check before rendering.
 
 ### How the engine supports these rules
 
@@ -29,6 +30,7 @@ the channel rules below, whatever the topic.
 - Real materials: `"render": {"engine": "cycles", "denoise": true}` (Cycles with OpenImageDenoise) when liquids, glass or metal must look real.
 - Never commit videos, audio, `.blend` files or keys; renders stay in `out/` (git-ignored).
 - Gap check: `make_short.py` runs `engine/blender/gapcheck.py` before every render and refuses to start if anything floats (`--gapcheck` runs only the check). It builds every shot at its start and end and flags any part more than 1 cm from everything else, and any group of parts not connected to a ground (floor, deck, sea, seafloor). For each one it reports the gap from its lowest point to the surface below. Parts that really are free (a submerged sub, drifting particles, diagram arrows) must be listed in the hero's `"free"` with a reason, and ground surfaces in `"ground"`.
+- Intersection check: the same script, on the same scenes, samples every pair of separate objects whose bounds overlap and measures how deep one sits inside the other. More than 2 cm is clipping (walls through a hull, a deckhouse sunk into a deck), and the render does not start. Shallow contact, such as a window set 1 cm into its wall or a foot on the floor, is attachment. Welded assemblies (a crane's post and jib) are joined into one object. Parts that are meant to be inside something (a hull in the sea surface, wreckage in sediment) must be listed in the hero's `"embed_ok"` with a reason.
 
 ## LONG VIDEO RULES
 
