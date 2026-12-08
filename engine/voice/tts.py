@@ -29,12 +29,28 @@ DEFAULT_SPEAKER = 0
 
 
 def read_lines(path):
-    out = []
+    return read_script(path)[0]
+
+
+def read_script(path):
+    """-> (lines, group_starts, chapters).  A "# voice-group" comment row starts a new Gemini request at the next line
+    (long scripts: free keys allow ~10 requests a day, and one very long take drifts); "# [CH3 THE JOINT]" rows mark
+    chapters -> [(first line index, "CH3", "THE JOINT")].  Without markers there is one group starting at line 0."""
+    import re
+    out, groups, chapters = [], [], []
     for ln in open(path, encoding="utf-8").read().splitlines():
         ln = ln.strip()
+        if ln.lower().startswith("# voice-group"):
+            groups.append(len(out))
+            continue
+        m = re.match(r"#\s*\[(CH\w*)\s+([^\]]+)\]", ln)
+        if m:
+            chapters.append((len(out), m.group(1), m.group(2).strip()))
+            continue
         if ln and not ln.startswith("#"):
             out.append(ln)
-    return out
+    groups = sorted(set([0] + [g for g in groups if g < len(out)]))
+    return out, groups, chapters
 
 
 def read_wav(path):
@@ -176,10 +192,13 @@ DEFAULT_STYLE = "Clear, friendly explainer voice. Natural pace, a short beat bet
 GAP_MAX, GAP_MIN = 0.40, 0.10       # gemini: pauses between lines are kept as spoken, but capped (no dead air)
 
 
+KIND = "short vertical explainer video"
+
+
 def gemini_prompt(lines, style):
-    """One prompt for the whole script: director's notes + the transcript, one script line per line."""
+    """One prompt for the whole script (or one voice group): director's notes + the transcript, one script line per line."""
     return ("# DIRECTOR'S NOTES\n"
-            f"Voice-over for a short vertical explainer video. Performance: {style.strip()}\n"
+            f"Voice-over for a {KIND}. Performance: {style.strip()}\n"
             "Read the transcript exactly as written, word for word, and nothing else: do not read these notes or any heading. "
             "Each transcript line is one beat: leave a short, clear breath between lines, never a long pause.\n\n"
             "# TRANSCRIPT\n" + "\n".join(lines))
@@ -306,8 +325,9 @@ def split_take(a, lines, frame=0.01, min_gap=0.07):
     return segs, rep
 
 
-def gemini_lines(lines, outdir, takes_dir, style):
-    """Whole script -> one cached take -> per-line clips (also written to <out>/lines/NN.wav) and natural gaps."""
+def gemini_lines(lines, outdir, takes_dir, style, first=0, report="split_report.json"):
+    """Whole script (or one voice group starting at script line `first`) -> one cached take -> per-line clips (also
+    written to <out>/lines/NN.wav) and natural gaps."""
     prompt = gemini_prompt(lines, style)
     h = hashlib.sha1(f"gemini-full|{os.environ.get('GEMINI_TTS_MODEL', '')}|{os.environ.get('GEMINI_VOICE', '')}|{prompt}".encode()).hexdigest()[:16]
     p = os.path.join(takes_dir, f"gemini_full_{h}.wav")
@@ -331,10 +351,10 @@ def gemini_lines(lines, outdir, takes_dir, style):
             gaps.append(min(GAP_MAX, max(GAP_MIN, segs[k + 1][0] - e - pad_in - pad_out)))
     os.makedirs(os.path.join(outdir, "lines"), exist_ok=True)
     for k, c in enumerate(clips):
-        write_wav(os.path.join(outdir, "lines", f"{k:02d}.wav"), c)
+        write_wav(os.path.join(outdir, "lines", f"{first + k:02d}.wav"), c)
     rep.update({"take": os.path.basename(p), "take_seconds": round(len(a) / RATE, 2), "junk_dropped_s": junk,
-                "segments": [[round(b, 2), round(e, 2)] for b, e in segs], "style": style.strip()})
-    json.dump(rep, open(os.path.join(outdir, "split_report.json"), "w"), indent=1)
+                "first_line": first, "segments": [[round(b, 2), round(e, 2)] for b, e in segs], "style": style.strip()})
+    json.dump(rep, open(os.path.join(outdir, report), "w"), indent=1)
     print("split:", json.dumps({k: rep[k] for k in ("pauses_found", "cut_pauses_s", "longest_unused_pause_s", "rate_ratio")}))
     return clips, gaps, pad_in, pad_out
 
@@ -375,6 +395,7 @@ def take(text, engine, speaker, speed, takes_dir):
 
 
 def main():
+    global LEAD
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
     ap.add_argument("outdir")
@@ -387,7 +408,13 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=None,
                     help="tight mode: short lead/gaps/tail, inner pauses <= 0.12 s, tail noise cut, 0.3 s fade, sped up if still too long")
     ap.add_argument("--style", default=None, help="gemini delivery notes (default: <project>/voice_style.txt)")
+    ap.add_argument("--kind", default=None, help='what the voice-over is for, in the gemini prompt ("long documentary video")')
+    ap.add_argument("--chapter-gap", type=float, default=0.0, help="extra silence before the first line of every chapter but the first")
+    ap.add_argument("--group-gap", type=float, default=0.3, help="silence between two voice groups (separate requests)")
     a = ap.parse_args()
+    global KIND
+    if a.kind:
+        KIND = a.kind
     os.makedirs(os.path.join(a.outdir, "takes"), exist_ok=True)
     takes_dir = os.path.join(a.outdir, "takes")
     if a.audition:
@@ -396,7 +423,8 @@ def main():
             write_wav(os.path.join(a.outdir, f"audition_speaker{sid:02d}.wav"), w)
         print("wrote", a.outdir + "/audition_speaker00..11.wav")
         return
-    lines = read_lines(a.script)
+    lines, groups, chapters = read_script(a.script)
+    chap_starts = {c[0] for c in chapters if c[0] > 0}
     if not lines:
         sys.exit("script.txt has no lines")
     global GAP, GAP_MAX
@@ -410,7 +438,15 @@ def main():
         if style is None and os.path.exists(sp):
             style = " ".join(l.strip() for l in open(sp, encoding="utf-8") if l.strip() and not l.startswith("#"))
         style = style or os.environ.get("GEMINI_TTS_STYLE") or DEFAULT_STYLE
-        clips, gaps, pad_in, pad_out = gemini_lines(lines, a.outdir, takes_dir, style)
+        clips, gaps = [], []
+        bounds = groups + [len(lines)]
+        for gi in range(len(groups)):                  # one request per voice group (cached), split into its lines
+            g0, g1 = bounds[gi], bounds[gi + 1]
+            c_, g_, pad_in, pad_out = gemini_lines(lines[g0:g1], a.outdir, takes_dir, style, first=g0,
+                                                   report="split_report.json" if len(groups) == 1 else f"split_report_g{gi}.json")
+            clips += c_
+            gaps += g_ + ([a.group_gap] if g1 < len(lines) else [])
+        gaps = [g + (a.chapter_gap if (i + 1) in chap_starts else 0.0) for i, g in enumerate(gaps)]
         if a.max_seconds:
             clips = [tighten(c) for c in clips]
             clips[-1] = fade_tail(clips[-1])
@@ -434,12 +470,14 @@ def main():
         meta.append({"id": i, "text": text, "start": round(t, 3), "end": round(t + len(w) / RATE, 3)})
         chunks.append(w)
         t += len(w) / RATE
-        gap = GAP if i < len(lines) - 1 else a.tail
+        gap = (GAP + (a.chapter_gap if (i + 1) in chap_starts else 0.0)) if i < len(lines) - 1 else a.tail
         chunks.append(np.zeros(int(gap * RATE), np.float32))
         t += gap
     voice = np.concatenate(chunks)
     write_wav(os.path.join(a.outdir, "voice.wav"), voice)
-    json.dump({"duration": round(len(voice) / RATE, 3), "lines": meta}, open(os.path.join(a.outdir, "lines.json"), "w"), indent=1)
+    json.dump({"duration": round(len(voice) / RATE, 3), "lines": meta,
+               "chapters": [{"line": c[0], "tag": c[1], "title": c[2]} for c in chapters]},
+              open(os.path.join(a.outdir, "lines.json"), "w"), indent=1)
     print(f"voice.wav {len(voice) / RATE:.1f}s, {len(lines)} lines ({a.engine})")
 
 

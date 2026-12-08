@@ -499,8 +499,41 @@ def place_camera(fit, az_deg, el_deg, orbit_deg=0.0, push=0.0, focus=None, focus
     cam.data.shift_x, cam.data.shift_y = fit["shift_x"], fit["shift_y"]
 
 
+def path_camera(cam_cfg, s, t_local=0.0, track=None):
+    """Explicit documentary camera: glide from "pos"/"look" to "pos_to"/"look_to" (and "lens" -> "lens_to") over the
+    shot, eased unless "ease" is false.  "shake": {"t": seconds into the shot, "amp": metres, "decay": seconds, "hz": 9} adds a short
+    decaying jolt of the aim point (a bang felt through the hull).  "track" (xyz, optional) is added to both points."""
+    cam = bpy.context.scene.camera
+    e = smooth01(s) if cam_cfg.get("ease", True) else s
+    p0, p1 = Vector(cam_cfg["pos"]), Vector(cam_cfg.get("pos_to", cam_cfg["pos"]))
+    l0, l1 = Vector(cam_cfg["look"]), Vector(cam_cfg.get("look_to", cam_cfg["look"]))
+    pos, look = p0.lerp(p1, e), l0.lerp(l1, e)
+    if track is not None:
+        pos, look = pos + Vector(track), look + Vector(track)
+    sh = cam_cfg.get("shake")
+    if sh and t_local >= float(sh.get("t", 0.0)):
+        dt = t_local - float(sh.get("t", 0.0))
+        k = float(sh.get("amp", 0.01)) * math.exp(-dt / float(sh.get("decay", 0.25)))
+        hz = float(sh.get("hz", 9.0))
+        look = look + Vector((math.sin(dt * hz * 6.283) * k, math.sin(dt * hz * 4.71 + 1.3) * k * 0.7, math.sin(dt * hz * 5.5 + 2.1) * k))
+    cam.location = pos
+    _look_at(cam, look)
+    if "roll" in cam_cfg:
+        cam.rotation_euler.rotate_axis("Z", math.radians(float(cam_cfg["roll"])))
+    l_a = float(cam_cfg.get("lens", 40.0))
+    cam.data.lens = l_a + (float(cam_cfg.get("lens_to", l_a)) - l_a) * e
+    cam.data.shift_x = float(cam_cfg.get("shift_x", 0.0))
+    cam.data.shift_y = float(cam_cfg.get("shift_y", 0.0))
+    if "dof" in cam_cfg:                               # {"focus": [x,y,z] or metres, "fstop": 2.8}
+        d = cam_cfg["dof"]
+        cam.data.dof.use_dof = True
+        f = d.get("focus", look)
+        cam.data.dof.focus_distance = float(f) if isinstance(f, (int, float)) else (Vector(f) - pos).length
+        cam.data.dof.aperture_fstop = float(d.get("fstop", 4.0))
+
+
 # ------------------------------------------------------------------ glow + shadow
-def add_glow(threshold=None, strength=None, size=None, denoise=False):
+def add_glow(threshold=None, strength=None, size=None, denoise=False, mist=None):
     """Bloom on the EMISSION pass only (flow lines glow, shell speculars never bloom). Returns False (no glow) if the
     compositor API differs from Blender 5.x - the Short still renders, just without bloom.
     denoise=True runs the compositor's OpenImageDenoise node (with normal + albedo passes) on the beauty image before the
@@ -547,6 +580,25 @@ def add_glow(threshold=None, strength=None, size=None, denoise=False):
             if "DiffCol" in rl.outputs:
                 ng.links.new(rl.outputs["DiffCol"], dn.inputs["Albedo"])
             src = dn.outputs["Image"]
+        if mist:                                  # underwater haze: mix toward the water colour with distance (mist pass)
+            vl = sc.view_layers[0]
+            vl.use_pass_mist = True
+            wm = sc.world.mist_settings
+            wm.start, wm.depth = float(mist.get("start", 2.0)), float(mist.get("depth", 30.0))
+            wm.falloff = mist.get("falloff", "QUADRATIC")
+            mm = ng.nodes.new("ShaderNodeMix")
+            mm.data_type = "RGBA"
+            mm.blend_type = "MIX"
+            mab = [i for i in mm.inputs if i.name in ("A", "B") and i.enabled]
+            mfac = [i for i in mm.inputs if i.name == "Factor" and i.enabled][0]
+            mmul = ng.nodes.new("ShaderNodeMath")
+            mmul.operation = "MULTIPLY"
+            mmul.inputs[1].default_value = float(mist.get("max", 0.95))
+            ng.links.new(rl.outputs["Mist"], mmul.inputs[0])
+            ng.links.new(mmul.outputs[0], mfac)
+            ng.links.new(src, mab[0])
+            mab[1].default_value = hexlin(mist.get("color", "#02121a"))
+            src = [o for o in mm.outputs if o.name == "Result" and o.enabled][0]
         ng.links.new(src, ab[0])
         ng.links.new(gl.outputs["Glare"], ab[1])
         res = [o for o in mx.outputs if o.name == "Result" and o.enabled][0]

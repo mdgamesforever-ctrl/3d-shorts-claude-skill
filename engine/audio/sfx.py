@@ -167,9 +167,134 @@ def click(dur=0.16, seed=14):
     return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
 
 
+# ------------------------------------------------------------------ long documentary (Titan): real-world sounds
+def _lp(x, f):
+    return sosfilt(butter(2, f, btype="low", fs=SR, output="sos"), x).astype(np.float32)
+
+
+def _hp(x, f):
+    return sosfilt(butter(2, f, btype="high", fs=SR, output="sos"), x).astype(np.float32)
+
+
+def ocean(dur=4.0, seed=21, attack=1.2, release=1.2):
+    """Deep-ocean room tone: almost nothing but very low water rumble (brown noise under 180 Hz) with a slow swell and
+    a faint 300-900 Hz wash.  Meant to sit far under the voice, like a hydrophone's background."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    w = rng.standard_normal(n).astype(np.float32)
+    brown = _lp(np.cumsum(w).astype(np.float32) * 0.02, 180)
+    brown = _hp(brown, 25)
+    wash = 0.12 * _bp(w, 300, 900)
+    out = (brown / (np.abs(brown).max() + 1e-9) + wash) * _wobble(n, rng, 0.25, 0.3)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def sea(dur=4.0, seed=22, attack=1.0, release=1.0):
+    """Open-sea surface: broadband wash (200-3500 Hz) breathing with the swell (~6-9 s), small lapping splashes against
+    a hull, and a low body.  Matched by ear to field recordings of open water from a ship's deck."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n).astype(np.float32)
+    swell = 0.55 + 0.45 * np.sin(2 * np.pi * t / 7.3 + rng.uniform(0, 6)) * np.sin(2 * np.pi * t / 3.1 + 1.0)
+    wash = _bp(w, 200, 3500) * swell
+    lap = np.zeros(n, np.float32)
+    for _ in range(rng.poisson(1.1 * dur)):
+        i = int(rng.uniform(0, n))
+        m = int(rng.uniform(0.15, 0.45) * SR)
+        seg = _bp(rng.standard_normal(m).astype(np.float32), 400, 2500) * np.sin(np.linspace(0, np.pi, m)) ** 2
+        lap[i:i + m] += seg[: n - i] * rng.uniform(0.3, 0.7)
+    low = 0.6 * _lp(w, 160) * swell
+    out = _fade(wash + lap + low, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def engine(dur=4.0, seed=23, attack=1.0, release=1.0):
+    """A ship's diesel heard across the deck: a low harmonic hum (firing ~ 23 Hz and its harmonics up to ~300 Hz, slightly
+    unsteady) with a little mechanical noise."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f0 = 23.0 * (1 + 0.004 * np.sin(2 * np.pi * t * 0.31))
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    out = sum(np.sin(k * ph + rng.uniform(0, 6)) / k ** 0.8 for k in range(1, 13)).astype(np.float32)
+    out = _lp(out, 320) + 0.15 * _bp(rng.standard_normal(n).astype(np.float32), 300, 1200)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def wind(dur=4.0, seed=24, attack=1.0, release=1.0):
+    """Cold wind across an open parking lot: band-passed noise 150-2500 Hz with slow gusts, no whistle."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    w = rng.standard_normal(n).astype(np.float32)
+    out = (_bp(w, 150, 900) + 0.35 * _bp(w, 900, 2500)) * _wobble(n, rng, 0.4, 0.6) ** 2
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def hullbang(dur=1.2, seed=25):
+    """The dive-80 bang as heard inside the hull: one sharp broadband crack (0.5 ms rise, 2-9 kHz, ~6 ms) - the sound of a
+    laminate letting go - on a short low body thump (hull breathing mode ~ 70 Hz) and a brief inharmonic ring of the
+    titanium rings and domes (modes 310-1650 Hz, 60-250 ms).  Short and dry: no boom, no reverb tail."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    crack = _bp(rng.standard_normal(n).astype(np.float32), 2000, 9000) * _env(n, 0.0005, 0.006)
+    body = np.sin(2 * np.pi * np.cumsum(70 + 40 * np.exp(-t * 40)) / SR) * _env(n, 0.001, 0.09)
+    ring = np.zeros(n, np.float32)
+    for f, d, a in ((310, 0.25, 0.35), (545, 0.16, 0.3), (880, 0.10, 0.25), (1210, 0.07, 0.2), (1650, 0.06, 0.15)):
+        ring += (a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * np.exp(-t / d)).astype(np.float32)
+    ring *= np.minimum(1.0, t / 0.0008).astype(np.float32)
+    out = 1.0 * crack + 0.9 * body + 0.45 * ring
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.05 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
+
+
+def collapse(dur=0.9, seed=26):
+    """The implosion as shown (deep water, very close): one compact broadband impulse - a single sharp crack and a short
+    heavy low thump (55 Hz, 120 ms), then nothing.  Deliberately short and unsensational."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    crack = _bp(rng.standard_normal(n).astype(np.float32), 700, 7000) * _env(n, 0.0006, 0.012)
+    body = np.sin(2 * np.pi * np.cumsum(55 + 70 * np.exp(-t * 30)) / SR) * _env(n, 0.002, 0.12)
+    out = _lp(crack, 6000) + 1.1 * body
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.06 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
+
+
+def farbang(dur=1.6, seed=27):
+    """The bang heard on the support ship, 3.3 km above: everything above ~350 Hz is gone; a dull, soft-edged low thud
+    (onset 8 ms, 45-110 Hz, ~0.35 s) with a faint water-borne after-rumble.  Quiet and plain."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    thud = np.sin(2 * np.pi * np.cumsum(45 + 65 * np.exp(-t * 14)) / SR) * _env(n, 0.008, 0.18)
+    rum = _lp(rng.standard_normal(n).astype(np.float32), 140) * _env(n, 0.02, 0.45) * 0.5
+    out = _lp(thud + rum, 350)
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.1 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.9).astype(np.float32)
+
+
+def crackle(dur=1.5, seed=28, rate=9.0):
+    """Acoustic emission: a few tiny dry fibre snaps (0.3 ms broadband clicks 3-12 kHz, random spacing), very quiet."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    out = np.zeros(n, np.float32)
+    m = int(0.004 * SR)
+    for _ in range(rng.poisson(rate * dur)):
+        i = int(rng.uniform(0, n - m))
+        out[i:i + m] += _bp(rng.standard_normal(m).astype(np.float32), 3000, 12000) * _env(m, 0.0002, 0.0008) * rng.uniform(0.3, 1.0)
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
+
+
 KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop,
-         "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click}
-SUSTAINED = ("flow", "hiss", "gurgle")
+         "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click,
+         "ocean": ocean, "sea": sea, "engine": engine, "wind": wind, "hullbang": hullbang, "collapse": collapse,
+         "farbang": farbang, "crackle": crackle}
+SUSTAINED = ("flow", "hiss", "gurgle", "ocean", "sea", "engine", "wind", "crackle")
 
 
 def place(events, total_seconds):
