@@ -16,6 +16,7 @@ the channel rules below, whatever the topic.
 9. ENDING: end on the last word with no silent tail. The final shot is the best-looking shot, and the last frame matches the first shot so the video loops.
 10. QUALITY OVER LENGTH: no filler, but the story sets the length (up to 2:59). Never skip a step to save time.
 11. Render at 1080x1920.
+12. No floating parts — every object rests on or is attached to its support. Run the gap check before rendering.
 
 ### How the engine supports these rules
 
@@ -27,3 +28,17 @@ the channel rules below, whatever the topic.
 - Captions: `"caption_y": 0.65`, `"caption_snap": true`, `"title_card": false`; labels: `"label_px"` (58 by default) and `"label_right": 0.85`.
 - Real materials: `"render": {"engine": "cycles", "denoise": true}` (Cycles with OpenImageDenoise) when liquids, glass or metal must look real.
 - Never commit videos, audio, `.blend` files or keys; renders stay in `out/` (git-ignored).
+- Gap check: `make_short.py` runs `engine/blender/gapcheck.py` before every render and refuses to start if anything floats (`--gapcheck` runs only the check). It builds every shot at its start and end and flags any part more than 1 cm from everything else, and any group of parts not connected to a ground (floor, deck, sea, seafloor). For each one it reports the gap from its lowest point to the surface below. Parts that really are free (a submerged sub, drifting particles, diagram arrows) must be listed in the hero's `"free"` with a reason, and ground surfaces in `"ground"`.
+
+## LONG VIDEO RULES
+
+These apply to long videos (landscape explainers of several minutes). Every Unsealed Lab rule above still applies except where this section replaces it.
+
+1. FORMAT: landscape 1920x1080, 30 fps (`"format": "landscape"` in `shots.json`). The story sets the length; no filler.
+2. CHAPTERS: the script is split into chapters with `# [CHn TITLE]` markers. Each chapter opens with a title card that snaps in. The video ships with YouTube chapter timestamps (`out/<slug>/chapters.txt`, first chapter at 0:00).
+3. RESPECT FOR REAL DISASTERS: no people, faces or bodies, no gore, no sensationalism, no slow motion of the moment of failure; the failure is shown clean and fast. Facts are checked against the official reports, and sources are listed in `brief.md`. If the script disagrees with a source, stop and ask before changing a word.
+4. CAMERA: documentary moves; no shot is held longer than about 5 seconds, and the angle changes on every line.
+5. VOICE: the same Gemini voice as the Shorts, split into about 5 requests by chapter group (`# voice-group` markers in `script.txt`; the free tier allows 10 requests a day). Takes are cached.
+6. CAPTIONS AND LABELS: captions in the lower third, snapping in; labels never overlap captions.
+7. SOUND: a different music mood per chapter, ducked under the voice; quiet real ambience; -14 LUFS, true peak -1 dB, clipping check on the final mp4.
+8. THUMBNAIL: 1280x720, the hero object at its most telling moment, with at most 4 big words.
