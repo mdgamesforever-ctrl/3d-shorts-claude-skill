@@ -965,54 +965,88 @@ def ship(x0=0.0):
     for i in range(len(st) - 1):
         for j in range(len(st[0])):
             j2 = (j + 1) % len(st[0])
-            bm.faces.new((st[i][j], st[i + 1][j], st[i + 1][j2], st[i][j2]))
+            f = bm.faces.new((st[i][j], st[i + 1][j], st[i + 1][j2], st[i][j2]))
+            f.material_index = 1 if j == 3 else 0              # the hull's flat top is the weather deck
     bm.faces.new(st[0])
     bm.faces.new(st[-1][::-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    hull = _obj("ship_hull", bm, [hullm], smooth=True)
+    hull = _obj("ship_hull", bm, [hullm, deckm], smooth=True)
+    for pl in hull.data.polygons:                             # the deck stays flat-shaded
+        if pl.material_index == 1:
+            pl.use_smooth = False
     parts.append(hull)
-    parts.append(K.box((-4, 0, 3.05), (56, 13.6, 0.12), "ship_deck", deckm))
-    # superstructure: three levels, window rows on every side, bridge on top
-    levels = [(14.0, 22.0, 13.2, 2.7, 4.45), (15.0, 18.5, 12.4, 2.6, 7.1), (16.0, 15.0, 11.6, 2.6, 9.7), (16.8, 11.5, 10.8, 2.5, 12.25)]
-    for k, (x, l, w, hgt, z) in enumerate(levels):
-        parts.append(_bevel(K.box((x, 0, z), (l, w, hgt), f"ship_deckhouse{k}", white), 0.12))
+    # Everything stands on the weather deck: DECK = 4.1 m, flat and full beam (+-7.2 m) from x -28.4 (stern taper)
+    # to x 11.9 (where the bow starts to narrow).  Nothing is placed outside that outline.
+    DECK = 4.1
+    # superstructure: four levels, each fully on the one below (centre x, length, width, height), bridge on top
+    levels = [(2.0, 19.0, 12.4, 2.7), (2.5, 17.0, 11.6, 2.6), (3.0, 15.0, 10.8, 2.6), (3.5, 13.0, 10.0, 2.5)]
+    z = DECK
+    for k, (x, l, w, hgt) in enumerate(levels):
+        parts.append(_bevel(K.box((x, 0, z + hgt / 2), (l, w, hgt), f"ship_deckhouse{k}", white), 0.12))
         for side in (1, -1):
             for wx in np.arange(x - l / 2 + 1.2, x + l / 2 - 0.8, 1.6):
-                parts.append(K.box((wx, side * (w / 2 + 0.01), z + 0.25), (0.9, 0.04, 0.75), f"win{k}{side}{wx:.1f}", glass))
-        parts.append(K.box((x + l / 2 + 0.01, 0, z + 0.25), (0.04, w * 0.8, 0.75), f"winfront{k}", glass))
-    # bridge: its floor on the top deckhouse roof (z 13.5), roof slab on top of it (top z 15.92)
-    parts.append(_bevel(K.box((17.6, 0, 14.65), (7.2, 14.6, 2.3), "ship_bridge", white), 0.1))
-    parts.append(K.box((21.22, 0, 14.85), (0.06, 14.0, 1.05), "ship_bridge_win", glass))
+                parts.append(K.box((wx, side * (w / 2 + 0.01), z + hgt / 2 + 0.25), (0.9, 0.04, 0.75), f"win{k}{side}{wx:.1f}", glass))
+        parts.append(K.box((x + l / 2 + 0.01, 0, z + hgt / 2 + 0.25), (0.04, w * 0.8, 0.75), f"winfront{k}", glass))
+        z += hgt
+    top = z                                                   # 14.5: roof of the top deckhouse
+    # bridge on the top deckhouse; its wings overhang the sides (as real bridge wings do), never past the hull beam
+    bx, bl, bw, bh = 6.0, 7.2, 14.0, 2.3
+    parts.append(_bevel(K.box((bx, 0, top + bh / 2), (bl, bw, bh), "ship_bridge", white), 0.1))
+    parts.append(K.box((bx + bl / 2 + 0.01, 0, top + bh / 2 + 0.2), (0.04, bw - 0.6, 1.05), "ship_bridge_win", glass))
     for side in (1, -1):
-        parts.append(K.box((17.6, side * 7.31, 14.85), (6.6, 0.06, 1.05), f"ship_bridge_side{side}", glass))
-    parts.append(K.box((17.6, 0, 15.86), (7.6, 15.2, 0.12), "ship_bridge_roof", white))
-    roof = 15.92
-    # funnel: base flush on the bridge roof, centred, at the aft end of the roof (behind the bridge block), black top
-    parts.append(_bevel(K.box((15.4, 0, roof + 1.9), (2.6, 2.4, 3.8), "ship_funnel", white), 0.25))
-    parts.append(K.box((15.4, 0, roof + 3.8 + 0.25), (2.62, 2.42, 0.5), "ship_funnel_top", black))
+        parts.append(K.box((bx, side * (bw / 2 + 0.01), top + bh / 2 + 0.2), (bl - 0.6, 0.04, 1.05), f"ship_bridge_side{side}", glass))
+    roof = top + bh + 0.12                                    # roof slab on the bridge (top 16.92)
+    parts.append(K.box((bx, 0, roof - 0.06), (bl + 0.4, bw + 0.2, 0.12), "ship_bridge_roof", white))
+    # funnel: base flush on the bridge roof, centred, at the aft end of the roof, black top on the funnel
+    parts.append(_bevel(K.box((bx - 2.3, 0, roof + 1.9), (2.6, 2.4, 3.8), "ship_funnel", white), 0.25))
+    parts.append(K.box((bx - 2.3, 0, roof + 3.8 + 0.25), (2.6, 2.4, 0.5), "ship_funnel_top", black))
     # mast on the roof, forward of the funnel
-    parts.append(K.cylinder((19.4, 0, roof), (19.4, 0, roof + 8.0), 0.22, "ship_mast", white))
-    parts.append(K.box((19.4, 0, roof + 6.0), (0.18, 4.2, 0.18), "ship_yard", white))
-    parts.append(K.box((19.4, 0, roof + 7.07), (0.4, 3.6, 0.14), "ship_radar", grey))
-    parts.append(K.cylinder((19.4, 1.4, roof + 6.09), (19.4, 1.4, roof + 7.6), 0.06, "ship_radome_post", white))
-    parts.append(K.sphere((19.4, 1.4, roof + 7.9), 0.4, "ship_radome", white))
-    # lifeboat hangs in two davits standing on the level-0 roof (z 5.8) against the level-1 wall (y 6.2)
-    parts.append(_bevel(K.box((10.0, 7.0, 7.7), (5.2, 1.9, 1.7), "ship_lifeboat", orange), 0.6, 4))
-    for dx in (-1.6, 1.6):
-        parts.append(K.cylinder((10.0 + dx, 6.3, 5.8), (10.0 + dx, 6.3, 9.3), 0.12, f"davit_post{dx}", grey))
-        parts.append(K.cylinder((10.0 + dx, 6.2, 9.2), (10.0 + dx, 7.1, 9.2), 0.1, f"davit_arm{dx}", grey))
-        parts.append(K.cylinder((10.0 + dx, 7.0, 9.2), (10.0 + dx, 7.0, 8.5), 0.03, f"davit_fall{dx}", black))
-    for y in (5.4, -5.4):                                     # A-frame at the stern
-        parts.append(K.cylinder((-31.5, y, 3.1), (-33.8, y * 0.62, 11.0), 0.3, f"aframe{y}", yellow))
-    parts.append(K.cylinder((-33.8, 3.4, 11.0), (-33.8, -3.4, 11.0), 0.32, "aframe_top", yellow))
-    parts.append(K.cylinder((-6.0, -4.0, 3.1), (-6.0, -4.0, 6.8), 0.45, "crane_post", yellow))
-    parts.append(K.cylinder((-6.0, -4.0, 6.6), (-14.5, -2.0, 10.2), 0.22, "crane_jib", yellow))
-    for y in (6.85, -6.85):                                  # bulwark rails
-        parts.append(K.box((-8, y, 4.45), (48, 0.06, 0.06), f"rail{y}", white))
-        for x in np.arange(-31, 16, 2.5):
-            parts.append(K.box((x, y, 4.0), (0.05, 0.05, 0.9), f"stanchion{y}{x:.1f}", white))
-    for k, x in enumerate((-22, -15.5)):                     # deck containers
-        parts.append(K.box((x, 2.8, 4.4), (6.0, 2.4, 2.6), f"container{k}", mat_simple(f"cont{k}", "#35596a" if k else "#7d827f", 0.2, 0.6)))
+    mx = bx + 2.2
+    parts.append(K.cylinder((mx, 0, roof), (mx, 0, roof + 8.0), 0.22, "ship_mast", white))
+    parts.append(K.box((mx, 0, roof + 6.0), (0.18, 4.2, 0.18), "ship_yard", white))
+    parts.append(K.box((mx, 0, roof + 7.07), (0.4, 3.6, 0.14), "ship_radar", grey))
+    parts.append(K.cylinder((mx, 1.4, roof + 6.09), (mx, 1.4, roof + 7.6), 0.06, "ship_radome_post", white))
+    parts.append(K.sphere((mx, 1.4, roof + 7.9), 0.4, "ship_radome", white))
+    # lifeboat in two davits: posts stand on the level-0 roof outside the level-1 wall, arms reach out over the boat
+    l0x, l0l, l0w, l0h = levels[0]
+    l1w = levels[1][2]
+    r0 = DECK + l0h                                           # 6.8
+    by, bz = l1w / 2 + 0.1 + 0.95, r0 + 1.6 + 0.85            # boat clear of the wall and of the roof
+    parts.append(_bevel(K.box((4.0, by, bz), (5.2, 1.9, 1.7), "ship_lifeboat", orange), 0.6, 4))
+    py_ = l1w / 2 + 0.2
+    for px, ex in ((0.9, 2.2), (7.1, 5.8)):
+        parts.append(K.cylinder((px, py_, r0), (px, py_, bz + 1.6), 0.12, f"davit_post{px}", grey))
+        parts.append(K.cylinder((px, py_ - 0.1, bz + 1.5), (px, by, bz + 1.5), 0.1, f"davit_arm{px}", grey))
+        parts.append(K.cylinder((px, by, bz + 1.5), (ex, by, bz + 0.865), 0.03, f"davit_fall{px}", black))
+    # A-frame at the stern: feet on the deck, leaning aft over the transom
+    for y in (5.4, -5.4):                                   # each leg stands on a foot plate bolted to the deck
+        parts.append(K.box((-27.5, y, DECK + 0.1), (0.9, 0.9, 0.2), f"aframe_foot{y}", yellow))
+        parts.append(K.cylinder((-27.5, y, DECK + 0.2), (-32.8, y * 0.62, 12.0), 0.3, f"aframe{y}", yellow))
+    parts.append(K.cylinder((-32.8, 3.65, 12.0), (-32.8, -3.65, 12.0), 0.32, "aframe_top", yellow))
+    # deck crane aft of the superstructure, jib over the work deck
+    parts.append(K.cylinder((-12.0, -4.0, DECK), (-12.0, -4.0, DECK + 3.7), 0.45, "crane_post", yellow))
+    parts.append(K.cylinder((-12.0, -4.0, DECK + 3.5), (-20.5, -2.0, DECK + 7.1), 0.22, "crane_jib", yellow))
+    # guard rails along both sides of the work deck (stern taper -> superstructure), posts on the deck
+    for y in (6.6, -6.6):
+        parts.append(K.box((-17.9, y, DECK + 1.02), (20.2, 0.06, 0.06), f"rail{y}", white))
+        for x in np.arange(-27.5, -7.6, 2.5):
+            parts.append(K.box((x, y, DECK + 0.5), (0.05, 0.05, 1.0), f"stanchion{y}{x:.1f}", white))
+    # welded assemblies are one object each (a jib welded into its post is not one part passing through another)
+    def weld(prefixes, name):
+        grp = [o for o in parts if o.name.startswith(prefixes)]
+        for o in grp:
+            parts.remove(o)
+        parts.append(K.join(grp, name))
+    weld(("crane_",), "ship_crane")
+    weld(("aframe",), "ship_aframe")
+    weld(("ship_mast", "ship_yard", "ship_radar", "ship_radome"), "ship_mast_assembly")
+    weld(("ship_funnel",), "ship_funnel_stack")
+    for px in (0.9, 7.1):
+        weld((f"davit_post{px}", f"davit_arm{px}", f"davit_fall{px}"), f"ship_davit{px}")
+    for y in (6.6, -6.6):
+        weld((f"rail{y}", f"stanchion{y}"), f"ship_railing{y}")
+    for k, x in enumerate((-22.2, -15.8)):                     # deck containers, 40 cm apart
+        parts.append(K.box((x, 2.8, DECK + 1.3), (6.0, 2.4, 2.6), f"container{k}", mat_simple(f"cont{k}", "#35596a" if k else "#7d827f", 0.2, 0.6)))
     for o in parts:
         o.data.transform(Matrix.Translation((x0, 0, 0)))
     return parts
@@ -1340,7 +1374,7 @@ def build(set="vessel", **kw):
         h_parts["ocean"] = [oc]
         sh = ship(float(kw.get("ship_x", 0.0)))
         h_parts["ship"] = sh
-        anchors["ship"] = (17.0, 0.0, 15.0)
+        anchors["ship"] = (5.0, 0.0, 15.0)
         root = bpy.data.objects.new("ship_root", None)
         bpy.context.scene.collection.objects.link(root)
         for o in sh:
@@ -1588,7 +1622,12 @@ def build(set="vessel", **kw):
             cam.data.clip_start, cam.data.clip_end = clip
     after.append(_clip)
     h = K.hero_dict(h_parts, shell=[], modules=[], spin={}, anchors=anchors, flows=flows, notes=notes)
-    h["free"], h["ground"], h["floor_z"] = free, ground, floor_z
+    embed_ok = {}
+    if set == "surface":
+        embed_ok["ocean"] = "sea surface: the ship's hull floats in the water up to its waterline"
+    if set == "seafloor":
+        embed_ok["seafloor"] = "sediment: wreckage sinks into the soft seafloor"
+    h["free"], h["ground"], h["floor_z"], h["embed_ok"] = free, ground, floor_z, embed_ok
     if animate_fns:
         def animate(s, t, fns=tuple(animate_fns)):
             for fn in fns:

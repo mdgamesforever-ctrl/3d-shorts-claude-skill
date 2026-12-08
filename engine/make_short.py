@@ -282,8 +282,9 @@ def drop_broken_frames(d):
 
 
 def do_gapcheck(project, cfg, out, a):
-    """No floating parts: build every shot's scene (start and end of the shot) and refuse to render when any object
-    is not resting on / attached to its support (engine/blender/gapcheck.py).  Cached on the hero code + shots.json."""
+    """No floating parts, no clipping: build every shot's scene (start and end of the shot) and refuse to render when
+    any object is not resting on / attached to its support, or passes through another object (engine/blender/gapcheck.py:
+    gap check + intersection check).  Cached on the hero code + shots.json."""
     blender = find_blender()
     if not blender:
         die("Blender not found", "run python engine/setup/doctor.py")
@@ -307,8 +308,9 @@ def do_gapcheck(project, cfg, out, a):
         if ln.startswith(("gapcheck", "    s=")):
             print(ln)
     if r.returncode != 0:
-        die("floating parts found (see above and out/<slug>/gapcheck.json) - every object must rest on or be attached to "
-            "its support", "CLAUDE.md: no floating parts; run with --no-gapcheck only to look at a broken scene")
+        die("floating or clipping parts found (see above and out/<slug>/gapcheck.json) - every object must rest on or be "
+            "attached to its support, and no object may pass through another",
+            "CLAUDE.md: no floating parts, no clipping; run with --no-gapcheck only to look at a broken scene")
     if not want:
         open(sp, "w").write(sig)
 
@@ -546,7 +548,7 @@ def main():
     ap.add_argument("--max-seconds", type=float, help="tighten the voice (lead, gaps, tail, inner pauses) to fit this length")
     ap.add_argument("--fade-out", type=float, default=0.0, help="fade the last N seconds of the mix")
     ap.add_argument("--skip-verify", action="store_true")
-    ap.add_argument("--gapcheck", action="store_true", help="only run the no-floating-parts check and stop")
+    ap.add_argument("--gapcheck", action="store_true", help="only run the gap + intersection (clipping) checks and stop")
     ap.add_argument("--no-gapcheck", action="store_true", help="render even if parts float (debugging only)")
     a = ap.parse_args()
     project = os.path.abspath(a.project)
