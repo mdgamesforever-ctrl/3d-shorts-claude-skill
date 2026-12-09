@@ -98,7 +98,7 @@ shot("L03c", [3], deepv(arrows=True, arrows_from=0.0, arrows_to=1.0, arrows_puls
 
 # ======================================================================= CH1 THE PRESSURE
 shot("L04a", [4], sub(cut=True, fill=1.6), cam([1.8, -3.4, 0.6], [-0.6, 0, -0.2], [0.4, -3.6, 0.5], lens=30), frac=[0, 0.55])
-shot("L04b", [4], sub(rise=-0.9), cam([2.6, -3.0, 4.6], [-0.5, 0, -0.5], [2.2, -2.6, 4.0], lens=32, shift_x=-0.18),
+shot("L04b", [4], sub(rise=-0.9), cam([3.4, -4.2, 6.4], [-0.5, 0, -0.5], [3.0, -3.8, 5.8], lens=32, shift_x=-0.18),
      frac=[0.55, 1], panel={"type": "pressure", "rect": [0.05, 0.10, 0.42, 0.62], "from": 0, "to": 3800, "rows": 1, "t": 0.1})
 shot("L05", [5], deepv(arrows=True, arrows_from=0.15, arrows_to=0.6), orb(VC, 6.8, -60, 6, 38, az1=-48, shift_x=-0.16),
      panel={"type": "pressure", "rect": [0.56, 0.10, 0.95, 0.62], "from": 0, "to": 40, "rows": 2, "t": 0.2})
@@ -175,7 +175,7 @@ shot("L33", [33], deepv(cut="half", gauge_hot=HALF_HOT, acoustic_hot_at=0.0, fil
      cam([1.7, -2.0, -0.2], [-0.3, 0.35, 0.25], [1.5, -2.15, -0.05], lens=28, shift_x=0.2),
      panel={"type": "event_trace", "rect": PANEL_R, "title": "DIVE 80 - BOTH SYSTEMS", "at": 0.3, "t": 0.1})
 shot("L34a", [34], sub(cut=True, fill=1.8, move=[[0, 0, 0], [0.9, 0.0, -0.003], [2.4, 0.0, -0.003]]),
-     cam([1.55, -2.6, -0.55], [0.75, -0.3, -0.75], [1.4, -2.5, -0.5], lens=40), frac=[0, 0.68],
+     cam([2.5, -3.7, -0.15], [0.6, 0, -0.75], [2.3, -3.5, -0.1], lens=36), frac=[0, 0.68],
      labels=[{"text": "cradle", "part": "cradle", "t": 0.6}])
 shot("L34b", [34], sub(cut=True, fill=1.8, move=[[0, 0.0, -0.003], [0.35, 0.0, 0.0]]),
      cam([-0.2, -3.0, 0.2], [0.5, 0, -0.6], lens=36), frac=[0.68, 1])
@@ -220,7 +220,7 @@ shot("L48b", [48], deepv(arrows=True, arrows_from=1.0, arrows_to=1.0, arrows_pul
 shot("L49", [49], deepv(cut="quarter", delam=1.0, delam_glow=0.9, delam_grow=[0.0, 0.8]),
      cam([0.1, -0.9, 0.5], list(FACE(0.3)), [0.22, -0.82, 0.54], lens=44))
 DENT = (0.25, -0.073, 0.834)
-shot("L50", [50], deepv(collapse=[0.5, 0.62, 0.0, 0.33]), cam([1.7, -3.0, 2.6], [0.25, 0, 0.55], [1.5, -2.7, 2.3], lens=40),
+shot("L50", [50], deepv(collapse=[0.5, 0.62, 0.0, 0.33]), cam([2.6, -4.0, 2.7], [0.25, 0, 0.3], [2.3, -3.6, 2.4], lens=38),
      labels=[{"text": "local buckling", "at": list(DENT), "t": 1.2}])
 shot("L51", [51], deepv(collapse=[0.0, 0.01, 0.33, 0.33], arrows=True, arrows_from=0.6, arrows_to=1.0, arrows_pulse=0.1),
      orb(VC, 7.0, 42, 8, 38, az1=32))

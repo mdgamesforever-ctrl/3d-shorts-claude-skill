@@ -357,7 +357,7 @@ def check_shot(cfg, project, shot, t0, seconds, tol, ctol, every=10, fps=30):
         res["clipping"] += cl
         res["clip_exempt"].update(cex)
     res["moving"] = sorted(moving_all)[:60]
-    res["exempt"].update({k_: v for k_, v in (hero.get("self_group", {}) or {}).items() if k_ in res["clip_exempt"]})
+    res["clip_exempt"].update({k_: v for k_, v in selfg.items() if any(o.name in base for o in hero["parts"].get(k_, []))})
     return res
 
 

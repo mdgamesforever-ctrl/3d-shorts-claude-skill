@@ -1527,13 +1527,13 @@ def build(set="vessel", **kw):
 
         def _gh(s, t, gha=gha, gsq=gsq, gobs=gobs):
             tl = t - T0
-            on = set(kw.get("gauge_hot", ()))
+            on = {*kw.get("gauge_hot", ())}
             for tt, idx in (gha or []):
                 if tl >= float(tt):
-                    on |= set(idx)
+                    on |= {*idx}
             if gsq:
                 n = int(len(gobs) * (tl - gsq[0]) / max(1e-3, gsq[1] - gsq[0])) + (1 if tl >= gsq[0] else 0)
-                on |= set(range(max(0, min(len(gobs), n))))
+                on |= {*range(max(0, min(len(gobs), n)))}
             for k, o in gobs.items():
                 if o is not None:
                     want = m_hot if k in on else m_cold
