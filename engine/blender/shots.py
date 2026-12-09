@@ -108,6 +108,9 @@ def main():
     if str(rc.get("engine", "")).lower() == "cycles":
         S.use_cycles(samples, denoise=rc.get("denoise", True), bounces=rc.get("bounces"), threshold=rc.get("adaptive", 0.02))
         bpy.context.scene.render.use_persistent_data = bool(rc.get("persistent", False))
+    for k, v in (rc.get("eevee") or {}).items():          # shots.json "render": {"eevee": {"use_raytracing": false, ...}}
+        if hasattr(bpy.context.scene.eevee, k):
+            setattr(bpy.context.scene.eevee, k, v)
     if hero.get("after_studio"):
         hero["after_studio"]()
 

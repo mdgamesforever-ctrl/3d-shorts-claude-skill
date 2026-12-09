@@ -5,6 +5,14 @@
  "hero": {
   "script": "hero.py"
  },
+ "render": {
+  "eevee": {
+   "use_raytracing": false,
+   "shadow_ray_count": 1,
+   "shadow_step_count": 4,
+   "shadow_resolution_scale": 0.5
+  }
+ },
  "caption_snap": true,
  "title_card": false,
  "title_card_long": {
