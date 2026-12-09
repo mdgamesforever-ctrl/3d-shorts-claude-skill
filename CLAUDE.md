@@ -16,8 +16,8 @@ the channel rules below, whatever the topic.
 9. ENDING: end on the last word with no silent tail. The final shot is the best-looking shot, and the last frame matches the first shot so the video loops.
 10. QUALITY OVER LENGTH: no filler, but the story sets the length (up to 2:59). Never skip a step to save time.
 11. Render at 1080x1920.
-12. No floating parts — every object rests on or is attached to its support. Run the gap check before rendering.
-13. No clipping — objects never pass through each other. Run the intersection check together with the gap check before rendering.
+12. No floating parts — every object rests on or is attached to its support. Run the gap check before rendering. Objects that move are checked every 10 frames, not only on the first and last frame.
+13. No clipping — objects never pass through each other. Run the intersection check together with the gap check before rendering. Objects that move are checked every 10 frames, not only on the first and last frame.
 
 ### How the engine supports these rules
 
@@ -29,8 +29,8 @@ the channel rules below, whatever the topic.
 - Captions: `"caption_y": 0.65`, `"caption_snap": true`, `"title_card": false`; labels: `"label_px"` (58 by default) and `"label_right": 0.85`.
 - Real materials: `"render": {"engine": "cycles", "denoise": true}` (Cycles with OpenImageDenoise) when liquids, glass or metal must look real.
 - Never commit videos, audio, `.blend` files or keys; renders stay in `out/` (git-ignored).
-- Gap check: `make_short.py` runs `engine/blender/gapcheck.py` before every render and refuses to start if anything floats (`--gapcheck` runs only the check). It builds every shot at its start and end and flags any part more than 1 cm from everything else, and any group of parts not connected to a ground (floor, deck, sea, seafloor). For each one it reports the gap from its lowest point to the surface below. Parts that really are free (a submerged sub, drifting particles, diagram arrows) must be listed in the hero's `"free"` with a reason, and ground surfaces in `"ground"`.
-- Intersection check: the same script, on the same scenes, samples every pair of separate objects whose bounds overlap and measures how deep one sits inside the other. More than 2 cm is clipping (walls through a hull, a deckhouse sunk into a deck), and the render does not start. Shallow contact, such as a window set 1 cm into its wall or a foot on the floor, is attachment. Welded assemblies (a crane's post and jib) are joined into one object. Parts that are meant to be inside something (a hull in the sea surface, wreckage in sediment) must be listed in the hero's `"embed_ok"` with a reason.
+- Gap check: `make_short.py` runs `engine/blender/gapcheck.py` before every render and refuses to start if anything floats (`--gapcheck` runs only the check). It checks every object on the first and last frame of each shot, and in between, every 10th frame, it re-checks only the objects that move in that shot. Parts that move together as one rigid body (a ship riding the swell) are not re-checked against each other. Results are cached per shot, so an unchanged shot is not checked again. It flags any part more than 1 cm from everything else, and any group of parts not connected to a ground (floor, deck, sea, seafloor). For each one it reports the gap from its lowest point to the surface below. Parts that really are free (a submerged sub, drifting particles, diagram arrows) must be listed in the hero's `"free"` with a reason, and ground surfaces in `"ground"`.
+- Intersection check: the same script, on the same scenes, samples every pair of separate objects whose bounds overlap and measures how deep one sits inside the other. More than 2 cm is clipping (walls through a hull, a deckhouse sunk into a deck), and the render does not start. Shallow contact, such as a window set 1 cm into its wall or a foot on the floor, is attachment. Welded assemblies (a crane's post and jib) are joined into one object. Parts that are meant to be inside something (a hull in the sea surface, wreckage in sediment) must be listed in the hero's `"embed_ok"` with a reason. A part that deforms on purpose (carbon layers separating, a hull collapsing) is listed in `"self_group"` with a reason: it is checked against other objects only, never against itself.
 
 ## LONG VIDEO RULES
 
