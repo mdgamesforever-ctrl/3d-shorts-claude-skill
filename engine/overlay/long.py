@@ -30,6 +30,7 @@ def _fmt(n):
 
 # ------------------------------------------------------------------ chapter title cards
 def chapter_card(ov, layer, t, hold=2.8):
+    """Draws the chapter card if one is up at t; returns its bottom pixel row (or None) so top-left cards stack under it."""
     cfg = ov.cfg
     for c in ov.chapters:
         if c["line"] == 0:                                   # the hook: show the video's title card later instead
@@ -39,12 +40,13 @@ def chapter_card(ov, layer, t, hold=2.8):
             ln = ov.lines[int(tc.get("line", 0))]
             t0, t1 = ln["start"], ln["start"] + float(tc.get("hold", 3.2))
             if t0 <= t < t1:
-                _card(ov, layer, tc.get("kicker", ""), tc.get("title", cfg.get("title", "")), tc.get("sub", ""), big=True)
+                return _card(ov, layer, tc.get("kicker", ""), tc.get("title", cfg.get("title", "")), tc.get("sub", ""), big=True)
             continue
         t0 = float(c["start"]) + 0.1
         if t0 <= t < t0 + hold:
             n = c["tag"].replace("CH", "")
-            _card(ov, layer, f"CHAPTER {n}", c["title"].upper(), "")
+            return _card(ov, layer, f"CHAPTER {n}", c["title"].upper(), "")
+    return None
 
 
 def _card(ov, layer, kicker, title, sub, big=False):
@@ -69,10 +71,12 @@ def _card(ov, layer, kicker, title, sub, big=False):
         yy += lh
     if sub:
         d.text((x, yy + int(6 * s)), sub, font=fs, fill=(205, 225, 228, 255))
+    return y + hgt + pad * 0.4
 
 
 # ------------------------------------------------------------------ cards (date stamps, readouts)
-def cards(ov, layer, shot, t):
+def cards(ov, layer, shot, t, below=None):
+    """below: bottom row of a chapter card on screen - top-left cards are placed under it instead of behind it."""
     for cd in shot.get("cards", []):
         if t < float(cd.get("t", 0.0)) or ("until" in cd and t >= float(cd["until"])):
             continue
@@ -95,6 +99,8 @@ def cards(ov, layer, shot, t):
         else:
             x = ov.W * 0.05 if "l" in pos else ov.W * 0.95 - w
             y = ov.H * 0.08 if "t" in pos else ov.caption_band()[0] - h - pad * 2
+            if below is not None and pos == "tl":
+                y = max(y, below + pad * 1.6)
         d.rounded_rectangle((x - pad, y - pad * 0.8, x + w + pad, y + h + pad * 0.6), radius=int(8 * s), fill=PANEL_BG + (205,))
         col = {"coral": CORAL, "mint": MINT, "amber": AMBER}.get(cd.get("color", "white"), WHITE)
         d.text((x, y), text, font=ft, fill=col + (255,))

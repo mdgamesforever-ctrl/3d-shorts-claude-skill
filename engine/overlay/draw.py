@@ -209,8 +209,8 @@ class Overlay:
         if self.land:
             from overlay import long as LONG
             LONG.panels(self, layer, shot, t_in_shot)
-            LONG.cards(self, layer, shot, t_in_shot)
-            LONG.chapter_card(self, layer, t_global)
+            below = LONG.chapter_card(self, layer, t_global)
+            LONG.cards(self, layer, shot, t_in_shot, below)
         self._labels(layer, shot.get("labels", []), anchors_now, t_in_shot)
         self._caption(layer, t_global)
         out = base.convert("RGBA")
