@@ -9,7 +9,7 @@ starting with # are ignored.
 Engines
   piper       (default) free, local, offline.  Voice = assets/voices/en_US-libritts_r-medium.onnx (CC BY 4.0), 904 speakers.
   gemini      needs GEMINI_API_KEY (Google AI Studio key).  Model: env GEMINI_TTS_MODEL (default gemini-2.5-flash-preview-tts),
-              voice: env GEMINI_VOICE (default Kore).  The WHOLE script is recorded in ONE request (free keys allow only a
+              voice: Charon (the Unsealed Lab voice for every video; --gemini-voice / shots.json "voice": {"name"} overrides).  The WHOLE script is recorded in ONE request (free keys allow only a
               few requests a day, and one take keeps the delivery continuous); the take is then split into the script lines
               at its pauses (see split_take) and cached, so re-runs and re-splits never call the API again.
               Delivery notes: <project>/voice_style.txt if present, else env GEMINI_TTS_STYLE, else a neutral default.
@@ -193,6 +193,7 @@ GAP_MAX, GAP_MIN = 0.40, 0.10       # gemini: pauses between lines are kept as s
 
 
 KIND = "short vertical explainer video"
+VOICE = "Charon"                      # Unsealed Lab voice for ALL videos, Shorts and long (CLAUDE.md)
 
 
 def gemini_prompt(lines, style):
@@ -211,7 +212,7 @@ def synth_gemini(text, out_wav):
     if not key:
         sys.exit("GEMINI_API_KEY is not set (get a key at https://aistudio.google.com/apikey) - or use --engine piper")
     model = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
-    voice = os.environ.get("GEMINI_VOICE", "Kore")
+    voice = VOICE
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     print(f"gemini: 1 request ({model}, voice {voice}, {len(text)} chars)", flush=True)
     d = _http_json(url, {"contents": [{"parts": [{"text": text}]}],
@@ -329,7 +330,7 @@ def gemini_lines(lines, outdir, takes_dir, style, first=0, report="split_report.
     """Whole script (or one voice group starting at script line `first`) -> one cached take -> per-line clips (also
     written to <out>/lines/NN.wav) and natural gaps."""
     prompt = gemini_prompt(lines, style)
-    h = hashlib.sha1(f"gemini-full|{os.environ.get('GEMINI_TTS_MODEL', '')}|{os.environ.get('GEMINI_VOICE', '')}|{prompt}".encode()).hexdigest()[:16]
+    h = hashlib.sha1(f"gemini-full|{os.environ.get('GEMINI_TTS_MODEL', '')}|{VOICE}|{prompt}".encode()).hexdigest()[:16]
     p = os.path.join(takes_dir, f"gemini_full_{h}.wav")
     if os.path.exists(p) and os.path.getsize(p) < 4096:
         os.remove(p)
@@ -377,7 +378,7 @@ def synth_elevenlabs(text, out_wav):
 
 
 def take(text, engine, speaker, speed, takes_dir):
-    h = hashlib.sha1(f"{engine}|{speaker}|{speed}|{os.environ.get('GEMINI_VOICE', '')}|{text}".encode()).hexdigest()[:16]
+    h = hashlib.sha1(f"{engine}|{speaker}|{speed}|{VOICE if engine == 'gemini' else ''}|{text}".encode()).hexdigest()[:16]
     p = os.path.join(takes_dir, f"{h}.wav")
     if os.path.exists(p) and os.path.getsize(p) < 2048:      # truncated by an interrupted run
         os.remove(p)
@@ -408,13 +409,16 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=None,
                     help="tight mode: short lead/gaps/tail, inner pauses <= 0.12 s, tail noise cut, 0.3 s fade, sped up if still too long")
     ap.add_argument("--style", default=None, help="gemini delivery notes (default: <project>/voice_style.txt)")
+    ap.add_argument("--gemini-voice", default=None, help="Gemini prebuilt voice (default Charon, the channel voice)")
     ap.add_argument("--kind", default=None, help='what the voice-over is for, in the gemini prompt ("long documentary video")')
     ap.add_argument("--chapter-gap", type=float, default=0.0, help="extra silence before the first line of every chapter but the first")
     ap.add_argument("--group-gap", type=float, default=0.3, help="silence between two voice groups (separate requests)")
     a = ap.parse_args()
-    global KIND
+    global KIND, VOICE
     if a.kind:
         KIND = a.kind
+    if a.gemini_voice:
+        VOICE = a.gemini_voice
     os.makedirs(os.path.join(a.outdir, "takes"), exist_ok=True)
     takes_dir = os.path.join(a.outdir, "takes")
     if a.audition:

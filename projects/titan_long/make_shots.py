@@ -114,7 +114,8 @@ shot("L10", [10], deepv(arrows=True, arrows_from=1.0, arrows_to=1.0, arrows_puls
 
 # ======================================================================= CH2 THE DESIGN
 SPH = (0.0, -3.2, -0.1)
-shot("L11", [11], cmp_(hide_vessel=True, sphere_cut=True), orb(SPH, 5.6, 22, 16, 40, az1=42))
+shot("L11a", [11], cmp_(hide_vessel=True, sphere_cut=True), orb(SPH, 5.6, 22, 16, 40, az1=32), frac=[0, 0.5])
+shot("L11b", [11], cmp_(hide_vessel=True, sphere_cut=True), orb(SPH, 4.8, 64, 5, 45, az1=74), frac=[0.5, 1])
 shot("L12", [12], cmp_(hide_vessel=True, sphere_arrows=True, arrows_from=0.1, arrows_to=1.0, arrows_pulse=0.08),
      orb(SPH, 6.2, -35, 10, 40, az1=-22))
 shot("L13", [13], cmp_(), cam([5.6, -9.4, 2.4], [0, -1.6, -0.15], [5.0, -9.0, 2.2], lens=35))
@@ -142,16 +143,21 @@ shot("L21", [21], lab(cut="quarter", glue_glow=[0.3, 1.3]), cam([1.05, -1.005, 0
      labels=[{"text": "glued", "at": [1.18, -0.355, 0.762], "t": 1.0}], still_at=0.75)
 shot("L22", [22], lab(cut="quarter", breathe={"c": 0.012, "ti": 0.002, "period": 2.2}),
      cam([1.6, -1.25, 1.55], [1.2, -0.3, 0.75], [1.45, -1.3, 1.4], lens=42), cards=[card("MOTION EXAGGERATED", "", 0.3, "tr", px=30)])
-shot("L23", [23], lab(cut="quarter", breathe={"c": 0.012, "ti": 0.002, "period": 1.6}),
-     cam([1.36, -0.96, 0.42], list(JOINT), [1.3, -0.9, 0.46], lens=50), cards=[card("MOTION EXAGGERATED", "", 0.2, "tr", px=30)])
+shot("L23a", [23], lab(cut="quarter", breathe={"c": 0.012, "ti": 0.002, "period": 1.6}),
+     cam([1.36, -0.96, 0.42], list(JOINT), [1.3, -0.9, 0.46], lens=50), frac=[0, 0.5], cards=[card("MOTION EXAGGERATED", "", 0.2, "tr", px=30)])
+shot("L23b", [23], lab(cut="quarter", breathe={"c": 0.012, "ti": 0.002, "period": 1.6}),
+     cam([JOINT[0] - 0.5, JOINT[1] - 0.75, JOINT[2] + 0.3], list(JOINT), [JOINT[0] - 0.42, JOINT[1] - 0.7, JOINT[2] + 0.26], lens=55),
+     frac=[0.5, 1], cards=[card("MOTION EXAGGERATED", "", 0.0, "tr", px=30)])
 shot("L24", [24], deepv(arrows=True, arrows_from=0.05, arrows_to=1.0, arrows_curve="updown", breathe={"c": 0.008, "ti": 0.0015, "period": 1.25}),
      orb(VC, 7.0, 62, 8, 38, az1=52), cards=[card("DIVE 1", "", 0.1, "tr", count=[1, 80, 0.2, 3.3], fmt="DIVE {}")])
 
 # ======================================================================= CH4 THE WARNING SYSTEM
 shot("L25", [25], lab(), orb(VC, 6.6, -52, 10, 38, az1=-30))
 shot("L26", [26], lab(cut="half", sensors_in=[0.2, 2.0]), cam([-1.6, -2.2, 0.2], [0.4, 0.3, 0.2], [-1.3, -2.1, 0.25], lens=28))
-shot("L27", [27], lab(cut="half", acoustic_hot_at=0.9), cam([0.25, -0.62, 0.05], [0.95, 0.06, 0.66], [0.4, -0.55, 0.1], lens=40),
-     labels=[{"text": "acoustic sensors", "anchor": "acoustic1", "t": 0.5}])
+shot("L27a", [27], lab(cut="half", acoustic_hot_at=0.9), cam([0.25, -0.62, 0.05], [0.95, 0.06, 0.66], [0.4, -0.55, 0.1], lens=40),
+     frac=[0, 0.5], labels=[{"text": "acoustic sensors", "anchor": "acoustic1", "t": 0.5}])
+shot("L27b", [27], lab(cut="half", acoustic_hot_at=0.0), cam([1.75, -1.3, 0.2], [0.95, 0.06, 0.6], [1.65, -1.2, 0.25], lens=38),
+     frac=[0.5, 1], labels=[{"text": "acoustic sensors", "anchor": "acoustic1", "t": 0.1}])
 shot("L28", [28], lab(cut="half", gauge_seq=[0.3, 2.6]), cam([-1.6, -1.0, -0.3], [0.3, 0.4, 0.3], [-1.35, -1.15, -0.2], lens=30),
      labels=[{"text": "strain gauges", "anchor": "gauge1", "t": 0.6}])
 shot("L29a", [29], deepv(arrows=True, arrows_from=0.0, arrows_to=1.0, arrows_curve="updown"), orb(VC, 7.4, 30, 10, 38, az1=38, shift_x=0.2),
@@ -167,8 +173,8 @@ shot("L30", [30], lab(cut="half", gauge_hot=HALF_HOT), cam([1.7, -2.0, -0.2], [-
 # ======================================================================= CH5 DIVE 80
 BANG_T = 1.12                           # "...a loud bang" - seconds into shot L32
 shot("L31a", [31], sub(rise=0.5), cam([2.6, -4.6, -3.0], [-0.3, 0, 0], [2.2, -4.2, -2.6], lens=32), frac=[0, 0.5],
-     cards=[card("JULY 15, 2022", "DIVE 80", 0.15)])
-shot("L31b", [31], sub(rise=0.5), cam([1.5, -7.2, -0.5], [-0.5, 0, 0.2], [0.5, -7.0, 0.6], lens=34), frac=[0.5, 1])
+     cards=[card("JULY 15, 2022", "", 0.15)])
+shot("L31b", [31], sub(rise=1.0, bubbles=0.8), cam([1.5, -7.2, -0.5], [-0.5, 0, 0.2], [0.5, -7.0, 0.6], lens=34), frac=[0.5, 1])
 shot("L32", [32], deepv(cut="half", rise=0.5, bang=BANG_T, gauge_hot_at=[[BANG_T, HALF_HOT]], acoustic_hot_at=BANG_T, fill=1.4),
      cam([-1.5, -2.3, 0.25], [0.4, 0.3, 0.2], lens=28, shake={"t": BANG_T, "amp": 0.012, "decay": 0.2, "hz": 9}), still_at=0.7)
 shot("L33", [33], deepv(cut="half", gauge_hot=HALF_HOT, acoustic_hot_at=0.0, fill=1.4),
@@ -191,8 +197,13 @@ shot("L37", [37], deepv(cut="half", gauge_hot=HALF_HOT, fill=1.3), cam([1.7, -2.
 shot("L38a", [38], deepv(cut="quarter", delam=1.0, delam_grow=[0.2, 2.4]), orb(VC, 6.4, -18, 16, 38, az1=-6), frac=[0, 0.45])
 shot("L38b", [38], deepv(cut="quarter", delam=1.0, delam_glow=0.7), cam([0.14, -0.85, 0.53], list(FACE(0.3)), [0.2, -0.8, 0.56], lens=44),
      frac=[0.45, 1], labels=[{"text": "delaminations", "at": list(CRACK(0.35)), "t": 0.4}])
-shot("L39", [39], deepv(cut="quarter", delam=1.0, delam_glow=0.6), cam([0.0, -0.62, 0.58], list(CRACK(0.15)), [0.5, -0.62, 0.58], list(CRACK(0.6)), lens=62),
-     still_at=0.6)
+LAM = lambda **kw: dict({"set": "laminate"}, **kw)   # macro: the inner 4 cm of the wall, sawn open
+shot("L39a", [39], LAM(a1=[0.012, 0.06], o1=[0.0003, 0.0016]),
+     cam([-0.06, -0.28, -0.035], [0.0, 0.0, 0.02], [-0.02, -0.26, -0.03], [0.01, 0.0, 0.02], lens=100),
+     frac=[0, 0.5], samples=24, cards=[card("ILLUSTRATIVE", "OPENING EXAGGERATED", 0.2, "tr", px=30, sub_px=24)])
+shot("L39b", [39], LAM(a1=[0.06, 0.088], o1=[0.0016, 0.0024], a2=[0.0, 0.05], o2=[0.0, 0.00035], focus=[0.075, 0.0, 0.011], fstop=32),
+     cam([0.125, -0.15, -0.012], [0.072, 0.0, 0.014], [0.118, -0.138, -0.01], [0.078, 0.0, 0.014], lens=100),
+     frac=[0.5, 1], samples=24, still_at=0.7, cards=[card("ILLUSTRATIVE", "OPENING EXAGGERATED", 0.0, "tr", px=30, sub_px=24)])
 shot("L40", [40], sub(rise=0.4), orb(SC, 7.5, 40, 6, 35, az1=55))
 
 # ======================================================================= CH6 THE WINTER
@@ -262,7 +273,7 @@ for sid in ("L42a", "L42b", "L43"):
     events.append({"shot": sid, "t": 0.0, "kind": "wind", "gain": -16, "dur": 6.0})
 events += [{"shot": "f_collapse", "t": 0.06, "kind": "collapse", "gain": -5},
            {"shot": "L32", "t": BANG_T, "kind": "hullbang", "gain": -3},
-           {"shot": "L27", "t": 0.9, "kind": "crackle", "gain": -12, "dur": 1.6},
+           {"shot": "L27a", "t": 0.9, "kind": "crackle", "gain": -12, "dur": 1.6},
            {"shot": "L52a", "t": 0.55, "kind": "collapse", "gain": -4},
            {"shot": "L53", "t": 1.6, "kind": "farbang", "gain": -6}]
 moods = {"CH0": "hook", "CH1": "pressure", "CH2": "design", "CH3": "joint", "CH4": "warning", "CH5": "dive80",
@@ -280,7 +291,7 @@ cfg = {
     "title_card": False,
     "title_card_long": {"line": 3, "kicker": "UNSEALED LAB", "title": "Why the Titan Sub Imploded",
                         "sub": "Shown from the inside", "hold": 3.4},
-    "voice": {"kind": "long documentary video", "chapter_gap": 0.45, "group_gap": 0.3},
+    "voice": {"name": "Charon", "kind": "long documentary video", "chapter_gap": 0.45, "group_gap": 0.3},
     "sound": {"cut_whoosh": False, "reveal_fx": False, "label_ticks": False, "music": "doc", "moods": moods,
               "mood_at": [], "music_under_db": 16, "lead": 0.0, "tail": 0.35, "end_fade": 0.25, "fade_out": 0.0,
               "events": events},

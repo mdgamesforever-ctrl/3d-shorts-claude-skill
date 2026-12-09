@@ -138,6 +138,8 @@ def do_voice(project, out, a, cfg):
         cmd += ["--max-seconds", str(a.max_seconds)]
     if vc.get("kind"):
         cmd += ["--kind", vc["kind"]]
+    if vc.get("name"):
+        cmd += ["--gemini-voice", vc["name"]]
     for k in ("chapter_gap", "group_gap"):
         if k in vc:
             cmd += ["--" + k.replace("_", "-"), str(vc[k])]

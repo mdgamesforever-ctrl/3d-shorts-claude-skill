@@ -19,7 +19,7 @@ buckling; sizes are true scale except where a shot says otherwise in its card.
 """
 import bpy, bmesh, math, os, sys
 import numpy as np
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Euler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE_BL = os.path.abspath(os.path.join(HERE, "..", "..", "engine", "blender"))
@@ -886,23 +886,258 @@ def _light(name, kind, loc, target, energy, color="#ffffff", size=1.0, spot_deg=
     return lo
 
 
-def marine_snow(n=2600, box=(-9, 9, -6, 6, -4, 5), seed=3, size=0.006):
+DEEP_MIST = {"color": "#062a38", "start": 3.0, "depth": 30.0, "max": 0.85}   # far fade into blue water (on top of the volume)
+
+
+def _soft_particle_mat(name, hexcol, emit_hex, emit=0.0, alpha=0.9, edge=1.6):
+    """Off-white flake: soft edges (alpha falls off toward the silhouette), rough, faintly translucent."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    _set(bsdf, "Base Color", S.hexlin(hexcol))
+    _set(bsdf, "Roughness", 0.95)
+    _set(bsdf, "Specular IOR Level", 0.2)
+    _set(bsdf, "Emission Color", S.hexlin(emit_hex))
+    _set(bsdf, "Emission Strength", emit)
+    lw = _node(nt, "ShaderNodeLayerWeight", -500, -300)
+    lw.inputs["Blend"].default_value = 0.5
+    inv = _node(nt, "ShaderNodeMath", -300, -300, operation="SUBTRACT")
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(lw.outputs["Facing"], inv.inputs[1])
+    pw = _node(nt, "ShaderNodeMath", -150, -300, operation="POWER")
+    pw.inputs[1].default_value = edge
+    nt.links.new(inv.outputs[0], pw.inputs[0])
+    mul = _node(nt, "ShaderNodeMath", 0, -300, operation="MULTIPLY")
+    mul.inputs[1].default_value = alpha
+    nt.links.new(pw.outputs[0], mul.inputs[0])
+    nt.links.new(mul.outputs[0], bsdf.inputs["Alpha"])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    return m
+
+
+def _hull_mask(kind):
+    """kind -> f(P (n,3)) -> bool mask of points inside the hull's outer skin (particles there are hidden: the skin
+    would cover them anyway, and a cutaway must not show snow inside the hull)."""
+    xs = np.array([f[0] for f in FAIR])
+    def domes(P, r):
+        return (np.linalg.norm(P - np.array([RING_X1, 0, 0]), axis=1) < r) | (np.linalg.norm(P - np.array([-RING_X1, 0, 0]), axis=1) < r)
+    if kind == "sub":
+        def f(P):
+            x = np.clip(P[:, 0], xs[0], xs[-1])
+            a = np.interp(x, xs, [q[1] for q in FAIR]) * 0.97
+            b = np.interp(x, xs, [q[2] for q in FAIR]) * 0.97
+            zc = np.interp(x, xs, [q[3] for q in FAIR])
+            lvl = (np.abs(P[:, 1]) / a) ** 3.2 + (np.abs(P[:, 2] - zc) / b) ** 3.2
+            inside = (P[:, 0] > xs[0]) & (P[:, 0] < xs[-1]) & (lvl < 1.0)
+            return inside | domes(P, DOME_RO * 0.98)
+        return f
+    if kind == "vessel":
+        def f(P):
+            cyl = (np.abs(P[:, 0]) < RING_X1) & (np.hypot(P[:, 1], P[:, 2]) < 0.88)
+            return cyl | domes(P, DOME_RO * 0.98)
+        return f
+    return lambda P: np.zeros(len(P), bool)
+
+
+def deep_snow(rise=0.0, hull=None, current=(-0.07, 0.02), sink=0.012, n_far=11000, half_far=(6.5, 6.5, 5.0), ahead_far=5.0):
+    """Two layers: the water column the camera looks into, and small flakes close to the lens (soft, out of focus)."""
+    streak = min(3.0, abs(rise) * 2.5)
+    far, f1 = marine_snow(n=n_far, half=half_far, ahead=ahead_far, rise=rise, streak=streak, hull=hull, current=current, sink=sink)
+    near, f2 = marine_snow(n=900, half=(1.6, 1.0, 1.4), ahead=1.6, size=0.0018, seed=7, rise=rise, streak=streak, hull=hull,
+                           current=current, sink=sink, name="marine_snow_near")
+
+    def place(s, t):
+        f1(s, t)
+        f2(s, t)
+    return [far, near], place
+
+
+def _cam_box(half, ahead):
+    """Wrap box (lo, span) around the point `ahead` metres in front of the camera: all the particles live where the camera
+    looks (they keep world positions and only wrap round inside the box, so a moving camera still sees them drift)."""
+    cam = bpy.context.scene.camera
+    if cam is None:
+        c = np.zeros(3)
+    else:
+        mb = cam.matrix_basis                                            # current loc/rot (matrix_world lags a frame)
+        fwd = mb.to_3x3() @ Vector((0, 0, -1))
+        c = np.array(mb.translation + fwd * ahead)
+    h = np.array(half, float)
+    return c - h, 2 * h
+
+
+def marine_snow(n=11000, half=(6.5, 6.5, 5.0), ahead=5.0, seed=3, size=0.0028, rise=0.0, current=(-0.07, 0.02),
+                sink=0.012, streak=0.0, hull=None, name="marine_snow", box=None):
+    """Marine snow: irregular off-white flakes and stringy aggregates (log-normal sizes, mostly 1-6 mm, a few ~2 cm),
+    soft-edged, lit by the scene's lights (not glowing).  Each flake drifts on its own: a slow current with per-flake
+    variation, a slow sink and a gentle wobble.  rise (m/s): the sub climbs, so the water streams down past it;
+    streak stretches the flakes along that motion (what a camera shutter records).  The flakes fill a box in front of
+    the camera (or a fixed world box).  Returns (object, animate(s, t))."""
     rng = np.random.default_rng(seed)
-    bm = bmesh.new()
-    x0, x1, y0, y1, z0, z1 = box
-    for _ in range(n):
-        c = Vector((rng.uniform(x0, x1), rng.uniform(y0, y1), rng.uniform(z0, z1)))
-        r = size * rng.uniform(0.5, 1.6)
-        bmesh.ops.create_icosphere(bm, subdivisions=0, radius=r, matrix=Matrix.Translation(c))
-    m = mat_simple("snow", "#d9e4e4", 0.0, 0.8, Emission_Color=S.hexlin("#9fb8bc"), Emission_Strength=0.15)
-    ob = _obj("marine_snow", bm, [m], smooth=False)
+    ico = bmesh.new()
+    bmesh.ops.create_icosphere(ico, subdivisions=1, radius=1.0)
+    tv = np.array([v.co[:] for v in ico.verts])
+    tf = [[v.index for v in f.verts] for f in ico.faces]
+    ico.free()
+    nv = len(tv)
+    U = rng.random((n, 3))                                               # positions as fractions of the wrap box
+    r = np.clip(size * rng.lognormal(0.0, 0.5, n), size * 0.35, size * 3.5)
+    big = rng.random(n) < 0.015                                          # a few large fluffy aggregates (~1-2 cm)
+    r[big] *= rng.uniform(1.8, 2.6, big.sum())
+    shape = np.stack([np.ones(n), rng.uniform(0.45, 1.0, n), rng.uniform(0.25, 0.7, n)], 1)
+    stringy = rng.random(n) < 0.12
+    shape[stringy, 0] = rng.uniform(2.0, 4.0, stringy.sum())
+    O = np.empty((n, nv, 3))
+    for k in range(n):
+        Q = np.array(Euler(rng.uniform(0, 6.283, 3)).to_matrix())
+        jit = rng.uniform(0.8, 1.2, (nv, 1))
+        O[k] = ((tv * jit * shape[k]) @ Q.T) * r[k]
+    if streak > 0:                                                       # motion streaks along z
+        O[:, :, 2] *= 1.0 + streak
+    V = np.zeros((n, 3))
+    V[:, 0] = current[0] * rng.uniform(0.6, 1.4, n)
+    V[:, 1] = current[1] * rng.uniform(-0.5, 1.5, n)
+    V[:, 2] = -sink * rng.uniform(0.3, 1.7, n) - rise
+    W_a = rng.uniform(0.004, 0.02, (n, 3))
+    W_f = rng.uniform(0.08, 0.35, (n, 3))
+    W_p = rng.uniform(0, 6.283, (n, 3))
+    me = bpy.data.meshes.new(name)
+    faces = (np.array(tf)[None, :, :] + (np.arange(n) * nv)[:, None, None]).reshape(-1, 3)
+    me.vertices.add(n * nv)
+    me.loops.add(len(faces) * 3)
+    me.polygons.add(len(faces))
+    me.loops.foreach_set("vertex_index", faces.ravel().astype(np.int32))
+    me.polygons.foreach_set("loop_start", (np.arange(len(faces)) * 3).astype(np.int32))
+    me.polygons.foreach_set("loop_total", np.full(len(faces), 3, np.int32))
+    me.polygons.foreach_set("use_smooth", np.ones(len(faces), bool))  # round soft blobs, no facets
+    m = _soft_particle_mat(name + "_mat", "#e2e6dc", "#b9d0d3", emit=0.7, alpha=1.0, edge=0.7)
+    me.materials.append(m)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
     ob.visible_shadow = False
-    return ob
+    hide = _hull_mask(hull)
+    if box is not None:
+        b_lo = np.array([box[0], box[2], box[4]], float)
+        b_sp = np.array([box[1] - box[0], box[3] - box[2], box[5] - box[4]], float)
+    else:
+        b_lo, b_sp = _cam_box(half, ahead)
+    P0 = b_lo + U * b_sp                                                 # world positions at t = 0
+
+    def place(s, t):
+        lo, sp = (b_lo, b_sp) if box is not None else _cam_box(half, ahead)
+        P = P0 + V * t + W_a * np.sin(W_f * t * 6.283 + W_p)
+        P = lo + np.mod(P - lo, sp)
+        sc = np.where(hide(P), 0.0, 1.0)[:, None, None]
+        co = (P[:, None, :] + O * sc).reshape(-1)
+        me.vertices.foreach_set("co", co.astype(np.float32))
+        me.update()
+    place(0.0, 0.0)
+    me.validate()
+    return ob, place
 
 
-def env_deep(sub_lights=True, fill=1.0):
+def bubbles(n=22, half=(2.2, 1.6, 2.2), ahead=3.2, rel=-0.75, seed=11, hull=None):
+    """A few small gas bubbles (3-9 mm, slightly flattened) streaming down past a climbing sub: the sub rises faster
+    than they do, so relative to it they move down, zig-zagging as real bubbles do.  Thin bright rim, clear centre."""
+    rng = np.random.default_rng(seed)
+    m = bpy.data.materials.new("bubble")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = _node(nt, "ShaderNodeOutputMaterial", 600, 0)
+    tr = _node(nt, "ShaderNodeBsdfTransparent", 0, 100)
+    em = _node(nt, "ShaderNodeEmission", 0, -100)              # the rim catches the lamps (total internal reflection)
+    em.inputs["Color"].default_value = S.hexlin("#dff4ff")
+    em.inputs["Strength"].default_value = 2.2
+    lw = _node(nt, "ShaderNodeLayerWeight", -300, 250)
+    lw.inputs["Blend"].default_value = 0.25
+    pw = _node(nt, "ShaderNodeMath", -100, 250, operation="POWER")
+    pw.inputs[1].default_value = 1.6
+    nt.links.new(lw.outputs["Facing"], pw.inputs[0])
+    mx = _node(nt, "ShaderNodeMixShader", 300, 0)
+    nt.links.new(pw.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(em.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs[0])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    lo0, span0 = _cam_box(half, ahead)
+    C = lo0 + rng.random((n, 3)) * span0
+    sp = rel * rng.uniform(0.85, 1.15, n)
+    obs = []
+    for k in range(n):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=float(rng.uniform(0.004, 0.009)))
+        o = _obj(f"bubble{k}", bm, [m], smooth=True)
+        o.scale = (1.0, 1.0, 0.75)
+        o.visible_shadow = False
+        obs.append(o)
+    ph = rng.uniform(0, 6.283, n)
+    hide = _hull_mask(hull)
+
+    def place(s, t):
+        P = C.copy()
+        P[:, 2] += sp * t
+        P[:, 0] += 0.012 * np.sin(t * 9.0 + ph)                         # zig-zag
+        P[:, 1] += 0.012 * np.cos(t * 7.0 + ph)
+        lo, span = _cam_box(half, ahead)
+        P = lo + np.mod(P - lo, span)
+        hid = hide(P)
+        for k, o in enumerate(obs):
+            o.location = P[k]
+            o.hide_render = bool(hid[k])
+    place(0.0, 0.0)
+    return obs, place
+
+
+def _water_volume(world, density=0.035, color="#2f7f9a", absorb="#0b3346", aniso=0.55):
+    """Sea water as a world volume: blue scattering haze that the lights shine through, absorbing with distance."""
+    nt = world.node_tree
+    out = [n for n in nt.nodes if n.type == "OUTPUT_WORLD"][0]
+    pv = _node(nt, "ShaderNodeVolumePrincipled", 300, -300)
+    pv.inputs["Color"].default_value = S.hexlin(color)
+    pv.inputs["Density"].default_value = density
+    pv.inputs["Anisotropy"].default_value = aniso
+    pv.inputs["Absorption Color"].default_value = S.hexlin(absorb)
+    nt.links.new(pv.outputs[0], out.inputs["Volume"])
+    e = bpy.context.scene.eevee
+    for k, v in (("volumetric_start", 0.1), ("volumetric_end", 60.0), ("volumetric_tile_size", "8"),
+                 ("volumetric_samples", 48), ("volumetric_sample_distribution", 0.85), ("use_volumetric_shadows", True),
+                 ("volumetric_shadow_samples", 8), ("volumetric_light_clamp", 0.0)):
+        try:
+            setattr(e, k, v)
+        except Exception:
+            pass
+
+
+def _deep_dof(focus=(0.0, 0.0, 0.2), fstop=2.0):
+    """Underwater camera: shallow depth of field on the sub, so flakes near the lens are soft discs."""
+    cam = bpy.context.scene.camera
+    fo = bpy.data.objects.new("deep_focus", None)
+    bpy.context.scene.collection.objects.link(fo)
+    fo.location = focus
+    cam.data.dof.use_dof = True
+    cam.data.dof.focus_object = fo
+    cam.data.dof.aperture_fstop = fstop
+    print(f"deep dof: camera {cam.name}, focus on {tuple(focus)}, f/{fstop}", flush=True)
+    try:
+        bpy.context.scene.eevee.bokeh_max_size = 60.0
+    except Exception:
+        pass
+
+
+def env_deep(sub_lights=True, fill=1.0, haze=1.0, fstop=2.0, focus=(0.0, 0.0, 0.2)):
+    """Deep water at ~3,800 m: no sunlight; a blue volume lit by the fill lights (the ocean read) and the sub's own
+    lamps cutting cones through it; the background fades from dark blue above to black below."""
     _hide_studio()
-    _world_gradient("#06222c", "#010406", strength=0.35)
+    w = _world_gradient("#0d3a4c", "#010507", strength=0.55)
+    _water_volume(w, density=0.035 * haze)
     lights = []
     _light("deep_fill", "AREA", (1, -2, 9), (0, 0, 0), 650 * fill, "#6fa6b8", size=12)
     _light("deep_key", "AREA", (6, -7, 3), (0, 0, 0), 420 * fill, "#8fbccb", size=6)
@@ -910,6 +1145,8 @@ def env_deep(sub_lights=True, fill=1.0):
     if sub_lights:
         for y in (0.45, -0.45):
             lights.append(_light(f"sub_spot{y}", "SPOT", (NOSE_X + 0.2, y * 1.9, 0.62), (9.0, y * 5, -1.5), 1800, "#fff1d6", 0.1, 60, 0.6))
+    if fstop:
+        _deep_dof(focus, fstop)
     return lights
 
 
@@ -1247,6 +1484,399 @@ def collapse_fn(objs, center_x=0.25, center_ang=95.0, axis_c=(0.0, 0.0)):
     return f
 
 
+# ------------------------------------------------------------------ macro: a section of the carbon wall, delaminating
+PLY_T = 0.0013                                   # one ply, 1.3 mm (127 mm wall = ~98 plies)
+WALL_T = R_OUT - R_IN
+LAM_X = (-0.12, 0.12)                            # section length along the hull axis (runs out of frame both ways)
+LAM_D = 0.05                                     # depth behind the cut face
+LAM_P = 0.0288                                   # micrograph texture repeat along x: 12 tows of 2.4 mm
+LAM_C1, LAM_C2 = 9 * PLY_T, 23 * PLY_T           # delaminating ply interfaces, 11.7 mm and 29.9 mm from the inner surface
+LAM_PPM = 40000                                  # texture pixels per metre (40 px/mm)
+
+
+def _ply_types(n, seed=4):
+    """Stacking: filament-wound hoop and axial plies with woven prepreg plies between them."""
+    pattern = ["hoop", "hoop", "axial", "woven", "hoop", "axial", "hoop", "woven"]
+    rng = np.random.default_rng(seed)
+    return [pattern[(k + int(rng.random() < 0.15)) % len(pattern)] for k in range(n)]
+
+
+def _smooth_x(a, k):
+    """Periodic box blur along x (axis 1), k passes of 3."""
+    for _ in range(k):
+        a = (np.roll(a, 1, 1) + a + np.roll(a, -1, 1)) / 3.0
+    return a
+
+
+def _upsample_wrap(lo, H, W):
+    """Bilinear upsample of a low-res noise grid to (H, W), periodic along x."""
+    h, w = lo.shape
+    zi = np.linspace(0, h - 1, H, dtype=np.float32)
+    xi = np.arange(W, dtype=np.float32) / W * w
+    z0 = np.floor(zi).astype(int); z1 = np.minimum(z0 + 1, h - 1); fz = (zi - z0)[:, None]
+    x0 = np.floor(xi).astype(int) % w; x1 = (x0 + 1) % w; fx = (xi - np.floor(xi))[None, :]
+    a = lo[z0][:, x0] * (1 - fx) + lo[z0][:, x1] * fx
+    b = lo[z1][:, x0] * (1 - fx) + lo[z1][:, x1] * fx
+    return a * (1 - fz) + b * fz
+
+
+def _lam_textures(seed=9):
+    """Cut-face texture of the laminate (what a sawn CFRP wall looks like under a macro lens), RGB + a resin mask:
+    hoop plies show fibre ends (fine grain), axial plies show fibres lying in the cut (streaks), woven plies show the
+    weave in section - weft tows as ellipses, the warp tow snaking over and under them, amber resin in the pockets -
+    and a thin amber resin film between every ply.  Tiles along x."""
+    rng = np.random.default_rng(seed)
+    W, H = int(round(LAM_P * LAM_PPM)), int(round(WALL_T * LAM_PPM))
+    X = ((np.arange(W, dtype=np.float32) + 0.5) / LAM_PPM * 1000.0)[None, :]          # mm
+    Z = ((np.arange(H, dtype=np.float32) + 0.5) / LAM_PPM * 1000.0)[:, None]
+    t = PLY_T * 1000.0
+    k = np.floor(Z / t).astype(int)
+    v = (Z - k * t) / t
+    types = np.array(_ply_types(int(k.max()) + 1))
+    ty = np.broadcast_to(types[k[:, 0]][:, None], (H, W))
+    G = rng.random((H, W), dtype=np.float32)
+    Gb = (G + np.roll(G, 1, 0) + np.roll(G, 1, 1) + np.roll(np.roll(G, 1, 0), 1, 1)) / 4.0
+    m = W // 16                                                      # streaks: smooth along x, random across z
+    lowr = rng.random((H, m), dtype=np.float32)
+    xi = np.arange(W, dtype=np.float32) / W * m
+    i0 = np.floor(xi).astype(int) % m
+    fr = xi - np.floor(xi)
+    Sx = lowr[:, i0] * (1 - fr) + lowr[:, (i0 + 1) % m] * fr
+    Sx = _smooth_x(Sx, 2)
+    tone = np.zeros((H, W), np.float32)
+    resin = np.zeros((H, W), np.float32)
+    hoop = ty == "hoop"
+    axial = ty == "axial"
+    woven = ty == "woven"
+    tone[hoop] = (0.05 + 0.08 * Gb)[hoop]
+    tone[axial] = (0.05 + 0.13 * Sx + 0.03 * G)[axial]
+    w = 2.4
+    j = np.floor(X / w)
+    xc = (j + 0.5) * w
+    vc = np.where(j % 2 == 0, 0.32, 0.68)
+    ell = ((X - xc) / (0.46 * w)) ** 2 + ((v - vc) / 0.19) ** 2 < 1.0
+    vw = 0.5 + 0.2 * np.sin(np.pi * X / w)
+    warp = (np.abs(v - vw) < 0.15) & ~ell
+    wv_e, wv_w = woven & ell, woven & warp
+    tone[wv_e] = (0.045 + 0.07 * Gb)[wv_e]
+    tone[wv_w] = (0.06 + 0.14 * Sx + 0.03 * G)[wv_w]
+    pocket = woven & ~ell & ~warp
+    resin[pocket] = 1.0
+    blob = _upsample_wrap(rng.random((H // 10, W // 30), dtype=np.float32), H, W)   # resin-rich streaks in UD plies
+    blob2 = _upsample_wrap(rng.random((H // 6, W // 6), dtype=np.float32), H, W)
+    resin[(axial & (blob > 0.86)) | (hoop & (blob2 > 0.9))] = 1.0
+    film = np.broadcast_to((v < 0.04) | (v > 0.96), (H, W))         # resin film between plies (~0.1 mm)
+    resin[film] = 1.0
+    rgb = np.empty((H, W, 3), np.float32)
+    rgb[..., 0], rgb[..., 1], rgb[..., 2] = tone * 0.95, tone * 1.0, tone * 1.08
+    rc = np.array([0.22, 0.165, 0.10], np.float32) * (0.75 + 0.4 * Gb[..., None])
+    rgb = rgb * (1 - resin[..., None]) + rc * resin[..., None]
+    nv = 60                                                          # a few voids: tiny dark pores
+    for _ in range(nv):
+        cx, cz = rng.integers(0, W), rng.integers(0, H)
+        rx, rz = rng.integers(2, 6), rng.integers(1, 3)
+        yy, xx = np.ogrid[-rz:rz + 1, -rx:rx + 1]
+        msk = (xx / rx) ** 2 + (yy / rz) ** 2 <= 1
+        ys, xs = (cz + yy) % H, (cx + xx) % W
+        sub = rgb[ys, xs]
+        sub[np.broadcast_to(msk, sub.shape[:2])] = 0.02
+        rgb[ys, xs] = sub
+    img = bpy.data.images.new("lam_section", W, H, alpha=True)
+    px = np.concatenate([np.clip(rgb, 0, 1), np.ones((H, W, 1), np.float32)], 2)
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    mk = bpy.data.images.new("lam_mask", W, H, alpha=False)
+    mpx = np.stack([resin, axial.astype(np.float32) + wv_w, np.zeros_like(resin), np.ones_like(resin)], 2)
+    mk.pixels.foreach_set(mpx.ravel())
+    mk.pack()
+    mk.colorspace_settings.name = "Non-Color"
+    return img, mk
+
+
+def _m(nt, op, a, b=None, x=0, y=0):
+    n = _node(nt, "ShaderNodeMath", x, y, operation=op)
+    for i, v in enumerate((a, b)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            n.inputs[i].default_value = float(v)
+        else:
+            nt.links.new(v, n.inputs[i])
+    return n.outputs[0]
+
+
+def _band(nt, d, half):
+    """1 where |d| < half, smooth fall-off over half (d: a node output)."""
+    mr = _node(nt, "ShaderNodeMapRange", 0, 0, interpolation_type="SMOOTHSTEP")
+    mr.inputs["From Min"].default_value = half * 0.4
+    mr.inputs["From Max"].default_value = half
+    mr.inputs["To Min"].default_value = 1.0
+    mr.inputs["To Max"].default_value = 0.0
+    nt.links.new(_m(nt, "ABSOLUTE", d), mr.inputs["Value"])
+    return mr.outputs["Result"]
+
+
+def mat_lam_cut(img, mk):
+    """Cut face: the micrograph texture (sticks to the plies through the UVs) + stress-whitened resin along the
+    delaminating interfaces.  Value nodes lam_a1 / lam_a2 (crack half-lengths, m) and lam_o1 (opening, m) are driven
+    per frame: white fracture lines run with the crack tips, thin white branches split off along the neighbouring ply
+    interfaces near each tip."""
+    m = bpy.data.materials.new("lam_cut")
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes.get("Principled BSDF")
+    uv = _node(nt, "ShaderNodeUVMap", -1600, 0)
+    tx = _node(nt, "ShaderNodeTexImage", -1300, 200)
+    tx.image = img
+    tx.interpolation = "Cubic"
+    nt.links.new(uv.outputs[0], tx.inputs[0])
+    tm = _node(nt, "ShaderNodeTexImage", -1300, -100)
+    tm.image = mk
+    nt.links.new(uv.outputs[0], tm.inputs[0])
+    sm = _node(nt, "ShaderNodeSeparateColor", -1050, -100)
+    nt.links.new(tm.outputs["Color"], sm.inputs[0])
+    rough = _node(nt, "ShaderNodeMapRange", -800, -100)
+    rough.inputs["To Min"].default_value = 0.55
+    rough.inputs["To Max"].default_value = 0.2
+    nt.links.new(sm.outputs[0], rough.inputs["Value"])
+    # rest coordinates (m) from the UVs: x = u * LAM_P + LAM_X[0], z = v * WALL_T
+    su = _node(nt, "ShaderNodeSeparateXYZ", -1300, -500)
+    nt.links.new(uv.outputs[0], su.inputs[0])
+    x = _m(nt, "MULTIPLY_ADD", su.outputs["X"], LAM_P)
+    x.node.inputs[2].default_value = LAM_X[0]
+    z = _m(nt, "MULTIPLY", su.outputs["Y"], WALL_T)
+    vals = {}
+    for nm, v0 in (("lam_a1", 0.0), ("lam_a2", 0.0), ("lam_o1", 0.0)):
+        vn = _node(nt, "ShaderNodeValue", -1300, -800)
+        vn.name = nm
+        vn.outputs[0].default_value = v0
+        vals[nm] = vn.outputs[0]
+    nz = _node(nt, "ShaderNodeTexNoise", -900, -900)              # breaks the lines into fibrous streaks
+    nz.inputs["Scale"].default_value = 1.0
+    nz.inputs["Detail"].default_value = 6.0
+    cv = _node(nt, "ShaderNodeCombineXYZ", -1050, -900)
+    nt.links.new(_m(nt, "MULTIPLY", x, 260.0), cv.inputs[0])
+    nt.links.new(_m(nt, "MULTIPLY", z, 3200.0), cv.inputs[1])
+    nt.links.new(cv.outputs[0], nz.inputs["Vector"])
+    nzr = _node(nt, "ShaderNodeMapRange", -700, -900)
+    nzr.inputs["From Min"].default_value = 0.42
+    nzr.inputs["From Max"].default_value = 0.62
+    nt.links.new(nz.outputs["Fac"], nzr.inputs["Value"])
+    brk = nzr.outputs["Result"]
+    ax = _m(nt, "ABSOLUTE", x)
+
+    def crack(zc, a, width, branch):
+        ext = _node(nt, "ShaderNodeMapRange", 0, 0, interpolation_type="SMOOTHSTEP")          # inside the crack length
+        nt.links.new(_m(nt, "SUBTRACT", ax, a), ext.inputs["Value"])
+        ext.inputs["From Min"].default_value = -0.004
+        ext.inputs["From Max"].default_value = 0.002
+        ext.inputs["To Min"].default_value = 1.0
+        ext.inputs["To Max"].default_value = 0.0
+        main = _m(nt, "MULTIPLY", _band(nt, _m(nt, "SUBTRACT", z, zc), width), ext.outputs["Result"])
+        tip = _band(nt, _m(nt, "SUBTRACT", ax, a), 0.009)                                     # near the crack tips
+        on = _m(nt, "GREATER_THAN", a, 0.003)
+        br = None
+        for dz in branch:
+            b = _m(nt, "MULTIPLY", _band(nt, _m(nt, "SUBTRACT", z, zc + dz), 0.00011), tip)
+            br = b if br is None else _m(nt, "MAXIMUM", br, b)
+        tot = _m(nt, "MAXIMUM", main, _m(nt, "MULTIPLY", br, 0.8))
+        return _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", tot, brk), on)
+
+    w1 = _m(nt, "ADD", _m(nt, "MULTIPLY", vals["lam_o1"], 0.35), 0.00045)
+    wh1 = crack(LAM_C1, vals["lam_a1"], 0.00042, (PLY_T, -PLY_T, 2 * PLY_T))
+    wh2 = crack(LAM_C2, vals["lam_a2"], 0.00022, (PLY_T, -PLY_T))
+    white = _m(nt, "MULTIPLY", _m(nt, "MINIMUM", _m(nt, "ADD", wh1, wh2), 1.0), 0.9)
+    mix = _node(nt, "ShaderNodeMix", -200, 200, data_type="RGBA")
+    mix.inputs["B"].default_value = S.hexlin("#d9dad4")
+    nt.links.new(white, mix.inputs["Factor"])
+    nt.links.new(tx.outputs["Color"], mix.inputs["A"])
+    nt.links.new(mix.outputs["Result"], p.inputs["Base Color"])
+    rmix = _m(nt, "ADD", rough.outputs["Result"], _m(nt, "MULTIPLY", white, 0.4))
+    nt.links.new(rmix, p.inputs["Roughness"])
+    _set(p, "Specular IOR Level", 0.3)
+    bp = _node(nt, "ShaderNodeBump", -200, -300)                  # fibre ends and streaks catch the raking light
+    bp.inputs["Strength"].default_value = 0.25
+    bp.inputs["Distance"].default_value = 0.00008
+    nt.links.new(tx.outputs["Color"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def mat_lam_fracture():
+    """The faces of the opened crack: stress-whitened resin with the imprint of the fibres that pulled out of it."""
+    m, p = principled("lam_fracture", "#bfc2bd", 0.0, 0.75)
+    nt = _nt(m)
+    tc = _node(nt, "ShaderNodeTexCoord", -900, 0)
+    mp = _node(nt, "ShaderNodeMapping", -700, 0)
+    mp.inputs["Scale"].default_value = (300.0, 5000.0, 300.0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    wv = _node(nt, "ShaderNodeTexWave", -500, 0, wave_type="BANDS", bands_direction="Y")
+    wv.inputs["Scale"].default_value = 0.08
+    wv.inputs["Distortion"].default_value = 6.0
+    wv.inputs["Detail"].default_value = 4.0
+    nt.links.new(mp.outputs[0], wv.inputs["Vector"])
+    vo = _node(nt, "ShaderNodeTexVoronoi", -500, -250)
+    vo.inputs["Scale"].default_value = 1400.0
+    nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+    c = _node(nt, "ShaderNodeMix", -250, 100, data_type="RGBA")
+    c.inputs["A"].default_value = S.hexlin("#3a3d3f")
+    c.inputs["B"].default_value = S.hexlin("#e4e5e0")
+    f = _m(nt, "MULTIPLY", wv.outputs["Fac"], vo.outputs["Distance"])
+    nt.links.new(_m(nt, "POWER", f, 0.45), c.inputs["Factor"])
+    nt.links.new(c.outputs["Result"], p.inputs["Base Color"])
+    bp = _node(nt, "ShaderNodeBump", -200, -250)
+    bp.inputs["Strength"].default_value = 0.6
+    bp.inputs["Distance"].default_value = 0.0002
+    nt.links.new(wv.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def mat_lam_skin():
+    """Inner surface of the wall: the woven prepreg ply under a glossy resin film - tows 2.4 mm wide, over-under."""
+    m, p = principled("lam_skin", "#141618", 0.0, 0.3)
+    _set(p, "Coat Weight", 0.7)
+    _set(p, "Coat Roughness", 0.08)
+    nt = _nt(m)
+    tc = _node(nt, "ShaderNodeTexCoord", -1000, 0)
+    mp = _node(nt, "ShaderNodeMapping", -800, 0)
+    mp.inputs["Scale"].default_value = (1 / 0.0048, 1 / 0.0048, 1.0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    ck = _node(nt, "ShaderNodeTexChecker", -550, 100)
+    ck.inputs["Scale"].default_value = 2.0
+    ck.inputs["Color1"].default_value = (1, 1, 1, 1)
+    ck.inputs["Color2"].default_value = (0, 0, 0, 1)
+    nt.links.new(mp.outputs[0], ck.inputs["Vector"])
+    wx = _node(nt, "ShaderNodeTexWave", -550, -150, wave_type="BANDS", bands_direction="X")
+    wx.inputs["Scale"].default_value = 60.0
+    wy = _node(nt, "ShaderNodeTexWave", -550, -350, wave_type="BANDS", bands_direction="Y")
+    wy.inputs["Scale"].default_value = 60.0
+    nt.links.new(mp.outputs[0], wx.inputs["Vector"])
+    nt.links.new(mp.outputs[0], wy.inputs["Vector"])
+    fib = _node(nt, "ShaderNodeMix", -300, -250, data_type="FLOAT")
+    nt.links.new(ck.outputs["Fac"], fib.inputs["Factor"])
+    nt.links.new(wx.outputs["Fac"], fib.inputs["A"])
+    nt.links.new(wy.outputs["Fac"], fib.inputs["B"])
+    col = _node(nt, "ShaderNodeMix", -150, 150, data_type="RGBA")
+    col.inputs["A"].default_value = S.hexlin("#101214")
+    col.inputs["B"].default_value = S.hexlin("#2a2e31")
+    nt.links.new(ck.outputs["Fac"], col.inputs["Factor"])
+    nt.links.new(col.outputs["Result"], p.inputs["Base Color"])
+    rr = _node(nt, "ShaderNodeMapRange", -150, -50)
+    rr.inputs["To Min"].default_value = 0.2
+    rr.inputs["To Max"].default_value = 0.4
+    nt.links.new(fib.outputs["Result"], rr.inputs["Value"])
+    nt.links.new(rr.outputs["Result"], p.inputs["Roughness"])
+    bp = _node(nt, "ShaderNodeBump", -150, -350)
+    bp.inputs["Strength"].default_value = 0.3
+    bp.inputs["Distance"].default_value = 0.0003
+    nt.links.new(fib.outputs["Result"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def _lam_block(name, z0, z1, mats, nx=480):
+    """A slab of the wall from z0 to z1 (m from the inner surface), subdivided along x so it can bend.  Face materials:
+    0 cut face (y = 0), 1 crack faces (interfaces), 2 inner skin (z = 0), 3 hidden sides.  UVs map the cut-face texture."""
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    xs = np.linspace(LAM_X[0], LAM_X[1], nx + 1)
+    corners = [(0.0, z0), (LAM_D, z0), (LAM_D, z1), (0.0, z1)]
+    cols = [[bm.verts.new((float(x), y, z)) for (y, z) in corners] for x in xs]
+    def face(vs, mi):
+        f = bm.faces.new(vs)
+        f.material_index = mi
+        for lp in f.loops:
+            co = lp.vert.co
+            lp[uvl].uv = ((co.x - LAM_X[0]) / LAM_P, co.z / WALL_T) if mi == 0 else (co.x / LAM_P, (co.y + co.z) / WALL_T)
+        return f
+    zface = lambda z: 2 if abs(z) < 1e-9 else (1 if z < WALL_T - 1e-6 else 3)
+    for i in range(nx):
+        a, b = cols[i], cols[i + 1]
+        face([a[0], b[0], b[3], a[3]], 0)                  # cut face (normal -y)
+        face([a[3], b[3], b[2], a[2]], zface(z1))          # top
+        face([a[2], b[2], b[1], a[1]], 3)                  # back
+        face([a[1], b[1], b[0], a[0]], zface(z0))          # bottom
+    face(list(reversed(cols[0])), 3)
+    face(cols[-1], 3)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = _obj(name, bm, mats, smooth=False)
+    return ob
+
+
+def lam_opening(x, a, o):
+    """Opening of a buckled delamination of half-length a and peak opening o, centred at x = 0 (cos^2 mode shape)."""
+    if a <= 1e-5 or o <= 0:
+        return np.zeros_like(x)
+    u = np.clip(np.abs(x) / a, 0, 1)
+    return o * np.cos(u * np.pi / 2) ** 2
+
+
+def build_laminate(kw):
+    """The inner 4-5 cm of the 127 mm wall, sawn open: three slabs split at the two delaminating interfaces.  Under the
+    hoop compression of the dive the thin inner sub-laminate (9 plies) buckles away from the rest into the cabin side;
+    a deeper interface only cracks.  a1/o1/a2/o2: [start, end] crack half-length and opening (m) over the shot."""
+    img, mk = _lam_textures()
+    mats = [mat_lam_cut(img, mk), mat_lam_fracture(), mat_lam_skin(), mat_simple("lam_dark", "#0c0d0e", 0.0, 0.5)]
+    top = _lam_block("lam_wall", LAM_C2, WALL_T, mats)
+    mid = _lam_block("lam_mid", LAM_C1, LAM_C2, mats)
+    inner = _lam_block("lam_inner", 0.0, LAM_C1, mats)
+    base = {o.name: np.array([v.co[:] for v in o.data.vertices]) for o in (mid, inner)}
+    rng = np.random.default_rng(21)
+    nb = 16                                                  # fibre tows bridging the opening crack (they snap one by one)
+    bx = rng.uniform(-0.075, 0.075, nb)
+    by = rng.uniform(0.0004, 0.004, nb)
+    br = rng.uniform(0.00012, 0.00028, nb)
+    snap = rng.uniform(0.0004, 0.0016, nb)
+    fm = mat_simple("lam_tow", "#cfd2cc", 0.0, 0.55)
+    tows = []
+    for k in range(nb):
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=br[k], radius2=br[k] * 0.8, depth=1.0)
+        o = _obj(f"lam_tow{k}", bm, [fm], smooth=True)
+        tows.append(o)
+    lin = lambda ab, e: float(ab[0]) + (float(ab[1]) - float(ab[0])) * e
+    A1, O1 = kw.get("a1", [0.0, 0.0]), kw.get("o1", [0.0, 0.0])
+    A2, O2 = kw.get("a2", [0.0, 0.0]), kw.get("o2", [0.0, 0.0])
+    cut = mats[0].node_tree.nodes
+
+    def anim(s, t):
+        e = s * s * (3 - 2 * s)
+        a1, o1, a2, o2 = lin(A1, e), lin(O1, e), lin(A2, e), lin(O2, e)
+        for o, deep_ in ((mid, False), (inner, True)):
+            P = base[o.name].copy()
+            d = lam_opening(P[:, 0], a2, o2) + (lam_opening(P[:, 0], a1, o1) if deep_ else 0.0)
+            P[:, 2] -= d * (1.0 - P[:, 1] / LAM_D * 0.85)            # a blister: widest at the cut, closing deeper in
+            o.data.vertices.foreach_set("co", P.ravel())
+            o.data.update()
+        cut["lam_a1"].outputs[0].default_value = a1
+        cut["lam_a2"].outputs[0].default_value = a2
+        cut["lam_o1"].outputs[0].default_value = o1
+        tap = 1.0 - by / LAM_D * 0.85
+        g1 = lam_opening(bx, a1, o1) * tap
+        g2 = lam_opening(bx, a2, o2) * tap
+        for k, o in enumerate(tows):
+            gap = g1[k]
+            vis = 0.00008 < gap < snap[k]
+            o.hide_render = not vis
+            ztop = LAM_C1 - g2[k] + 0.00005
+            zbot = LAM_C1 - g2[k] - gap - 0.00005
+            o.location = (bx[k], by[k], (ztop + zbot) / 2)
+            o.scale = (1.0, 1.0, max(1e-5, ztop - zbot))
+            o.rotation_euler = (0.0, 0.25 * math.sin(k * 2.3), 0.0)
+    return [top, mid, inner] + tows, anim
+
+
+def env_laminate(focus=(0.0, 0.0, 0.012), fstop=22.0):
+    _hide_studio()
+    _world_gradient("#0b2733", "#010304", strength=0.3)
+    _light("lam_key", "AREA", (-0.10, -0.24, 0.12), (0.0, 0.0, 0.012), 1.0, "#fff7ee", 0.10)
+    _light("lam_rake", "AREA", (0.28, -0.05, 0.03), (0.0, 0.0, 0.012), 0.6, "#ffffff", 0.03)
+    _light("lam_fill", "AREA", (0.0, -0.30, -0.18), (0.0, 0.0, 0.0), 0.3, "#8fbccb", 0.3)
+    _light("lam_under", "AREA", (-0.04, -0.10, -0.12), (0.02, 0.0, 0.0), 0.5, "#9cc4d0", 0.12)
+    _deep_dof(focus, fstop)
+
+
 # ------------------------------------------------------------------ build
 def build(set="vessel", **kw):
     for name in list(bpy.data.materials.keys()):
@@ -1255,6 +1885,7 @@ def build(set="vessel", **kw):
     notes = set
     after = []
     animate_fns = []
+    cam_fns = []
     mist = None
     if set in ("vessel", "compare", "car"):
         S.BG_TOP, S.BG_BOT, S.FLOOR_BASE, S.GRID_STRENGTH = kw.get("bg_top", "#22323a"), kw.get("bg_bot", "#05080a"), "#0a0f12", 0.0
@@ -1347,16 +1978,11 @@ def build(set="vessel", **kw):
                         o.location.y = slide[2] * (1 - k)
                 animate_fns.append(_slide)
     if set == "vessel" and kw.get("env") == "deep":
-        mist = {"color": "#031820", "start": 1.5, "depth": 24.0, "max": 0.97}
+        mist = DEEP_MIST
         after.append(lambda: env_deep(sub_lights=False, fill=float(kw.get("fill", 1.0))))
-        snow = marine_snow()
-        h_parts["snow"] = [snow]
         rise = float(kw.get("rise", 0.0))
-
-        def _snow0(s, t, snow=snow, rise=rise):
-            snow.location.z = ((-rise * t) % 9.0) - 4.5
-            snow.location.x = (-0.15 * t) % 3.0 - 1.5
-        animate_fns.append(_snow0)
+        h_parts["snow"], _snow0 = deep_snow(rise=rise, hull="vessel")
+        cam_fns.append(_snow0)
     if set == "vessel" and kw.get("assemble"):          # [t0, t1]: rings + domes slide onto the cylinder ends
         asm = kw["assemble"]
         fwd = [o for k_ in ("ring_fwd", "dome_fwd", "viewport") for o in h_parts.get(k_, [])] + [h_parts["glue"][0]] if "glue" in h_parts else []
@@ -1390,21 +2016,18 @@ def build(set="vessel", **kw):
             anchors["cradle"] = (0.75, -0.5, -0.92)
         env = kw.get("env", "deep")
         if env == "deep":
-            mist = {"color": kw.get("water", "#031820"), "start": 1.5, "depth": float(kw.get("vis", 26.0)), "max": 0.97}
+            mist = dict(DEEP_MIST, depth=float(kw.get("vis", DEEP_MIST["depth"])))
 
             def _deep():
                 env_deep(sub_lights=kw.get("lights", True), fill=float(kw.get("fill", 1.0)))
             after.append(_deep)
-            snow = marine_snow()
-            h_parts["snow"] = [snow]
-            rise = float(kw.get("rise", 0.0))          # m/s the sub moves up (+) or down (-) -> snow drifts the other way
-            drift = float(kw.get("drift", 0.05))
-
-            def _snow(s, t, snow=snow, rise=rise, drift=drift):
-                tl = t
-                snow.location.z = ((-rise * tl) % 9.0) - 4.5 + (-drift * tl % 0.5)
-                snow.location.x = (-0.15 * tl) % 3.0 - 1.5
-            animate_fns.append(_snow)
+            rise = float(kw.get("rise", 0.0))          # m/s the sub moves up (+) or down (-) -> the water streams the other way
+            h_parts["snow"], _snow = deep_snow(rise=rise, hull="sub")
+            cam_fns.append(_snow)
+            if kw.get("bubbles"):                      # rising: a few bubbles stream down past the sub
+                bub, _bub = bubbles(rel=-float(kw["bubbles"]), hull="sub")
+                h_parts["bubbles"] = bub
+                cam_fns.append(_bub)
         elif env == "lot":
             after.append(lambda: env_lot(kw))
             h_parts.update(lot_props())
@@ -1475,22 +2098,25 @@ def build(set="vessel", **kw):
         anchors["debris_tail"] = (3.0, 0.5, 1.3)
         anchors["debris_ring"] = (-2.5, -2.8, 0.8)
         anchors["debris_skid"] = (-0.5, 2.6, 0.15)
-        snow = marine_snow(box=(-12, 12, -10, 10, 0, 6))
-        h_parts["snow"] = [snow]
-        mist = {"color": "#031820", "start": 1.0, "depth": 18.0, "max": 0.98}
+        h_parts["snow"], _snow2 = deep_snow(current=(0.06, 0.02), sink=0.02, n_far=9000, half_far=(7.0, 7.0, 3.2), ahead_far=7.0)
+        mist = dict(DEEP_MIST, start=1.0, depth=40.0)
 
         def _sf():
             _hide_studio()
-            _world_gradient("#04161d", "#010304", strength=0.3)
+            w = _world_gradient("#0b3343", "#010406", strength=0.45)
+            _water_volume(w, density=0.03)
+            _deep_dof((0.0, 0.0, 0.3), 2.8)
             _light("rov_key", "SPOT", (9.0, -7.0, 6.5), (0.0, 0.0, 0.0), 7000, "#fff0d8", 1.5, 95, 1.0)
             _light("rov_fill", "SPOT", (-4.0, -9.0, 5.0), (0.0, 0.0, 0.0), 2500, "#e8f0ff", 1.5, 100, 1.0)
             _light("deep_fill", "AREA", (0, 0, 9), (0, 0, 0), 120, "#5f9fb3", size=12)
         after.append(_sf)
 
-        def _snow2(s, t, snow=snow):
-            snow.location.z = (-0.03 * t) % 1.0
-            snow.location.x = (0.08 * t) % 2.0 - 1.0
-        animate_fns.append(_snow2)
+        cam_fns.append(_snow2)
+    if set == "laminate":                              # macro of the carbon wall delaminating (L39)
+        lam, lam_anim = build_laminate(kw)
+        h_parts["carbon"] = lam
+        animate_fns.append(lam_anim)
+        after.append(lambda: env_laminate(tuple(kw.get("focus", (0.0, 0.0, 0.012))), float(kw.get("fstop", 22.0))))
     if set == "car":
         load = kw.get("load", "car")
         z0 = float(kw.get("post_h", 1.25 if load == "car" else 0.12))
@@ -1577,10 +2203,13 @@ def build(set="vessel", **kw):
         def _br(s, t, carb=carb, tit=tit, br=br):
             w = 0.5 - 0.5 * math.cos(2 * math.pi * (t - T0) / float(br.get("period", 2.4)))
             sc, st = 1.0 - float(br.get("c", 0.012)) * w, 1.0 - float(br.get("ti", 0.003)) * w
+            dz = -(1.0 - sc) * R_OUT                   # the squeezed hull settles: its bottom stays on the stand saddles
             for o in carb:
                 o.scale = (1.0 - 0.3 * float(br.get("c", 0.012)) * w, sc, sc)
+                o.location.z = dz
             for o in tit:
                 o.scale = (1.0, st, st)
+                o.location.z = dz
         animate_fns.append(_br)
     gg = kw.get("glue_glow")                           # [t0, t1]: the epoxy bond line lights up
     if gg and "glue" in h_parts:
@@ -1668,6 +2297,8 @@ def build(set="vessel", **kw):
                 free[k_] = "submerged: a neutrally buoyant submersible in open water"
     if "snow" in h_parts:
         free["snow"] = "marine snow: particles drifting in the water"
+    if "bubbles" in h_parts:
+        free["bubbles"] = "gas bubbles streaming through the water"
     for k_ in ("arrows", "sphere_arrows"):
         if k_ in h_parts:
             free[k_] = "pressure arrows: a diagram graphic, not an object"
@@ -1680,7 +2311,7 @@ def build(set="vessel", **kw):
         embed_ok["snowpiles"] = "snow mounds: each mound's lower half is below the asphalt, leaving a low heap"
     if set == "car":
         floor_z = -0.2
-    clip = {"surface": (0.5, 4000.0), "car": (0.005, 200.0)}.get(set, (0.02, 400.0))
+    clip = {"surface": (0.5, 4000.0), "car": (0.005, 200.0), "laminate": (0.004, 20.0)}.get(set, (0.02, 400.0))
 
     def _clip(clip=clip):                               # the far ship / the macro post must never be cut by the camera
         cam = bpy.context.scene.camera
@@ -1693,7 +2324,10 @@ def build(set="vessel", **kw):
     if set == "seafloor":
         embed_ok["seafloor"] = "sediment: wreckage sinks into the soft seafloor"
     self_group = {}
-    if kw.get("collapse") and "carbon" in h_parts:
+    if set == "laminate":
+        self_group["carbon"] = "the plies of the wall separate on purpose (delamination): checked against other objects only"
+        free["carbon"] = "a macro section of the hull wall: the rest of the hull continues outside the frame"
+    elif kw.get("collapse") and "carbon" in h_parts:
         self_group["carbon"] = "the carbon hull collapses on purpose: its layers are checked against other objects only"
     elif (kw.get("delam_grow") or kw.get("delam")) and "carbon" in h_parts:
         self_group["carbon"] = "the carbon layers separate on purpose: checked against other objects only"
@@ -1706,6 +2340,11 @@ def build(set="vessel", **kw):
             for fn in fns:
                 fn(s, t)
         h["animate"] = animate
+    if cam_fns:                                          # particles that fill the camera's view: placed after the camera moves
+        def post_camera(s, t, fns=tuple(cam_fns)):
+            for fn in fns:
+                fn(s, t)
+        h["post_camera"] = post_camera
     if after:
         def _after(fns=tuple(after)):
             for fn in fns:

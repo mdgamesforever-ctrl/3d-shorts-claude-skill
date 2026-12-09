@@ -13,7 +13,8 @@ Explicit camera (documentary moves): a shot camera with "pos" and "look" (xyz) -
 over the shot instead of the automatic hero fit.  "format": "landscape" in shots.json renders 1920x1080 (draft 960x540).
 A hero may animate: if its dict has "animate", shots.py calls hero["animate"](s, t) before every frame (s = shot progress
 0..1, t = seconds since the start of the Short); it must be a pure function of (s, t) - it moves objects, rewrites mesh
-vertices, changes materials.  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
+vertices, changes materials.  "post_camera" (s, t), if present, runs after the camera is placed for the frame (particles that
+fill the camera's view).  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
 camera "track": "<part>" makes the camera follow that part as it moves (track_amount 0..1, default 1).
 
 Reads <project>/shots.json (see WORKFLOW.md for the schema).  Per frame it writes f_<k>.png (k = frame index inside the
@@ -81,6 +82,8 @@ def main():
     n = max(2, int(round(float(a["seconds"]) * fps)))
     step = int(a["step"] or (3 if (a["draft"] or a["quick"]) else 1))
     samples = int(a["samples"] or (4 if a["quick"] else 8 if a["draft"] else 32))
+    if shot.get("samples") and not (a["quick"] or a["draft"]):    # a key shot may ask for more samples than the run
+        samples = max(samples, int(shot["samples"]))
     res = (360, 640) if a["quick"] else (540, 960) if a["draft"] else (1080, 1920)
     if cfg.get("format") == "landscape":
         res = (640, 360) if a["quick"] else (960, 540) if a["draft"] else (1920, 1080)
@@ -93,6 +96,7 @@ def main():
     hero = load_hero(cfg["hero"], project, shot.get("hero_args"))
     all_objs = [o for v in hero["parts"].values() for o in v]
     anim = hero.get("animate")
+    post_cam = hero.get("post_camera")
     if anim:                                  # animate(s, t) or the older one-argument animate(s)
         import inspect
         if len(inspect.signature(anim).parameters) < 2:
@@ -247,6 +251,8 @@ def main():
                 fit_k = dict(fit, target=tuple(np.array(fit["target"]) + off))
             S.place_camera(fit_k, az0, el0, orbit_deg=orbit, push=float(cam.get("push", 0.08)), focus=focus,
                            focus_amount=float(cam.get("focus_amount", 0.55)), s=s)
+        if post_cam:                                  # hero parts that follow the camera (particles filling the view)
+            post_cam(s, t)
         frames_meta.append({"k": k, "anchors": S.project_points(anchor_points())})
         out = os.path.join(a["outdir"], f"f_{k:05d}.png")
         if not os.path.exists(out):

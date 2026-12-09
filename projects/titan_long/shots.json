@@ -23,6 +23,7 @@
   "hold": 3.4
  },
  "voice": {
+  "name": "Charon",
   "kind": "long documentary video",
   "chapter_gap": 0.45,
   "group_gap": 0.3
@@ -45,7 +46,7 @@
   },
   "mood_at": [
    [
-    245.27,
+    252.55,
     "after"
    ]
   ],
@@ -144,7 +145,7 @@
     "gain": -3
    },
    {
-    "shot": "L27",
+    "shot": "L27a",
     "t": 0.9,
     "kind": "crackle",
     "gain": -12,
@@ -860,7 +861,7 @@
    }
   },
   {
-   "id": "L11",
+   "id": "L11a",
    "lines": [
     11
    ],
@@ -882,8 +883,8 @@
     ],
     "lens": 40,
     "pos_to": [
-     3.602,
-     -7.2,
+     2.853,
+     -7.765,
      1.444
     ],
     "look_to": [
@@ -891,7 +892,49 @@
      -3.2,
      -0.1
     ]
-   }
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L11b",
+   "lines": [
+    11
+   ],
+   "hero_args": {
+    "set": "compare",
+    "hide_vessel": true,
+    "sphere_cut": true
+   },
+   "camera": {
+    "pos": [
+     4.298,
+     -5.296,
+     0.318
+    ],
+    "look": [
+     0.0,
+     -3.2,
+     -0.1
+    ],
+    "lens": 45,
+    "pos_to": [
+     4.596,
+     -4.518,
+     0.318
+    ],
+    "look_to": [
+     0.0,
+     -3.2,
+     -0.1
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
   },
   {
    "id": "L12",
@@ -1423,7 +1466,7 @@
    ]
   },
   {
-   "id": "L23",
+   "id": "L23a",
    "lines": [
     23
    ],
@@ -1454,11 +1497,61 @@
      0.46
     ]
    },
+   "frac": [
+    0,
+    0.5
+   ],
    "cards": [
     {
      "text": "MOTION EXAGGERATED",
      "sub": "",
      "t": 0.2,
+     "pos": "tr",
+     "px": 30
+    }
+   ]
+  },
+  {
+   "id": "L23b",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "vessel",
+    "cut": "quarter",
+    "breathe": {
+     "c": 0.012,
+     "ti": 0.002,
+     "period": 1.6
+    }
+   },
+   "camera": {
+    "pos": [
+     0.6699999999999999,
+     -1.075,
+     0.998
+    ],
+    "look": [
+     1.17,
+     -0.325,
+     0.698
+    ],
+    "lens": 55,
+    "pos_to": [
+     0.75,
+     -1.025,
+     0.958
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "MOTION EXAGGERATED",
+     "sub": "",
+     "t": 0.0,
      "pos": "tr",
      "px": 30
     }
@@ -1586,7 +1679,7 @@
    }
   },
   {
-   "id": "L27",
+   "id": "L27a",
    "lines": [
     27
    ],
@@ -1613,11 +1706,55 @@
      0.1
     ]
    },
+   "frac": [
+    0,
+    0.5
+   ],
    "labels": [
     {
      "text": "acoustic sensors",
      "anchor": "acoustic1",
      "t": 0.5
+    }
+   ]
+  },
+  {
+   "id": "L27b",
+   "lines": [
+    27
+   ],
+   "hero_args": {
+    "set": "vessel",
+    "cut": "half",
+    "acoustic_hot_at": 0.0
+   },
+   "camera": {
+    "pos": [
+     1.75,
+     -1.3,
+     0.2
+    ],
+    "look": [
+     0.95,
+     0.06,
+     0.6
+    ],
+    "lens": 38,
+    "pos_to": [
+     1.65,
+     -1.2,
+     0.25
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "acoustic sensors",
+     "anchor": "acoustic1",
+     "t": 0.1
     }
    ]
   },
@@ -1849,7 +1986,7 @@
    "cards": [
     {
      "text": "JULY 15, 2022",
-     "sub": "DIVE 80",
+     "sub": "",
      "t": 0.15,
      "pos": "tl"
     }
@@ -1863,7 +2000,8 @@
    "hero_args": {
     "set": "sub",
     "env": "deep",
-    "rise": 0.5
+    "rise": 1.0,
+    "bubbles": 0.8
    },
    "camera": {
     "pos": [
@@ -2330,41 +2468,129 @@
    ]
   },
   {
-   "id": "L39",
+   "id": "L39a",
    "lines": [
     39
    ],
    "hero_args": {
-    "set": "vessel",
-    "env": "deep",
-    "cut": "quarter",
-    "delam": 1.0,
-    "delam_glow": 0.6
+    "set": "laminate",
+    "a1": [
+     0.012,
+     0.06
+    ],
+    "o1": [
+     0.0003,
+     0.0016
+    ]
    },
    "camera": {
     "pos": [
-     0.0,
-     -0.62,
-     0.58
+     -0.06,
+     -0.28,
+     -0.035
     ],
     "look": [
-     0.15,
-     -0.331,
-     0.711
+     0.0,
+     0.0,
+     0.02
     ],
-    "lens": 62,
+    "lens": 100,
     "pos_to": [
-     0.5,
-     -0.62,
-     0.58
+     -0.02,
+     -0.26,
+     -0.03
     ],
     "look_to": [
-     0.6,
-     -0.331,
-     0.711
+     0.01,
+     0.0,
+     0.02
     ]
    },
-   "still_at": 0.6
+   "frac": [
+    0,
+    0.5
+   ],
+   "samples": 24,
+   "cards": [
+    {
+     "text": "ILLUSTRATIVE",
+     "sub": "OPENING EXAGGERATED",
+     "t": 0.2,
+     "pos": "tr",
+     "px": 30,
+     "sub_px": 24
+    }
+   ]
+  },
+  {
+   "id": "L39b",
+   "lines": [
+    39
+   ],
+   "hero_args": {
+    "set": "laminate",
+    "a1": [
+     0.06,
+     0.088
+    ],
+    "o1": [
+     0.0016,
+     0.0024
+    ],
+    "a2": [
+     0.0,
+     0.05
+    ],
+    "o2": [
+     0.0,
+     0.00035
+    ],
+    "focus": [
+     0.075,
+     0.0,
+     0.011
+    ],
+    "fstop": 32
+   },
+   "camera": {
+    "pos": [
+     0.125,
+     -0.15,
+     -0.012
+    ],
+    "look": [
+     0.072,
+     0.0,
+     0.014
+    ],
+    "lens": 100,
+    "pos_to": [
+     0.118,
+     -0.138,
+     -0.01
+    ],
+    "look_to": [
+     0.078,
+     0.0,
+     0.014
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "samples": 24,
+   "still_at": 0.7,
+   "cards": [
+    {
+     "text": "ILLUSTRATIVE",
+     "sub": "OPENING EXAGGERATED",
+     "t": 0.0,
+     "pos": "tr",
+     "px": 30,
+     "sub_px": 24
+    }
+   ]
   },
   {
    "id": "L40",
