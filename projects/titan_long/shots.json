@@ -13,6 +13,7 @@
    "shadow_resolution_scale": 0.5
   }
  },
+ "keep_frames": true,
  "caption_snap": true,
  "title_card": false,
  "title_card_long": {
@@ -3691,7 +3692,7 @@
    ],
    "hero_args": {
     "set": "surface",
-    "ship_x": 2500.0,
+    "ship": false,
     "sky_top": "#3b5468",
     "sky_bot": "#16242c",
     "horizon": "#d7b38e",

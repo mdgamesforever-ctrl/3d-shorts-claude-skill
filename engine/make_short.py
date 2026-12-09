@@ -337,6 +337,10 @@ def do_render(project, cfg, timing, out, a):
     code_sig = "".join(hashlib.sha1(open(p, "rb").read()).hexdigest() for p in sorted(
         [os.path.join(HERE, "blender", n) for n in ("studio.py", "shots.py", "hero_import.py")] + [os.path.join(HERE, "blender", "props", "kit.py")] + hero_files) if os.path.exists(p))
     shots = {s["id"]: s for s in cfg["shots"]}
+    # shots.json "keep_frames": true (long videos, hours per shot): a shot whose own spec is unchanged keeps its finished
+    # frames when only the engine / hero code changed.  After a code change that does alter a finished shot, delete
+    # out/<slug>/<mode>/frames/<id> to render it again.
+    keep_frames = bool(cfg.get("keep_frames"))
     for tm in timing:
         if a.only_shot and tm["id"] != a.only_shot:
             continue
@@ -347,10 +351,17 @@ def do_render(project, cfg, timing, out, a):
             continue
         rng = ranges[sid]
         d = os.path.join(froot, sid)
-        sig = hashlib.sha1((json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{tm['start']:.3f}|{mode}|{res}|{samples}|{step}|{rng}|{code_sig}").encode()).hexdigest()
-        sp = os.path.join(d, "spec.sig")
+        spec = json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{tm['start']:.3f}|{mode}|{res}|{samples}|{step}|{rng}"
+        base = hashlib.sha1(spec.encode()).hexdigest()                 # the shot itself, without the engine / hero code
+        sig = hashlib.sha1((spec + f"|{code_sig}").encode()).hexdigest()
+        sp, bp = os.path.join(d, "spec.sig"), os.path.join(d, "spec.base.sig")
         same = os.path.exists(sp) and open(sp).read() == sig
-        if os.path.exists(os.path.join(d, "meta.json")) and same:
+        done = os.path.exists(os.path.join(d, "meta.json"))
+        if done and not same and keep_frames and os.path.exists(bp) and open(bp).read() == base:
+            print(f"render {sid}: up to date (code changed, finished frames kept: \"keep_frames\")")
+            open(sp, "w").write(sig)
+            continue
+        if done and same:
             print(f"render {sid}: up to date")
             continue
         if os.path.isdir(d) and not same:
@@ -358,6 +369,7 @@ def do_render(project, cfg, timing, out, a):
         os.makedirs(d, exist_ok=True)
         resumed = drop_broken_frames(d) if same else 0               # interrupted earlier: keep the good frames, resume
         open(sp, "w").write(sig)
+        open(bp, "w").write(base)
         cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "shots.py"), "--",
                "--project", project, "--shot", sid, "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}",
                "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", str(step)]

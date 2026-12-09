@@ -2057,7 +2057,7 @@ def build(set="vessel", **kw):
     if set == "surface":
         oc = ocean_mesh()
         h_parts["ocean"] = [oc]
-        sh = ship(float(kw.get("ship_x", 0.0)))
+        sh = ship(float(kw.get("ship_x", 0.0))) if kw.get("ship", True) else []   # ship=False: open sea, no vessel
         h_parts["ship"] = sh
         anchors["ship"] = (5.0, 0.0, 15.0)
         root = bpy.data.objects.new("ship_root", None)
@@ -2418,7 +2418,7 @@ def car_on_post(load="car", post_w=0.015, z0=1.25):
         tire = mat_simple("car_tire", "#141516", 0.0, 0.82)
         rim = mat_simple("car_rim", "#a9adae", 1.0, 0.22)
         trim = mat_simple("car_trim", "#121314", 0.2, 0.6)
-        base = z0 + 0.07                                  # the underbody rests on the post's top plate
+        base = z0 + 0.02                                  # the underbody rests on the post's top plate
         prof = [(-1.85, 0.20), (-1.86, 0.62), (-1.80, 0.80), (-1.62, 0.95), (-1.48, 1.36), (-1.25, 1.44), (0.2, 1.45),
                 (0.55, 1.40), (1.12, 0.98), (1.72, 0.86), (1.87, 0.70), (1.88, 0.42), (1.82, 0.20), (1.45, 0.08),
                 (-1.45, 0.08)]
@@ -2451,7 +2451,7 @@ def car_on_post(load="car", post_w=0.015, z0=1.25):
         for x in (1.86, -1.84):                           # bumpers
             grp.append(K.box((x, 0, base + 0.30), (0.08, 1.6, 0.16), f"bumper{x}", trim))
         parts["car"] = [K.join(grp, "car")]               # one assembly: body, glass, wheels
-        plate = K.box((0, 0, z0 + 0.06), (0.6, 0.4, 0.02), "post_plate", steel)
+        plate = K.box((0, 0, z0 + 0.01), (0.6, 0.4, 0.02), "post_plate", steel)   # welded on the post top
     else:
         iron = mat_simple("weight_iron", "#3d3f41", 0.9, 0.55)
         plate = K.box((0, 0, z0 + 0.004), (0.07, 0.07, 0.008), "post_plate", steel)
@@ -2464,7 +2464,7 @@ def car_on_post(load="car", post_w=0.015, z0=1.25):
             for i in range(8):                          # 50 kg steel disc: r 16 cm, 8 cm thick (6.4 L)
                 pl.append(K.cylinder((0, 0, zb + 0.08 * i + 0.001), (0, 0, zb + 0.08 * (i + 1)), 0.16, f"plate50_{i}", iron, steps=64))
             parts["plates"] = pl
-    post = K.box((0, 0, z0 / 2 - 0.08), (post_w, post_w, z0 + 0.16), "post", steel)
+    post = K.box((0, 0, z0 / 2), (post_w, post_w, z0), "post", steel)            # stands on the base plate
     parts["post"] = [post, plate]
     base = K.box((0, 0, -0.1), (1.2, 1.2, 0.2), "steel_base", mat_simple("base_steel", "#2c3236", 0.85, 0.38))
     patch = K.box((0, 0, 0.0005), (post_w + 0.004, post_w + 0.004, 0.001), "patch", mat_emit("patch_glow", "#ff8a5c", 6.0))

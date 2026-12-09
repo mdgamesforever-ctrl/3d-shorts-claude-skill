@@ -257,7 +257,7 @@ shot("L58a", [58], lab(cut="half", gauge_seq=[0.2, 1.4], acoustic_hot_at=0.3), c
      frac=[0, 0.45])
 shot("L58b", [58], lab(cut="half", gauge_hot=HALF_HOT), cam([-1.6, -1.0, -0.3], [0.3, 0.4, 0.3], lens=30, shift_x=-0.22), frac=[0.45, 1],
      panel={"type": "event_trace", "rect": [0.42, 0.08, 0.96, 0.70], "title": "JULY 2022", "at": 0.2, "t": 0.0})
-shot("L59", [59], sea(ship_x=2500.0, **DUSK), cam([0.0, -60.0, 2.6], [0.0, 200.0, 1.5], [0.0, -56.0, 2.5], lens=35))
+shot("L59", [59], sea(ship=False, **DUSK), cam([0.0, -60.0, 2.6], [0.0, 200.0, 1.5], [0.0, -56.0, 2.5], lens=35))
 shot("L60a", [60], deepv(cut="quarter", delam=1.0, delam_glow=0.5), cam([0.1, -0.95, 0.5], list(CRACK(0.3)), [0.2, -0.8, 0.56], lens=48),
      frac=[0, 0.42])
 shot("L60b", [60], sea(**DUSK), cam([-118.0, -205.0, 11.0], [4.0, 0.0, 6.5], SEA_POS, SEA_LOOK, lens=35), frac=[0.42, 1])
@@ -287,6 +287,7 @@ cfg = {
     # EEVEE tuned for this CPU-only machine: 8 samples, no screen-space raytracing, lighter shadows (~14 s a 1080p frame,
     # as clean as Cycles 16 + denoise on these sets at a third of the time)
     "render": {"eevee": {"use_raytracing": False, "shadow_ray_count": 1, "shadow_step_count": 4, "shadow_resolution_scale": 0.5}},
+    "keep_frames": True,          # hours per shot: a code fix elsewhere must not throw away finished shots
     "caption_snap": True,
     "title_card": False,
     "title_card_long": {"line": 3, "kicker": "UNSEALED LAB", "title": "Why the Titan Sub Imploded",
