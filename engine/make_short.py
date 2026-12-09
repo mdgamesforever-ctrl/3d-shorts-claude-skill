@@ -302,10 +302,11 @@ def do_gapcheck(project, cfg, out, a):
         print("gapcheck: up to date (no floating parts)")
         return
     cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "gapcheck.py"), "--",
-           "--project", project, "--timing", a.timing_path, "--out", rep] + (["--shots", ",".join(want)] if want else [])
+           "--project", project, "--timing", a.timing_path, "--out", rep, "--cache", os.path.join(out, "gapcheck_cache.json")] \
+        + (["--shots", ",".join(want)] if want else [])
     r = subprocess.run(cmd, capture_output=True, text=True)
     for ln in r.stdout.splitlines():
-        if ln.startswith(("gapcheck", "    s=")):
+        if ln.startswith(("gapcheck", "clipcheck", "    frame")):
             print(ln)
     if r.returncode != 0:
         die("floating or clipping parts found (see above and out/<slug>/gapcheck.json) - every object must rest on or be "

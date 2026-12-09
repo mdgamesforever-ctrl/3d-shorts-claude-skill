@@ -852,7 +852,9 @@ def _world_gradient(top, bottom, horizon=None, strength=1.0, env_strength=1.0):
     ramp.color_ramp.elements[0].color = S.hexlin(bottom)
     ramp.color_ramp.elements[1].position = 0.75
     ramp.color_ramp.elements[1].color = S.hexlin(top)
-    if horizon:
+    if horizon:                                           # a narrow band at the horizon: the sky above stays its own
+        ramp.color_ramp.elements[0].position = 0.40       # colour and the sea reflects that, not the band
+        ramp.color_ramp.elements[1].position = 0.60
         el = ramp.color_ramp.elements.new(0.5)
         el.color = S.hexlin(horizon)
     nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
@@ -1233,7 +1235,9 @@ def collapse_fn(objs, center_x=0.25, center_ang=95.0, axis_c=(0.0, 0.0)):
             g = np.exp(-((P[:, 0] - center_x) / 0.45) ** 2 - (dth / 0.6) ** 2)
             dr = 0.28 * dent * g
             lobes = 0.5 + 0.5 * np.cos(3 * (th - ca))
-            dr = dr + crush * (0.55 * lobes + 0.15) * np.clip(1.2 - np.abs(P[:, 0]) / 1.4, 0, 1)
+            ends = np.clip((RING_X0 - np.abs(P[:, 0])) / 0.45, 0, 1)      # 0 inside the titanium rings' grooves
+            ends = ends * ends * (3 - 2 * ends)
+            dr = dr * ends + crush * (0.55 * lobes + 0.15) * ends
             rn = np.maximum(0.06, r - dr * (r / R_OUT))
             P[:, 1] = rn * np.cos(th)
             P[:, 2] = rn * np.sin(th)
@@ -1257,7 +1261,8 @@ def build(set="vessel", **kw):
         S.ENV_LO, S.ENV_HI = "#0b0d0e", "#8a9296"
     if set == "vessel" or set == "compare":
         p, a = build_vessel(cut=kw.get("cut"), delam=float(kw.get("delam", 0.0)), delam_glow=float(kw.get("delam_glow", 0.0)),
-                            sensors=kw.get("sensors", True), interior=kw.get("interior", True),
+                            sensors=kw.get("sensors", True) and not kw.get("collapse"),
+                            interior=kw.get("interior", True) and not kw.get("collapse"),
                             gauge_hot=tuple(kw.get("gauge_hot", ())))
         h_parts.update(p)
         anchors.update(a)
@@ -1296,7 +1301,7 @@ def build(set="vessel", **kw):
             for k in range(25):
                 th = math.radians(180 * k / 24)
                 prof.append((0.96 * math.cos(th), 0.96 * math.sin(th)))
-            sph = lathe_arc("ti_sphere", prof, [ti, cutm], *((205.0, 475.0) if kw.get("cut") else (None, None)))
+            sph = lathe_arc("ti_sphere", prof, [ti, cutm], *((205.0, 475.0) if kw.get("sphere_cut") else (None, None)))
             sph.data.transform(Matrix.Translation((0, float(kw.get("sphere_y", -3.2)), 0)))
             h_parts["sphere"] = [sph]
             sy = float(kw.get("sphere_y", -3.2))
@@ -1357,8 +1362,9 @@ def build(set="vessel", **kw):
         fwd = [o for k_ in ("ring_fwd", "dome_fwd", "viewport") for o in h_parts.get(k_, [])] + [h_parts["glue"][0]] if "glue" in h_parts else []
         aft = [o for k_ in ("ring_aft", "dome_aft") for o in h_parts.get(k_, [])] + ([h_parts["glue"][1]] if "glue" in h_parts else [])
         if kw.get("env") != "deep":                     # each end rides in on its own stand (nothing hangs in the air)
-            sf = lab_stand(xs=(1.78,), r=math.sqrt(DOME_RO ** 2 - 0.38 ** 2), name="dome_stand_f")
-            sa = lab_stand(xs=(-1.78,), r=math.sqrt(DOME_RO ** 2 - 0.38 ** 2), name="dome_stand_a")
+            rr = math.sqrt(DOME_RO ** 2 - (1.78 - 0.06 - RING_X1) ** 2) + 0.002
+            sf = lab_stand(xs=(1.78,), r=rr, name="dome_stand_f")
+            sa = lab_stand(xs=(-1.78,), r=rr, name="dome_stand_a")
             h_parts["dome_stands"] = sf + sa
             fwd, aft = fwd + sf, aft + sa
 
@@ -1438,7 +1444,7 @@ def build(set="vessel", **kw):
         base = np.empty(len(oc.data.vertices) * 3, np.float32)
         oc.data.vertices.foreach_get("co", base)
         base = base.reshape(-1, 3)
-        mist = {"color": kw.get("haze", "#8c9aa1"), "start": 60.0, "depth": 900.0, "max": 0.85, "falloff": "LINEAR"}
+        mist = {"color": kw.get("haze", "#8c9aa1"), "start": 60.0, "depth": 900.0, "max": float(kw.get("haze_max", 0.85)), "falloff": "LINEAR"}
 
         def _surf():
             _hide_studio()
@@ -1607,10 +1613,10 @@ def build(set="vessel", **kw):
                 k = col[2] + (col[3] - col[2]) * k
             f(k)
             cr = max(0.0, (k - 0.35) / 0.65)
-            for o in rigid:
+            cr = cr * cr * (3 - 2 * cr)                   # the same easing as the carbon's crush
+            for o in rigid:                               # titanium stays rigid and rides on the shortening carbon ends
                 sx = 1.0 if o.name.startswith(("ring_fwd", "dome_fwd", "viewport", "glue_fwd")) else -1.0
-                o.location = (-sx * 0.2 * cr, 0, -0.05 * cr)
-                o.rotation_euler = (0, sx * 0.25 * cr, 0.08 * cr)
+                o.location = (-sx * 0.18 * cr * CX, 0, 0)
         animate_fns.append(_col)
     # delamination that grows during the shot: "delam_grow": [t0, t1]
     dg = kw.get("delam_grow")
@@ -1653,6 +1659,9 @@ def build(set="vessel", **kw):
             for o in sph_st:
                 o.data.transform(Matrix.Translation((0, float(kw.get("sphere_y", -3.2)), 0)))
             h_parts["sphere_stand"] = sph_st
+            if kw.get("hide_vessel"):                    # the vessel's stands go with the vessel
+                for o in h_parts["stand"]:
+                    o.hide_render = True
     if deep:
         for k_ in ("carbon", "fairing"):
             if k_ in h_parts:
@@ -1683,7 +1692,15 @@ def build(set="vessel", **kw):
         embed_ok["ocean"] = "sea surface: the ship's hull floats in the water up to its waterline"
     if set == "seafloor":
         embed_ok["seafloor"] = "sediment: wreckage sinks into the soft seafloor"
+    self_group = {}
+    if kw.get("collapse") and "carbon" in h_parts:
+        self_group["carbon"] = "the carbon hull collapses on purpose: its layers are checked against other objects only"
+    elif (kw.get("delam_grow") or kw.get("delam")) and "carbon" in h_parts:
+        self_group["carbon"] = "the carbon layers separate on purpose: checked against other objects only"
+    elif "carbon" in h_parts:
+        self_group["carbon"] = "one bonded 127 mm laminate wall (12 ply shells only for the layered look): checked against other objects only"
     h["free"], h["ground"], h["floor_z"], h["embed_ok"] = free, ground, floor_z, embed_ok
+    h["self_group"] = self_group
     if animate_fns:
         def animate(s, t, fns=tuple(animate_fns)):
             for fn in fns:
@@ -1757,24 +1774,44 @@ def car_on_post(load="car", post_w=0.015, z0=1.25):
     steel = mat_simple("post_steel", "#c8cacb", 1.0, 0.18)
     parts = {}
     if load == "car":
-        paint = mat_simple("car_paint", "#8e1b1b", 0.6, 0.25, Coat_Weight=1.0, Coat_Roughness=0.04)
-        glass = mat_simple("car_glass", "#0b1216", 0.0, 0.04, Transmission_Weight=0.3)
-        tire = mat_simple("car_tire", "#121314", 0.0, 0.85)
-        rim = mat_simple("car_rim", "#b9bcbd", 1.0, 0.25)
-        body = K.box((0, 0, z0 + 0.45), (3.7, 1.68, 0.62), "car_body", paint)
-        cab = K.box((-0.25, 0, z0 + 1.0), (2.1, 1.52, 0.55), "car_cabin", paint)
-        for o in (body, cab):
-            bv = o.modifiers.new("bevel", "BEVEL")
-            bv.width = 0.12 if o is body else 0.16
-            bv.segments = 5
-        wins = [K.box((-0.25, 0, z0 + 1.0), (2.0, 1.535, 0.42), "car_windows", glass),
-                K.box((0.72, 0, z0 + 0.98), (0.06, 1.4, 0.4), "car_windshield", glass)]
-        wh = []
-        for x in (1.2, -1.2):
-            for y in (0.78, -0.78):
-                wh.append(K.cylinder((x, y - 0.11, z0 + 0.15), (x, y + 0.11, z0 + 0.15), 0.31, f"tyre{x}{y}", tire))
-                wh.append(K.cylinder((x, y * 1.15 - 0.0, z0 + 0.15), (x, y * 1.16, z0 + 0.15), 0.19, f"rim{x}{y}", rim))
-        parts["car"] = [body, cab] + wins + wh
+        paint = mat_simple("car_paint", "#7c1d1a", 0.55, 0.28, Coat_Weight=1.0, Coat_Roughness=0.05)
+        glass = mat_simple("car_glass", "#0a1013", 0.0, 0.03, Coat_Weight=1.0, Coat_Roughness=0.0)
+        tire = mat_simple("car_tire", "#141516", 0.0, 0.82)
+        rim = mat_simple("car_rim", "#a9adae", 1.0, 0.22)
+        trim = mat_simple("car_trim", "#121314", 0.2, 0.6)
+        base = z0 + 0.07                                  # the underbody rests on the post's top plate
+        prof = [(-1.85, 0.20), (-1.86, 0.62), (-1.80, 0.80), (-1.62, 0.95), (-1.48, 1.36), (-1.25, 1.44), (0.2, 1.45),
+                (0.55, 1.40), (1.12, 0.98), (1.72, 0.86), (1.87, 0.70), (1.88, 0.42), (1.82, 0.20), (1.45, 0.08),
+                (-1.45, 0.08)]
+        prof = [(x, z - 0.08) for x, z in prof]           # underbody at 0
+        bm = bmesh.new()
+        f0 = bm.faces.new([bm.verts.new((x, -0.84, base + z)) for x, z in prof])
+        ext = bmesh.ops.extrude_face_region(bm, geom=[f0])
+        bmesh.ops.translate(bm, vec=(0, 1.68, 0), verts=[e for e in ext["geom"] if isinstance(e, bmesh.types.BMVert)])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        body = _obj("car_body", bm, [paint], smooth=False)
+        bv = body.modifiers.new("bevel", "BEVEL")
+        bv.width, bv.segments, bv.limit_method = 0.09, 4, "ANGLE"
+        ws = body.modifiers.new("ws", "WEIGHTED_NORMAL")
+        bpy.context.view_layer.objects.active = body
+        for m in body.modifiers:
+            bpy.ops.object.modifier_apply(modifier=m.name)
+        gp = [(-1.55, 0.98), (-1.40, 1.33), (-1.22, 1.40), (0.18, 1.41), (0.50, 1.36), (1.0, 0.99)]
+        gp = [(x, z - 0.08) for x, z in gp]
+        bm = bmesh.new()
+        f0 = bm.faces.new([bm.verts.new((x, -0.846, base + z)) for x, z in gp])
+        ext = bmesh.ops.extrude_face_region(bm, geom=[f0])
+        bmesh.ops.translate(bm, vec=(0, 1.692, 0), verts=[e for e in ext["geom"] if isinstance(e, bmesh.types.BMVert)])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        win = _obj("car_glass", bm, [glass], smooth=False)
+        grp = [body, win]
+        for x in (1.22, -1.22):
+            for y in (0.74, -0.74):
+                grp.append(K.cylinder((x, y - 0.11, base + 0.25), (x, y + 0.11, base + 0.25), 0.31, f"tyre{x}{y}", tire, steps=48))
+                grp.append(K.cylinder((x, y * 1.15, base + 0.25), (x, y * 1.165, base + 0.25), 0.19, f"rim{x}{y}", rim, steps=48))
+        for x in (1.86, -1.84):                           # bumpers
+            grp.append(K.box((x, 0, base + 0.30), (0.08, 1.6, 0.16), f"bumper{x}", trim))
+        parts["car"] = [K.join(grp, "car")]               # one assembly: body, glass, wheels
         plate = K.box((0, 0, z0 + 0.06), (0.6, 0.4, 0.02), "post_plate", steel)
     else:
         iron = mat_simple("weight_iron", "#3d3f41", 0.9, 0.55)
@@ -1790,7 +1827,7 @@ def car_on_post(load="car", post_w=0.015, z0=1.25):
             parts["plates"] = pl
     post = K.box((0, 0, z0 / 2 - 0.08), (post_w, post_w, z0 + 0.16), "post", steel)
     parts["post"] = [post, plate]
-    base = K.box((0, 0, -0.1), (1.2, 1.2, 0.2), "carbon_block", mat_carbon_skin("carbon_block_skin"))
+    base = K.box((0, 0, -0.1), (1.2, 1.2, 0.2), "steel_base", mat_simple("base_steel", "#2c3236", 0.85, 0.38))
     patch = K.box((0, 0, 0.0005), (post_w + 0.004, post_w + 0.004, 0.001), "patch", mat_emit("patch_glow", "#ff8a5c", 6.0))
     parts["patch"] = [patch]
     parts["block"] = [base]
