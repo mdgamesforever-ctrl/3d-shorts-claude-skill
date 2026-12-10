@@ -140,7 +140,7 @@ def do_voice(project, out, a, cfg):
         cmd += ["--kind", vc["kind"]]
     if vc.get("name"):
         cmd += ["--gemini-voice", vc["name"]]
-    for k in ("chapter_gap", "group_gap"):
+    for k in ("chapter_gap", "group_gap", "gap_max"):
         if k in vc:
             cmd += ["--" + k.replace("_", "-"), str(vc[k])]
     if subprocess.run(cmd).returncode != 0:
@@ -293,6 +293,8 @@ def do_gapcheck(project, cfg, out, a):
     files = [os.path.join(project, "shots.json"), os.path.join(HERE, "blender", "gapcheck.py"), os.path.join(HERE, "blender", "studio.py")]
     if "script" in cfg["hero"]:
         files.append(os.path.join(project, cfg["hero"]["script"]))
+        files += sorted(os.path.join(project, f) for f in os.listdir(project)
+                        if f.endswith(".py") and f != cfg["hero"]["script"] and not f.startswith("make_"))
     if "module" in cfg["hero"]:
         files.append(os.path.join(HERE, "blender", "props", cfg["hero"]["module"] + ".py"))
     sig = "".join(hashlib.sha1(open(f, "rb").read()).hexdigest() for f in files if os.path.exists(f))
@@ -334,6 +336,9 @@ def do_render(project, cfg, timing, out, a):
         hero_files.append(os.path.join(HERE, "blender", "props", cfg["hero"]["module"] + ".py"))
     if "script" in cfg["hero"]:
         hero_files.append(os.path.join(project, cfg["hero"]["script"]))
+        # a hero split over several modules (lib.py, set_*.py): every .py in the project is part of the hero code
+        hero_files += sorted(os.path.join(project, f) for f in os.listdir(project)
+                             if f.endswith(".py") and f != cfg["hero"]["script"] and not f.startswith("make_"))
     code_sig = "".join(hashlib.sha1(open(p, "rb").read()).hexdigest() for p in sorted(
         [os.path.join(HERE, "blender", n) for n in ("studio.py", "shots.py", "hero_import.py")] + [os.path.join(HERE, "blender", "props", "kit.py")] + hero_files) if os.path.exists(p))
     shots = {s["id"]: s for s in cfg["shots"]}

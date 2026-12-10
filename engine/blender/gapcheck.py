@@ -375,7 +375,9 @@ def main():
     hspec = cfg["hero"]
     hpath = (hspec["script"] if os.path.isabs(hspec.get("script", "")) else os.path.join(project, hspec["script"])) \
         if "script" in hspec else os.path.join(HERE, "props", hspec.get("module", "") + ".py")
-    code = b"".join(open(f, "rb").read() for f in (hpath, os.path.abspath(__file__), os.path.join(HERE, "studio.py"))
+    extra = sorted(os.path.join(project, f) for f in os.listdir(project)          # hero split over several modules
+                   if f.endswith(".py") and not f.startswith("make_")) if "script" in hspec else []
+    code = b"".join(open(f, "rb").read() for f in [hpath, os.path.abspath(__file__), os.path.join(HERE, "studio.py")] + extra
                     if os.path.exists(f))
     code += json.dumps([hspec, cfg.get("format"), tol, ctol, a["every"]], sort_keys=True).encode()
     for shot in cfg["shots"]:

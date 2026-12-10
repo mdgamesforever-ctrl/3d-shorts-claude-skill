@@ -44,3 +44,13 @@ These apply to long videos (landscape explainers of several minutes). Every Unse
 6. CAPTIONS AND LABELS: captions in the lower third, snapping in; labels never overlap captions.
 7. SOUND: a different music mood per chapter, ducked under the voice; quiet real ambience; -14 LUFS, true peak -1 dB, clipping check on the final mp4.
 8. THUMBNAIL: 1280x720, the hero object at its most telling moment, with at most 4 big words.
+
+### Long videos
+
+Settings that every long video uses (first made for `projects/apollo13`); they add to the LONG VIDEO RULES above.
+
+- Landscape 1920x1080 at 30 fps: `"format": "landscape"` in `shots.json`. The script sets the length; never pad it.
+- Chapters: each `[CHAPTER]` / `# [CHn TITLE]` line in the script is a marker and is never spoken. Each chapter gets a short on-screen title that snaps in over the action (no black title cards), and the same titles with their start times go into the description's chapter list (`out/<slug>/chapters.txt`, first chapter at 0:00).
+- Voice: Gemini, voice Charon, in a calm, serious documentary style (`voice_style.txt`, `"voice": {"name": "Charon", "kind": "long documentary video"}`). Use as few requests as possible: about one per 4 minutes of script (whole chapter groups via `# voice-group`), never one per line, and at least 25 s between requests. Takes are cached; never re-request a take that is already cached.
+- Vacuum physics: in space there is no air. Fire cannot billow outside a spacecraft and there is no boom; escaping gas expands fast into a thin, glittering cloud that freezes into ice crystals, and debris keeps flying in straight lines while spinning steadily. Only structure-borne sound (a muffled bang through the hull, as the crew would hear it) may be used, never an explosion outside. Fire and glowing air are shown only where there is gas: inside a tank, or in the atmosphere during re-entry.
+- Render-time check: before the final render, render 3 typical shots at the final settings and estimate the total time. If it is over 72 hours, stop and offer options (faster engine, fewer samples plus the denoiser, static background plates, and so on) with the stills of every shot. Otherwise render shot by shot with resume (finished shots are skipped on restart, with a progress log).

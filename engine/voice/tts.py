@@ -18,7 +18,7 @@ Engines
 Per-line takes are cached by content hash in <out>/takes/, so re-running after a script edit only synthesises changed lines
 (gemini: the one whole-script take is cached by script + style + model + voice; any script edit needs a new request).
 """
-import argparse, base64, hashlib, json, os, subprocess, sys, urllib.request, urllib.error, wave
+import argparse, base64, hashlib, json, os, subprocess, sys, time, urllib.request, urllib.error, wave
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -189,7 +189,8 @@ def _http_json(url, payload, headers, timeout=120):
 
 
 DEFAULT_STYLE = "Clear, friendly explainer voice. Natural pace, a short beat between lines."
-GAP_MAX, GAP_MIN = 0.40, 0.10       # gemini: pauses between lines are kept as spoken, but capped (no dead air)
+GAP_MAX, GAP_MIN = 0.40, 0.10
+REQUEST_GAP = 30.0                  # seconds between two Gemini requests (at least 25 s)       # gemini: pauses between lines are kept as spoken, but capped (no dead air)
 
 
 KIND = "short vertical explainer video"
@@ -245,7 +246,87 @@ def _weights(text):
             + 4 * sum(t.count(c) for c in ",;:") + 7 * sum(t.count(c) for c in ".!?") + 6)
 
 
-def split_take(a, lines, frame=0.01, min_gap=0.07):
+def _asr_model():
+    from faster_whisper import WhisperModel
+    return WhisperModel(os.environ.get("SHORTS_ASR_MODEL", "small.en"), device="cpu", compute_type="int8")
+
+
+def _asr_words(model, a, t0=0.0, beam=1):
+    from math import gcd
+    from scipy.signal import resample_poly
+    g_ = gcd(16000, RATE)
+    segs, _ = model.transcribe(resample_poly(a, 16000 // g_, RATE // g_).astype(np.float32), word_timestamps=True,
+                               beam_size=beam, vad_filter=False)
+    return [[round(w.start + t0, 3), round(w.end + t0, 3), w.word.strip()] for sg in segs for w in sg.words]
+
+
+def _align(words, lines):
+    """-> [(start, end, coverage)] per line: script tokens matched to transcript tokens in order (difflib)."""
+    import difflib, re
+
+    def norm(t):
+        t = re.sub(r"(\d),(\d)", r"\1\2", t.lower()).replace("-", " ")
+        return re.findall(r"[a-z']+|\d+", t)
+    aw, ai = [], []
+    for i, (_, _, w) in enumerate(words):
+        for tok in norm(w):
+            aw.append(tok); ai.append(i)
+    sw, sl = [], []
+    for k, ln in enumerate(lines):
+        for tok in norm(ln):
+            sw.append(tok); sl.append(k)
+    sm = difflib.SequenceMatcher(None, sw, aw, autojunk=False)
+    mp = {}
+    for x, y, n in sm.get_matching_blocks():
+        for j in range(n):
+            mp[x + j] = y + j
+    out = []
+    for k in range(len(lines)):
+        tot = [j for j in range(len(sw)) if sl[j] == k]
+        ks = [j for j in tot if j in mp]
+        out.append((words[ai[mp[ks[0]]]][0], words[ai[mp[ks[-1]]]][1], len(ks) / max(1, len(tot))) if ks else None)
+    return out
+
+
+def asr_line_times(take_path, a, lines):
+    """Word-level transcript of the take (faster-whisper, optional) aligned to the script lines -> [(start, end)] per line
+    in take seconds, or None when faster-whisper is not installed.  Cached next to the take (<take>.asr.json), so it runs
+    once per take.  A line the fast pass missed (Whisper sometimes skips a stretch: coverage under 60 % or under 0.3 s)
+    is transcribed again on its own window with a wider beam and merged in.  split_take uses the result to cut every line
+    at its own words."""
+    cache = take_path + ".asr.json"
+    model = None
+    if os.path.exists(cache):
+        words = json.load(open(cache))
+    else:
+        try:
+            model = _asr_model()
+        except ImportError:
+            return None
+        print("split: transcribing the take to align the cuts (faster-whisper small.en, once per take)", flush=True)
+        words = _asr_words(model, a)
+        json.dump(words, open(cache, "w"))
+    al = _align(words, lines)
+    bad = [k for k, h in enumerate(al) if h is None or h[2] < 0.6 or h[1] - h[0] < 0.3]
+    if bad:
+        try:
+            model = model or _asr_model()
+        except ImportError:
+            bad = []
+        for k in bad:
+            lo = next((al[j][1] for j in range(k - 1, -1, -1) if al[j] and j not in bad), 0.0)
+            hi = next((al[j][0] for j in range(k + 1, len(al)) if al[j] and j not in bad), len(a) / RATE)
+            lo, hi = max(0.0, lo - 0.2), min(len(a) / RATE, hi + 0.2)
+            more = _asr_words(model, a[int(lo * RATE): int(hi * RATE)], t0=lo, beam=5)
+            print(f"split: line {k} re-transcribed on {lo:.2f}-{hi:.2f} s: {' '.join(w[2] for w in more)[:80]}", flush=True)
+            words = [w for w in words if not (lo + 0.05 < w[0] < hi - 0.05)] + more
+            words.sort(key=lambda w: w[0])
+        json.dump(words, open(cache, "w"))
+        al = _align(words, lines)
+    return [(h[0], h[1]) if h else None for h in al]
+
+
+def split_take(a, lines, frame=0.01, min_gap=0.07, hints=None):
     """Split one continuous take into len(lines) segments at pauses.
 
     1. 10 ms frames are voiced when their level is within 38 dB of the loud speech (and above the noise floor).
@@ -283,6 +364,29 @@ def split_take(a, lines, frame=0.01, min_gap=0.07):
     if len(gaps) < N - 1:
         sys.exit(f"split: found only {len(gaps)} pauses for {N} lines - the take runs lines together; "
                  "re-split is impossible without a new request (ask the user before spending one)")
+    if hints and all(h is not None for h in hints) and len(hints) == N:
+        # transcript-guided: every line is cut at its own words.  Its edges snap to the first / last frame of firm speech
+        # (within 30 dB of the loud speech: breaths between lines stay out of the clips) near the transcript's word times.
+        firm = db > max(thr, np.percentile(db, 97) - 30)
+        segs = []
+        for k in range(N):
+            lo = max(0, int((hints[k][0] - 0.30) / frame))
+            hi = min(n, int((hints[k][1] + 0.40) / frame))
+            if k > 0:
+                lo = max(lo, int(segs[-1][1] / frame) + 1)
+            if k < N - 1:
+                hi = min(hi, int(hints[k + 1][0] / frame) - 2)
+            fi = np.where(firm[lo:hi])[0]
+            b_, e_ = (lo + fi[0], lo + fi[-1] + 1) if len(fi) else (int(hints[k][0] / frame), int(hints[k][1] / frame))
+            segs.append((b_ * frame, e_ * frame))
+        w = np.array([_weights(t) for t in lines], float)
+        exp = w * (sum(e - b for b, e in segs) / frame / w.sum())
+        rep = {"pauses_found": len(gaps), "aligned": "transcript",
+               "cut_pauses_s": [round(segs[k + 1][0] - segs[k][1], 2) for k in range(N - 1)],
+               "longest_unused_pause_s": 0.0,
+               "rate_ratio": [round(float((e - b) / frame / exp[k]), 2) for k, (b, e) in enumerate(segs)],
+               "max_cut_vs_words_s": round(max(max(abs(segs[k][1] - hints[k][1]), abs(segs[k][0] - hints[k][0])) for k in range(N)), 2)}
+        return segs, rep
     w = np.array([_weights(t) for t in lines], float)
     pauses = sum(e - b for b, e in gaps)                      # silence inside the speech span
     rate = ((s1 - s0) - pauses * 0.35) / w.sum()              # frames per weight unit (keeps some pause time in lines)
@@ -337,17 +441,35 @@ def gemini_lines(lines, outdir, takes_dir, style, first=0, report="split_report.
     if os.path.exists(p):
         print(f"gemini: using the cached take {os.path.basename(p)} (no request)")
     else:
+        # never two requests closer than REQUEST_GAP seconds (rate limits; one request per voice group)
+        stamp = os.path.join(takes_dir, ".last_gemini_request")
+        if os.path.exists(stamp):
+            wait = REQUEST_GAP - (time.time() - os.path.getmtime(stamp))
+            if wait > 0:
+                print(f"gemini: waiting {wait:.0f} s before the next request", flush=True)
+                time.sleep(wait)
+        open(stamp, "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
         synth_gemini(prompt, p)
+        open(stamp, "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     raw, sr = read_wav(p)
     a = resample(raw, sr)
     a, junk = strip_stream_junk(a)
     if junk:
         print(f"gemini: dropped {junk:.2f} s of non-speech junk at the end of the take")
-    segs, rep = split_take(a, lines)
+    segs, rep = split_take(a, lines, hints=asr_line_times(p, a, lines))
     pad_in, pad_out = 0.03, 0.06                       # keep soft onsets / tails
     clips, gaps = [], []
     for k, (b, e) in enumerate(segs):
-        clips.append(a[max(0, int((b - pad_in) * RATE)): min(len(a), int((e + pad_out) * RATE))])
+        # padding never reaches into the neighbour line (lines read back to back leave almost no pause)
+        pi = min(pad_in, max(0.0, (b - segs[k - 1][1]) / 2)) if k > 0 else pad_in
+        po = min(pad_out, max(0.0, (segs[k + 1][0] - e) / 2)) if k < len(segs) - 1 else pad_out
+        clip = a[max(0, int((b - pi) * RATE)): min(len(a), int((e + po) * RATE))].copy()
+        f_ = min(len(clip) // 4, int(0.008 * RATE))           # 8 ms raised-cosine edges: a cut inside speech never clicks
+        if f_ > 1:
+            r_ = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, f_))
+            clip[:f_] *= r_
+            clip[-f_:] *= r_[::-1]
+        clips.append(clip)
         if k < len(segs) - 1:
             gaps.append(min(GAP_MAX, max(GAP_MIN, segs[k + 1][0] - e - pad_in - pad_out)))
     os.makedirs(os.path.join(outdir, "lines"), exist_ok=True)
@@ -413,6 +535,7 @@ def main():
     ap.add_argument("--kind", default=None, help='what the voice-over is for, in the gemini prompt ("long documentary video")')
     ap.add_argument("--chapter-gap", type=float, default=0.0, help="extra silence before the first line of every chapter but the first")
     ap.add_argument("--group-gap", type=float, default=0.3, help="silence between two voice groups (separate requests)")
+    ap.add_argument("--gap-max", type=float, default=None, help="gemini: longest pause kept between two lines (default 0.40 s)")
     a = ap.parse_args()
     global KIND, VOICE
     if a.kind:
@@ -432,6 +555,8 @@ def main():
     if not lines:
         sys.exit("script.txt has no lines")
     global GAP, GAP_MAX
+    if a.gap_max:
+        GAP_MAX = a.gap_max
     if a.max_seconds:
         a.lead, GAP, a.tail, GAP_MAX = min(a.lead, 0.12), 0.12, min(a.tail, 0.25), 0.15
     LEAD = a.lead

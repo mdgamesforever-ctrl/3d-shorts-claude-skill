@@ -1,0 +1,5942 @@
+{
+ "title": "Apollo 13: The 2-Inch Drop That Almost Killed Three Astronauts",
+ "format": "landscape",
+ "max_length": 600,
+ "hero": {
+  "script": "hero.py"
+ },
+ "render": {
+  "eevee": {
+   "use_raytracing": false,
+   "shadow_ray_count": 1,
+   "shadow_step_count": 4,
+   "shadow_resolution_scale": 0.5
+  }
+ },
+ "keep_frames": true,
+ "caption_snap": true,
+ "title_card": false,
+ "title_card_long": {
+  "line": 3,
+  "kicker": "UNSEALED LAB",
+  "title": "Apollo 13",
+  "sub": "The 2-inch drop that almost killed three astronauts",
+  "hold": 3.2
+ },
+ "voice": {
+  "name": "Charon",
+  "kind": "long documentary video",
+  "chapter_gap": 0.6,
+  "group_gap": 0.5,
+  "gap_max": 0.75
+ },
+ "sound": {
+  "cut_whoosh": false,
+  "reveal_fx": false,
+  "label_ticks": false,
+  "music": "doc",
+  "moods": {
+   "CH0": "hook",
+   "CH1": "design",
+   "CH2": "joint",
+   "CH3": "warning",
+   "CH4": "pressure",
+   "CH5": "dive80",
+   "CH6": "after",
+   "CH7": "winter",
+   "CH8": "dive88",
+   "CH9": "learned",
+   "CH10": "learned"
+  },
+  "mood_at": [],
+  "music_under_db": 16,
+  "lead": 0.0,
+  "tail": 0.35,
+  "end_fade": 0.25,
+  "fade_out": 0.0,
+  "events": [
+   {
+    "shot": "L10b",
+    "t": 1.1549999999999998,
+    "kind": "click",
+    "gain": -16
+   },
+   {
+    "shot": "L28b",
+    "t": 2.34,
+    "kind": "click",
+    "gain": -16
+   },
+   {
+    "shot": "L29a",
+    "t": 0.20800000000000002,
+    "kind": "click",
+    "gain": -18
+   },
+   {
+    "shot": "L29a",
+    "t": 0.26,
+    "kind": "crackle",
+    "gain": -20,
+    "dur": 0.35
+   },
+   {
+    "shot": "L37b",
+    "t": 3.0380000000000003,
+    "kind": "click",
+    "gain": -14
+   },
+   {
+    "shot": "L37b",
+    "t": 3.2880000000000003,
+    "kind": "click",
+    "gain": -14
+   },
+   {
+    "shot": "L26b",
+    "t": 0.4,
+    "kind": "gurgle",
+    "gain": -24,
+    "dur": 2.6
+   },
+   {
+    "shot": "L27",
+    "t": 0.0,
+    "kind": "gurgle",
+    "gain": -24,
+    "dur": 3.2
+   },
+   {
+    "shot": "L02b",
+    "t": 2.084,
+    "kind": "hullbang",
+    "gain": -18
+   },
+   {
+    "shot": "L13b",
+    "t": 0.82,
+    "kind": "hullbang",
+    "gain": -18
+   },
+   {
+    "shot": "L69a",
+    "t": 0.515,
+    "kind": "hullbang",
+    "gain": -18
+   },
+   {
+    "shot": "L74b",
+    "t": 1.4500000000000002,
+    "kind": "hullbang",
+    "gain": -18
+   },
+   {
+    "shot": "L43",
+    "t": 0.42,
+    "kind": "hullbang",
+    "gain": -8
+   },
+   {
+    "shot": "L25b",
+    "t": 0.2,
+    "kind": "hiss",
+    "gain": -26,
+    "dur": 2.4
+   },
+   {
+    "shot": "L67",
+    "t": 0.65,
+    "kind": "sea",
+    "gain": -10,
+    "dur": 2.2
+   },
+   {
+    "shot": "L66b",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -24,
+    "dur": 2.4
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "flash",
+   "flash": true,
+   "seconds": 1.0,
+   "lines": [],
+   "hero_args": {
+    "set": "space",
+    "panel": "burst",
+    "burst": 0.18,
+    "earth_at": [
+     96,
+     -7,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.4,
+     -8.6,
+     1.9
+    ],
+    "look": [
+     -2.3,
+     -1.2,
+     0.05
+    ],
+    "lens": 30,
+    "pos_to": [
+     -0.5,
+     -8.2,
+     1.85
+    ],
+    "look_to": [
+     -2.3,
+     -1.2,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "L00a",
+   "lines": [
+    0
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 1.0,
+    "earth_at": [
+     92,
+     -4,
+     2.4
+    ],
+    "moon_at": [
+     -35,
+     6,
+     2.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     -13.7195,
+     -29.5641,
+     5.904
+    ],
+    "look": [
+     2.0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -9.0675,
+     -27.3929,
+     5.2094
+    ],
+    "look_to": [
+     2.0,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "200,000 MILES",
+     "sub": "FROM EARTH",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L00b",
+   "lines": [
+    0
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none",
+    "tire_": true,
+    "env": "void",
+    "burst": 0.78,
+    "stand": true
+   },
+   "camera": {
+    "pos": [
+     0.55,
+     -2.6,
+     0.15
+    ],
+    "look": [
+     0.42,
+     0,
+     -0.1
+    ],
+    "lens": 34,
+    "pos_to": [
+     0.5,
+     -2.35,
+     0.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "car tire",
+     "t": 0.5,
+     "part": "tire"
+    }
+   ]
+  },
+  {
+   "id": "L01",
+   "lines": [
+    1
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 1.0,
+    "earth_at": [
+     110,
+     -8,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     11.8119,
+     -18.1029,
+     5.3223
+    ],
+    "look": [
+     0.5,
+     0,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     8.1958,
+     -17.285,
+     4.7175
+    ],
+    "look_to": [
+     0.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L02a",
+   "lines": [
+    2
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 0.8,
+    "earth_at": [
+     88,
+     -12,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     -6.0,
+     -9.5,
+     -1.5
+    ],
+    "look": [
+     -2.3,
+     -1.4,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -5.0,
+     -8.0,
+     -1.0
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ]
+  },
+  {
+   "id": "L02b",
+   "lines": [
+    2
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.45,
+      0.05
+     ]
+    ],
+    "drop": 0.62
+   },
+   "camera": {
+    "pos": [
+     1.6,
+     -4.4,
+     5.6
+    ],
+    "look": [
+     0.0,
+     -1.35,
+     5.0
+    ],
+    "lens": 34,
+    "pos_to": [
+     1.3,
+     -4.0,
+     5.5
+    ],
+    "shake": {
+     "t": 1.8599999999999999,
+     "amp": 0.004,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "cards": [
+    {
+     "text": "2 INCHES",
+     "sub": "",
+     "t": 1.9,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "lines": [
+    3
+   ],
+   "hero_args": {
+    "set": "space",
+    "earth_at": [
+     200,
+     -10,
+     2.4
+    ],
+    "moon_at": [
+     78,
+     -4,
+     9.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     8.6146,
+     15.2573,
+     2.3659
+    ],
+    "look": [
+     1.5,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     10.0831,
+     12.725,
+     2.1572
+    ],
+    "look_to": [
+     1.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L04",
+   "lines": [
+    4
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none"
+   },
+   "camera": {
+    "pos": [
+     -0.9566,
+     -1.7991,
+     0.458
+    ],
+    "look": [
+     0,
+     0,
+     -0.05
+    ],
+    "lens": 40,
+    "pos_to": [
+     -0.4236,
+     -1.9931,
+     0.458
+    ],
+    "look_to": [
+     0,
+     0,
+     -0.05
+    ]
+   },
+   "labels": [
+    {
+     "text": "oxygen tank number two",
+     "t": 0.4,
+     "anchor": "tank"
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "lines": [
+    5
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "cut",
+    "earth_at": [
+     100,
+     -8,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     -4.676,
+     -11.2981,
+     2.491
+    ],
+    "look": [
+     -1.2,
+     -0.6,
+     0.1
+    ],
+    "lens": 32,
+    "pos_to": [
+     -2.7655,
+     -11.7392,
+     2.491
+    ],
+    "look_to": [
+     -1.2,
+     -0.6,
+     0.1
+    ]
+   },
+   "labels": [
+    {
+     "text": "service module",
+     "t": 0.5,
+     "part": "sm_body"
+    },
+    {
+     "text": "capsule",
+     "t": 1.6,
+     "part": "cm"
+    },
+    {
+     "text": "tank two",
+     "t": 2.6,
+     "anchor": "o2_tank_2"
+    }
+   ]
+  },
+  {
+   "id": "L06a",
+   "lines": [
+    6
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": [
+     [
+      0.0,
+      0.05
+     ],
+     [
+      0.85,
+      0.82
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.2809,
+     -1.7066,
+     0.2236
+    ],
+    "look": [
+     0.02,
+     0,
+     -0.02
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.1409,
+     -1.7287,
+     0.2236
+    ],
+    "look_to": [
+     0.02,
+     0,
+     -0.02
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "ABOUT 320 POUNDS",
+     "sub": "OF LIQUID OXYGEN",
+     "t": 0.4,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L06b",
+   "lines": [
+    6
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.82,
+    "bubbles": 0.15
+   },
+   "camera": {
+    "pos": [
+     0.16,
+     -0.42,
+     0.22
+    ],
+    "look": [
+     0.06,
+     0,
+     0.14
+    ],
+    "lens": 45,
+    "pos_to": [
+     0.12,
+     -0.38,
+     0.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "COLDER THAN −300 °F",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L07a",
+   "lines": [
+    7
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "cut",
+    "earth_at": [
+     100,
+     -8,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     -4.2164,
+     -7.2254,
+     2.0144
+    ],
+    "look": [
+     -0.8,
+     -0.8,
+     0.2
+    ],
+    "lens": 30,
+    "pos_to": [
+     -3.0488,
+     -7.721,
+     2.0144
+    ],
+    "look_to": [
+     -0.8,
+     -0.8,
+     0.2
+    ]
+   },
+   "frac": [
+    0,
+    0.42
+   ],
+   "flows": [
+    {
+     "path": "o2_to_cm",
+     "color": "air",
+     "radius": 0.05
+    }
+   ],
+   "labels": [
+    {
+     "text": "air",
+     "t": 1.0,
+     "anchor": "cm"
+    }
+   ]
+  },
+  {
+   "id": "L07b",
+   "lines": [
+    7
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "cut",
+    "earth_at": [
+     100,
+     -8,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.6,
+     -5.6,
+     1.4
+    ],
+    "look": [
+     -1.4,
+     -1.4,
+     0.3
+    ],
+    "lens": 30,
+    "pos_to": [
+     0.2,
+     -5.2,
+     1.2
+    ]
+   },
+   "frac": [
+    0.42,
+    1
+   ],
+   "flows": [
+    {
+     "path": "o2_to_cells",
+     "color": "air",
+     "radius": 0.04
+    },
+    {
+     "path": "power",
+     "color": "electric",
+     "radius": 0.04,
+     "delay": 0.8
+    },
+    {
+     "path": "water",
+     "color": "#5fb4ff",
+     "radius": 0.035,
+     "delay": 1.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "fuel cells",
+     "t": 0.5,
+     "part": "fuel_cells"
+    }
+   ]
+  },
+  {
+   "id": "L08a",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.62,
+    "heat": [
+     [
+      0,
+      70
+     ],
+     [
+      0.6,
+      380
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.2878,
+     -1.1187,
+     0.1202
+    ],
+    "look": [
+     0.05,
+     0,
+     0.0
+    ],
+    "lens": 42,
+    "pos_to": [
+     0.4784,
+     -1.0604,
+     0.1202
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.0
+    ]
+   },
+   "frac": [
+    0,
+    0.48
+   ],
+   "flows": [
+    {
+     "path": "heat",
+     "color": "heat",
+     "radius": 0.006
+    }
+   ],
+   "labels": [
+    {
+     "text": "heater",
+     "t": 0.4,
+     "part": "heater"
+    }
+   ]
+  },
+  {
+   "id": "L08b",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.62,
+    "fans": [
+     [
+      0.1,
+      0
+     ],
+     [
+      0.5,
+      1
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.17,
+     -0.26,
+     0.31
+    ],
+    "look": [
+     0.075,
+     -0.02,
+     0.25
+    ],
+    "lens": 48,
+    "pos_to": [
+     0.15,
+     -0.22,
+     0.29
+    ]
+   },
+   "frac": [
+    0.48,
+    1
+   ],
+   "labels": [
+    {
+     "text": "fans",
+     "t": 0.4,
+     "part": "fans"
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "lines": [
+    9
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.62
+   },
+   "camera": {
+    "pos": [
+     0.02,
+     -0.22,
+     0.24
+    ],
+    "look": [
+     0.07,
+     -0.03,
+     0.185
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.05,
+     -0.19,
+     0.22
+    ]
+   },
+   "labels": [
+    {
+     "text": "thermostat switch",
+     "t": 0.3,
+     "part": "thermostat"
+    }
+   ]
+  },
+  {
+   "id": "L10a",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.62,
+    "heat": [
+     [
+      0,
+      200
+     ],
+     [
+      1,
+      420
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.3305,
+     -0.8547,
+     0.215
+    ],
+    "look": [
+     0.05,
+     0,
+     0.05
+    ],
+    "lens": 42,
+    "pos_to": [
+     -0.4732,
+     -0.7756,
+     0.215
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.05
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "60 °F",
+     "sub": "INSIDE THE TANK",
+     "t": 0.2,
+     "pos": "tl",
+     "count": [
+      60,
+      80,
+      0.4,
+      2.8
+     ],
+     "fmt": "{} °F"
+    }
+   ]
+  },
+  {
+   "id": "L10b",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 28,
+    "snap": 0.35
+   },
+   "camera": {
+    "pos": [
+     0.012,
+     -0.045,
+     0.014
+    ],
+    "look": [
+     0.001,
+     0,
+     0.0062
+    ],
+    "lens": 60,
+    "pos_to": [
+     0.016,
+     -0.04,
+     0.013
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "switch",
+     "t": 0.4,
+     "anchor": "switch"
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "lines": [
+    11
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 28,
+    "snap": null
+   },
+   "camera": {
+    "pos": [
+     -0.03,
+     -0.05,
+     0.04
+    ],
+    "look": [
+     0.0,
+     0,
+     0.009
+    ],
+    "lens": 55,
+    "pos_to": [
+     -0.02,
+     -0.04,
+     0.03
+    ]
+   }
+  },
+  {
+   "id": "L12a",
+   "lines": [
+    12
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": 0.0
+   },
+   "camera": {
+    "pos": [
+     6.5,
+     -11.5,
+     4.2
+    ],
+    "look": [
+     0.0,
+     -0.8,
+     4.4
+    ],
+    "lens": 30,
+    "pos_to": [
+     5.4,
+     -10.4,
+     4.6
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "cards": [
+    {
+     "text": "OCTOBER 1968",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L12b",
+   "lines": [
+    12
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.012
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -2.2,
+     -5.6,
+     6.6
+    ],
+    "look": [
+     0.0,
+     -1.3,
+     5.4
+    ],
+    "lens": 32,
+    "pos_to": [
+     -1.9,
+     -5.0,
+     6.4
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "cards": [
+    {
+     "text": "BUILT FOR APOLLO 10",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ],
+   "labels": [
+    {
+     "text": "shelf",
+     "t": 0.6,
+     "anchor": "shelf"
+    }
+   ]
+  },
+  {
+   "id": "L13a",
+   "lines": [
+    13
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": [
+     [
+      0.15,
+      0.0
+     ],
+     [
+      0.9,
+      0.05
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.4,
+     -4.6,
+     6.2
+    ],
+    "look": [
+     0.0,
+     -1.35,
+     5.1
+    ],
+    "lens": 34,
+    "pos_to": [
+     2.2,
+     -4.3,
+     6.0
+    ]
+   },
+   "frac": [
+    0,
+    0.55
+   ]
+  },
+  {
+   "id": "L13b",
+   "lines": [
+    13
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": 0.05,
+    "drop": 0.3
+   },
+   "camera": {
+    "pos": [
+     0.9,
+     -3.1,
+     5.25
+    ],
+    "look": [
+     0.0,
+     -1.45,
+     5.05
+    ],
+    "lens": 38,
+    "shake": {
+     "t": 0.72,
+     "amp": 0.006,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "frac": [
+    0.55,
+    1
+   ],
+   "cards": [
+    {
+     "text": "ABOUT 2 INCHES",
+     "sub": "",
+     "t": 0.75,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "lines": [
+    14
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none"
+   },
+   "camera": {
+    "pos": [
+     0.8944,
+     -1.2311,
+     0.5444
+    ],
+    "look": [
+     0,
+     0,
+     0.05
+    ],
+    "lens": 44,
+    "pos_to": [
+     1.1991,
+     -0.9368,
+     0.5444
+    ],
+    "look_to": [
+     0,
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "L15",
+   "lines": [
+    15
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "fill": [
+     [
+      0.3,
+      0.0
+     ],
+     [
+      0.36,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.11,
+     -0.2,
+     0.27
+    ],
+    "look": [
+     0.004,
+     -0.004,
+     0.22
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.08,
+     -0.17,
+     0.26
+    ],
+    "shake": {
+     "t": 1.56,
+     "amp": 0.002,
+     "decay": 0.2,
+     "hz": 12
+    }
+   },
+   "labels": [
+    {
+     "text": "fill tube",
+     "t": 0.4,
+     "part": "fill_tube"
+    }
+   ]
+  },
+  {
+   "id": "L16a",
+   "lines": [
+    16
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none",
+    "fill": 1.0
+   },
+   "camera": {
+    "pos": [
+     -1.4475,
+     -1.2146,
+     0.1986
+    ],
+    "look": [
+     0,
+     0,
+     0.0
+    ],
+    "lens": 40,
+    "pos_to": [
+     -1.1633,
+     -1.489,
+     0.1986
+    ],
+    "look_to": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ]
+  },
+  {
+   "id": "L16b",
+   "lines": [
+    16
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "install": [
+     [
+      0.0,
+      0.9
+     ],
+     [
+      0.85,
+      0.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -3.0,
+     -7.6,
+     6.8
+    ],
+    "look": [
+     0.0,
+     -1.2,
+     5.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -2.6,
+     -7.0,
+     6.4
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "cards": [
+    {
+     "text": "APOLLO 13",
+     "sub": "",
+     "t": 0.4,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L17a",
+   "lines": [
+    17
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.6,
+    "supplies": true
+   },
+   "camera": {
+    "pos": [
+     -1.0147,
+     -2.8667,
+     0.4209
+    ],
+    "look": [
+     -0.3,
+     0.0,
+     -0.1
+    ],
+    "lens": 32,
+    "pos_to": [
+     -1.5017,
+     -2.699,
+     0.4209
+    ],
+    "look_to": [
+     -0.3,
+     0.0,
+     -0.1
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "flows": [
+    {
+     "path": "p28",
+     "color": "electric",
+     "radius": 0.012
+    }
+   ],
+   "labels": [
+    {
+     "text": "spacecraft's own power",
+     "t": 0.5,
+     "anchor": "p28"
+    }
+   ]
+  },
+  {
+   "id": "L17b",
+   "lines": [
+    17
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.6,
+    "supplies": true,
+    "heat": [
+     [
+      0,
+      70
+     ],
+     [
+      1,
+      300
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.2,
+     -0.3,
+     0.1
+    ],
+    "look": [
+     0.075,
+     -0.02,
+     -0.02
+    ],
+    "lens": 45,
+    "pos_to": [
+     0.18,
+     -0.27,
+     0.05
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "flows": [
+    {
+     "path": "p28",
+     "color": "electric",
+     "radius": 0.004
+    }
+   ],
+   "cards": [
+    {
+     "text": "28 VOLTS",
+     "sub": "",
+     "t": 0.4,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L18a",
+   "lines": [
+    18
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.6,
+    "supplies": true
+   },
+   "camera": {
+    "pos": [
+     1.4161,
+     -2.7916,
+     0.3175
+    ],
+    "look": [
+     0.4,
+     0.0,
+     -0.1
+    ],
+    "lens": 32,
+    "pos_to": [
+     1.8854,
+     -2.5728,
+     0.3175
+    ],
+    "look_to": [
+     0.4,
+     0.0,
+     -0.1
+    ]
+   },
+   "frac": [
+    0,
+    0.42
+   ],
+   "labels": [
+    {
+     "text": "ground equipment",
+     "t": 0.6,
+     "anchor": "p65"
+    }
+   ]
+  },
+  {
+   "id": "L18b",
+   "lines": [
+    18
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.6,
+    "supplies": true,
+    "heat": [
+     [
+      0,
+      70
+     ],
+     [
+      1,
+      450
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     1.9337,
+     -1.835,
+     0.6306
+    ],
+    "look": [
+     0.5,
+     0,
+     0.05
+    ],
+    "lens": 34,
+    "pos_to": [
+     2.1751,
+     -1.6177,
+     0.6306
+    ],
+    "look_to": [
+     0.5,
+     0,
+     0.05
+    ]
+   },
+   "frac": [
+    0.42,
+    1
+   ],
+   "flows": [
+    {
+     "path": "p65",
+     "color": "electric",
+     "radius": 0.012
+    }
+   ],
+   "cards": [
+    {
+     "text": "65 VOLTS",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "lines": [
+    19
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.5,
+    "heat": [
+     [
+      0,
+      300
+     ],
+     [
+      1,
+      520
+     ]
+    ],
+    "supplies": true
+   },
+   "camera": {
+    "pos": [
+     -0.02,
+     -0.25,
+     -0.05
+    ],
+    "look": [
+     0.075,
+     -0.02,
+     -0.02
+    ],
+    "lens": 46,
+    "pos_to": [
+     0.01,
+     -0.22,
+     -0.06
+    ]
+   },
+   "flows": [
+    {
+     "path": "p65",
+     "color": "electric",
+     "radius": 0.004
+    }
+   ],
+   "labels": [
+    {
+     "text": "heaters",
+     "t": 0.4,
+     "part": "heater"
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "lines": [
+    20
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 28,
+    "snap": null
+   },
+   "camera": {
+    "pos": [
+     0.04,
+     -0.035,
+     0.05
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.01
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.03,
+     -0.03,
+     0.04
+    ]
+   }
+  },
+  {
+   "id": "L21",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.6
+   },
+   "camera": {
+    "pos": [
+     0.13,
+     -0.2,
+     0.22
+    ],
+    "look": [
+     0.07,
+     -0.03,
+     0.185
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.11,
+     -0.18,
+     0.2
+    ]
+   },
+   "labels": [
+    {
+     "text": "switches",
+     "t": 0.3,
+     "part": "thermostat"
+    }
+   ],
+   "cards": [
+    {
+     "text": "BUILT FOR 28 VOLTS",
+     "sub": "",
+     "t": 0.6,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L22a",
+   "lines": [
+    22
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "lights": [
+     [
+      0.0,
+      0.3
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "gauges": {
+     "bus_volts": [
+      [
+       0.1,
+       0
+      ],
+      [
+       0.6,
+       28.2
+      ]
+     ],
+     "o2_press": 880
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.45,
+     -1.7,
+     0.75
+    ],
+    "look": [
+     -0.1,
+     0,
+     0.36
+    ],
+    "lens": 30,
+    "pos_to": [
+     -0.36,
+     -1.58,
+     0.72
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "cards": [
+    {
+     "text": "MARCH 1970",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L22b",
+   "lines": [
+    22
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "lights": 1.0,
+    "gauges": {
+     "o2_press": [
+      [
+       0,
+       880
+      ],
+      [
+       1,
+       905
+      ]
+     ],
+     "bus_volts": 28.2,
+     "fc_flow": 0.6
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.1,
+     -1.4,
+     0.55
+    ],
+    "look": [
+     0.0,
+     0,
+     0.38
+    ],
+    "lens": 34,
+    "pos_to": [
+     0.05,
+     -1.25,
+     0.52
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "cards": [
+    {
+     "text": "PRACTICE COUNTDOWN",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L23a",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "pair": true,
+    "lox": [
+     [
+      0,
+      0.02
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "lox1": [
+     [
+      0,
+      0.02
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.7697,
+     -3.2321,
+     0.573
+    ],
+    "look": [
+     -0.43,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.2033,
+     -3.2419,
+     0.573
+    ],
+    "look_to": [
+     -0.43,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L23b",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "pair": true,
+    "lox": 0.9,
+    "lox1": 0.9
+   },
+   "camera": {
+    "pos": [
+     0.0708,
+     -2.84,
+     0.8269
+    ],
+    "look": [
+     -0.43,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.4611,
+     -2.7426,
+     0.8269
+    ],
+    "look_to": [
+     -0.43,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "flows": [
+    {
+     "path": "gox_in",
+     "color": "air",
+     "radius": 0.008
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "lines": [
+    24
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "pair": true,
+    "lox": 0.9,
+    "lox1": [
+     [
+      0.05,
+      0.9
+     ],
+     [
+      0.55,
+      0.06
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -1.1976,
+     -2.6768,
+     0.2927
+    ],
+    "look": [
+     -0.43,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.8175,
+     -2.7576,
+     0.2927
+    ],
+    "look_to": [
+     -0.43,
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "tank one",
+     "t": 0.3,
+     "anchor": "tank1"
+    },
+    {
+     "text": "tank two",
+     "t": 2.0,
+     "anchor": "tank2"
+    }
+   ]
+  },
+  {
+   "id": "L25a",
+   "lines": [
+    25
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.88,
+    "fill": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.05,
+     -0.62,
+     0.42
+    ],
+    "look": [
+     0.0,
+     0,
+     0.22
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.08,
+     -0.55,
+     0.4
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "flows": [
+    {
+     "path": "gox_in",
+     "color": "air",
+     "radius": 0.006
+    }
+   ]
+  },
+  {
+   "id": "L25b",
+   "lines": [
+    25
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.88,
+    "fill": 1.0
+   },
+   "camera": {
+    "pos": [
+     -0.14,
+     -0.4,
+     0.36
+    ],
+    "look": [
+     -0.02,
+     0,
+     0.27
+    ],
+    "lens": 42,
+    "pos_to": [
+     -0.11,
+     -0.36,
+     0.35
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "flows": [
+    {
+     "path": "leak",
+     "color": "air",
+     "radius": 0.005
+    }
+   ],
+   "labels": [
+    {
+     "text": "fill tube",
+     "t": 0.3,
+     "part": "fill_tube"
+    }
+   ]
+  },
+  {
+   "id": "L26a",
+   "lines": [
+    26
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.85,
+    "fill": 1.0,
+    "supplies": true
+   },
+   "camera": {
+    "pos": [
+     1.5278,
+     -2.533,
+     0.2897
+    ],
+    "look": [
+     0.4,
+     0,
+     -0.1
+    ],
+    "lens": 32,
+    "pos_to": [
+     1.1643,
+     -2.6653,
+     0.2897
+    ],
+    "look_to": [
+     0.4,
+     0,
+     -0.1
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "flows": [
+    {
+     "path": "p65",
+     "color": "electric",
+     "radius": 0.012,
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "id": "L26b",
+   "lines": [
+    26
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.85,
+    "fill": 1.0,
+    "heat": [
+     [
+      0,
+      200
+     ],
+     [
+      0.6,
+      700
+     ]
+    ],
+    "bubbles": [
+     [
+      0.1,
+      0
+     ],
+     [
+      0.8,
+      1
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.2,
+     -0.46,
+     0.0
+    ],
+    "look": [
+     0.07,
+     0,
+     -0.03
+    ],
+    "lens": 42,
+    "pos_to": [
+     0.17,
+     -0.42,
+     -0.01
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "labels": [
+    {
+     "text": "heater",
+     "t": 0.3,
+     "part": "heater"
+    }
+   ]
+  },
+  {
+   "id": "L27",
+   "lines": [
+    27
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.32
+     ]
+    ],
+    "fill": 1.0,
+    "heat": 750,
+    "bubbles": 1.0
+   },
+   "camera": {
+    "pos": [
+     -0.5487,
+     -1.5626,
+     0.3034
+    ],
+    "look": [
+     0.02,
+     0,
+     -0.05
+    ],
+    "lens": 40,
+    "pos_to": [
+     -0.1538,
+     -1.6537,
+     0.3034
+    ],
+    "look_to": [
+     0.02,
+     0,
+     -0.05
+    ]
+   },
+   "cards": [
+    {
+     "text": "0 HOURS",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl",
+     "count": [
+      0,
+      8,
+      0.3,
+      2.4
+     ],
+     "fmt": "{} HOURS"
+    }
+   ]
+  },
+  {
+   "id": "L28a",
+   "lines": [
+    28
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.25,
+    "fill": 1.0,
+    "heat": 760,
+    "bubbles": 0.6
+   },
+   "camera": {
+    "pos": [
+     0.5623,
+     -0.7298,
+     0.3071
+    ],
+    "look": [
+     0.07,
+     0,
+     0.12
+    ],
+    "lens": 44,
+    "pos_to": [
+     0.4281,
+     -0.8042,
+     0.3071
+    ],
+    "look_to": [
+     0.07,
+     0,
+     0.12
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "cards": [
+    {
+     "text": "40 °F",
+     "sub": "INSIDE THE TANK",
+     "t": 0.1,
+     "pos": "tl",
+     "count": [
+      40,
+      85,
+      0.2,
+      2.2
+     ],
+     "fmt": "{} °F"
+    }
+   ]
+  },
+  {
+   "id": "L28b",
+   "lines": [
+    28
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 65,
+    "snap": 0.78
+   },
+   "camera": {
+    "pos": [
+     0.014,
+     -0.044,
+     0.016
+    ],
+    "look": [
+     0.001,
+     0,
+     0.0062
+    ],
+    "lens": 60,
+    "pos_to": [
+     0.012,
+     -0.04,
+     0.015
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ]
+  },
+  {
+   "id": "L29a",
+   "lines": [
+    29
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 65,
+    "snap": 0.08
+   },
+   "camera": {
+    "pos": [
+     0.009,
+     -0.028,
+     0.01
+    ],
+    "look": [
+     0.0035,
+     0,
+     0.0066
+    ],
+    "lens": 70,
+    "pos_to": [
+     0.008,
+     -0.025,
+     0.0095
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "65 VOLTS",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L29b",
+   "lines": [
+    29
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 65,
+    "snap": -0.5
+   },
+   "camera": {
+    "pos": [
+     -0.004,
+     -0.024,
+     0.012
+    ],
+    "look": [
+     0.0035,
+     0,
+     0.0066
+    ],
+    "lens": 70,
+    "pos_to": [
+     -0.002,
+     -0.021,
+     0.011
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "welds them shut",
+     "t": 0.4,
+     "anchor": "contacts"
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "lines": [
+    30
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.15,
+    "fill": 1.0,
+    "heat": 980,
+    "bubbles": 0.3
+   },
+   "camera": {
+    "pos": [
+     -0.5221,
+     -0.8011,
+     0.1392
+    ],
+    "look": [
+     0.06,
+     0,
+     0.0
+    ],
+    "lens": 42,
+    "pos_to": [
+     -0.6279,
+     -0.7123,
+     0.1392
+    ],
+    "look_to": [
+     0.06,
+     0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "heater",
+     "t": 0.3,
+     "part": "heater"
+    }
+   ]
+  },
+  {
+   "id": "L31",
+   "lines": [
+    31
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.03,
+    "fill": 1.0,
+    "heat": [
+     [
+      0,
+      400
+     ],
+     [
+      1,
+      1000
+     ]
+    ],
+    "burn": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.4
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.26,
+     -0.36,
+     0.02
+    ],
+    "look": [
+     0.075,
+     -0.02,
+     -0.02
+    ],
+    "lens": 44,
+    "pos_to": [
+     0.22,
+     -0.31,
+     0.0
+    ]
+   },
+   "cards": [
+    {
+     "text": "80 °F",
+     "sub": "INSIDE THE TANK",
+     "t": 0.1,
+     "pos": "tl",
+     "count": [
+      80,
+      1000,
+      0.2,
+      3.4
+     ],
+     "fmt": "{:,} °F"
+    }
+   ]
+  },
+  {
+   "id": "L32a",
+   "lines": [
+    32
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none",
+    "gauge_at": [
+     0.72,
+     -0.35,
+     -0.05
+    ],
+    "gauge_temp": 1000
+   },
+   "camera": {
+    "pos": [
+     -0.8934,
+     -2.1671,
+     0.1009
+    ],
+    "look": [
+     0.3,
+     -0.1,
+     -0.15
+    ],
+    "lens": 36,
+    "pos_to": [
+     -0.5164,
+     -2.3429,
+     0.1009
+    ],
+    "look_to": [
+     0.3,
+     -0.1,
+     -0.15
+    ]
+   },
+   "frac": [
+    0,
+    0.4
+   ]
+  },
+  {
+   "id": "L32b",
+   "lines": [
+    32
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none",
+    "gauge_at": [
+     0.72,
+     -0.35,
+     -0.05
+    ],
+    "gauge_temp": [
+     [
+      0,
+      70
+     ],
+     [
+      0.25,
+      1000
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.72,
+     -0.72,
+     0.0
+    ],
+    "look": [
+     0.72,
+     -0.35,
+     -0.05
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.72,
+     -0.62,
+     -0.02
+    ]
+   },
+   "frac": [
+    0.4,
+    1
+   ],
+   "labels": [
+    {
+     "text": "temperature recorder",
+     "t": 0.4,
+     "anchor": "gauge"
+    }
+   ],
+   "cards": [
+    {
+     "text": "80 °F",
+     "sub": "INSIDE THE TANK",
+     "t": 0.1,
+     "pos": "tr",
+     "count": [
+      80,
+      1000,
+      0.6,
+      3.0
+     ],
+     "fmt": "{:,} °F"
+    }
+   ]
+  },
+  {
+   "id": "L33a",
+   "lines": [
+    33
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.03,
+    "heat": 900,
+    "burn": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.75
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.12,
+     -0.17,
+     0.27
+    ],
+    "look": [
+     0.07,
+     -0.02,
+     0.24
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.1,
+     -0.15,
+     0.26
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "Teflon insulation",
+     "t": 0.3,
+     "part": "wires"
+    }
+   ]
+  },
+  {
+   "id": "L33b",
+   "lines": [
+    33
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.03,
+    "heat": 700,
+    "burn": [
+     [
+      0,
+      0.75
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.06,
+     -0.1,
+     0.2
+    ],
+    "look": [
+     0.076,
+     -0.0215,
+     0.17
+    ],
+    "lens": 60,
+    "pos_to": [
+     0.07,
+     -0.09,
+     0.19
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "bare metal",
+     "t": 0.5,
+     "part": "wires"
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "lines": [
+    34
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": [
+     [
+      0,
+      0.05
+     ],
+     [
+      1,
+      0.85
+     ]
+    ],
+    "fill": 1.0,
+    "burn": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.4953,
+     -1.4627,
+     0.441
+    ],
+    "look": [
+     0.02,
+     0,
+     0.0
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.789,
+     -1.332,
+     0.441
+    ],
+    "look_to": [
+     0.02,
+     0,
+     0.0
+    ]
+   },
+   "cards": [
+    {
+     "text": "READY TO FLY",
+     "sub": "",
+     "t": 1.6,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L35a",
+   "lines": [
+    35
+   ],
+   "hero_args": {
+    "set": "space",
+    "earth_at": [
+     120,
+     -18,
+     14.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     -17.2747,
+     -17.355,
+     1.8137
+    ],
+    "look": [
+     2.0,
+     0,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -13.3893,
+     -18.3403,
+     1.6742
+    ],
+    "look_to": [
+     2.0,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "APRIL 11, 1970",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L35b",
+   "lines": [
+    35
+   ],
+   "hero_args": {
+    "set": "space",
+    "earth_at": [
+     40,
+     8,
+     30.0
+    ],
+    "moon_at": [
+     200,
+     -6,
+     3.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     17.4368,
+     8.9124,
+     -2.5051
+    ],
+    "look": [
+     2.0,
+     0,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     15.2464,
+     11.9271,
+     -2.5051
+    ],
+    "look_to": [
+     2.0,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L36",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "space",
+    "roll": 3.0,
+    "moon_at": [
+     60,
+     4,
+     3.4
+    ],
+    "earth_at": [
+     220,
+     -6,
+     3.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     10.324,
+     -17.8508,
+     3.473
+    ],
+    "look": [
+     2.0,
+     0,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     11.8481,
+     -17.0574,
+     3.473
+    ],
+    "look_to": [
+     2.0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L37a",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "space",
+    "earth_at": [
+     96,
+     -7,
+     2.6
+    ]
+   },
+   "camera": {
+    "pos": [
+     -9.8449,
+     -8.9917,
+     2.4949
+    ],
+    "look": [
+     -2.3,
+     0,
+     0
+    ],
+    "lens": 34,
+    "pos_to": [
+     -7.4353,
+     -8.8946,
+     2.1831
+    ],
+    "look_to": [
+     -2.3,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0,
+    0.42
+   ],
+   "cards": [
+    {
+     "text": "55 H 54 MIN",
+     "sub": "AFTER LAUNCH",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L37b",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "fans": 0.62
+   },
+   "camera": {
+    "pos": [
+     0.22,
+     -0.62,
+     0.62
+    ],
+    "look": [
+     0.27,
+     0,
+     0.6
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.24,
+     -0.5,
+     0.62
+    ]
+   },
+   "frac": [
+    0.42,
+    1
+   ],
+   "labels": [
+    {
+     "text": "stir the oxygen tanks",
+     "t": 0.3,
+     "anchor": "fan_switch"
+    }
+   ]
+  },
+  {
+   "id": "L38",
+   "lines": [
+    38
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.55,
+    "burn": 1.0,
+    "fill": 1.0,
+    "env": "void",
+    "fans": [
+     [
+      0.15,
+      0
+     ],
+     [
+      0.55,
+      1
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.18,
+     -0.26,
+     0.28
+    ],
+    "look": [
+     0.075,
+     -0.02,
+     0.25
+    ],
+    "lens": 48,
+    "pos_to": [
+     0.16,
+     -0.23,
+     0.27
+    ]
+   },
+   "labels": [
+    {
+     "text": "fans",
+     "t": 0.4,
+     "part": "fans"
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "lines": [
+    39
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.55,
+    "burn": 1.0,
+    "fill": 1.0,
+    "env": "void",
+    "fans": 1.0,
+    "touch": [
+     [
+      0.25,
+      0
+     ],
+     [
+      0.7,
+      1
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.085,
+     -0.075,
+     0.275
+    ],
+    "look": [
+     0.0735,
+     -0.0215,
+     0.263
+    ],
+    "lens": 60,
+    "pos_to": [
+     0.082,
+     -0.068,
+     0.272
+    ]
+   },
+   "labels": [
+    {
+     "text": "two damaged wires",
+     "t": 0.2,
+     "part": "wires"
+    }
+   ]
+  },
+  {
+   "id": "L40a",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.55,
+    "burn": 1.0,
+    "fill": 1.0,
+    "env": "void",
+    "fans": 1.0,
+    "touch": 1.0,
+    "spark": 0.2
+   },
+   "camera": {
+    "pos": [
+     0.06,
+     -0.08,
+     0.27
+    ],
+    "look": [
+     0.0735,
+     -0.0215,
+     0.263
+    ],
+    "lens": 60,
+    "pos_to": [
+     0.064,
+     -0.074,
+     0.27
+    ]
+   },
+   "frac": [
+    0,
+    0.4
+   ]
+  },
+  {
+   "id": "L40b",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.55,
+    "burn": 1.0,
+    "fill": 1.0,
+    "env": "void",
+    "fans": 1.0,
+    "touch": 1.0,
+    "spark": -5.0,
+    "fire": [
+     [
+      0,
+      0.05
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.2,
+     -0.3,
+     0.3
+    ],
+    "look": [
+     0.07,
+     -0.02,
+     0.2
+    ],
+    "lens": 44,
+    "pos_to": [
+     0.17,
+     -0.26,
+     0.29
+    ]
+   },
+   "frac": [
+    0.4,
+    1
+   ]
+  },
+  {
+   "id": "L41",
+   "lines": [
+    41
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.55,
+    "burn": 1.0,
+    "fill": 1.0,
+    "env": "void",
+    "touch": 1.0,
+    "spark": -5.0,
+    "fire": 1.0,
+    "burst": 0.62
+   },
+   "camera": {
+    "pos": [
+     -0.5123,
+     -1.7865,
+     0.495
+    ],
+    "look": [
+     0.0,
+     0,
+     0.1
+    ],
+    "lens": 38,
+    "pos_to": [
+     -0.2382,
+     -1.6951,
+     0.4638
+    ],
+    "look_to": [
+     0.0,
+     0,
+     0.1
+    ],
+    "shake": {
+     "t": 2.9080000000000004,
+     "amp": 0.008,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "cards": [
+    {
+     "text": "887 PSI",
+     "sub": "TANK PRESSURE",
+     "t": 0.1,
+     "pos": "tr",
+     "count": [
+      887,
+      1008,
+      0.2,
+      2.0
+     ],
+     "fmt": "{:,} PSI"
+    }
+   ]
+  },
+  {
+   "id": "L42a",
+   "lines": [
+    42
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "burst",
+    "burst": 0.12,
+    "earth_at": [
+     96,
+     -7,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     -6.5,
+     -11.0,
+     2.6
+    ],
+    "look": [
+     -2.4,
+     -1.5,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -6.2,
+     -10.4,
+     2.5
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L42b",
+   "lines": [
+    42
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 1.0
+   },
+   "camera": {
+    "pos": [
+     -1.2,
+     -5.3,
+     0.4
+    ],
+    "look": [
+     -2.45,
+     -1.4,
+     -0.3
+    ],
+    "lens": 32,
+    "pos_to": [
+     -1.4,
+     -4.9,
+     0.3
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "tank one",
+     "t": 0.4,
+     "anchor": "o2_tank_1"
+    }
+   ]
+  },
+  {
+   "id": "L43",
+   "lines": [
+    43
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "shake": 0.12,
+    "alarms": {
+     "MASTER ALARM": 0.3,
+     "MAIN BUS B UNDERVOLT": 0.32,
+     "FC 3": 0.45,
+     "CRYO PRESS": 0.55
+    },
+    "gauges": {
+     "o2_press": [
+      [
+       0.1,
+       905
+      ],
+      [
+       0.3,
+       0
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.32,
+     -0.95,
+     0.62
+    ],
+    "look": [
+     -0.3,
+     0,
+     0.55
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.3,
+     -0.88,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "L44",
+   "lines": [
+    44
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 1.0,
+    "earth_at": [
+     60,
+     -10,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.1187,
+     -29.6722,
+     -3.1359
+    ],
+    "look": [
+     -1.0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     4.5829,
+     -26.2653,
+     -2.8223
+    ],
+    "look_to": [
+     -1.0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L45",
+   "lines": [
+    45
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 1.0,
+    "show": [
+     "sm",
+     "cm"
+    ]
+   },
+   "camera": {
+    "pos": [
+     -4.6,
+     -7.4,
+     -1.6
+    ],
+    "look": [
+     -2.3,
+     -1.6,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -4.2,
+     -7.0,
+     -1.5
+    ]
+   },
+   "labels": [
+    {
+     "text": "oxygen tanks",
+     "t": 0.3,
+     "anchor": "o2_tank_2"
+    }
+   ]
+  },
+  {
+   "id": "L46a",
+   "lines": [
+    46
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 0.7
+   },
+   "camera": {
+    "pos": [
+     -0.4,
+     -4.2,
+     1.6
+    ],
+    "look": [
+     -1.1,
+     -1.4,
+     0.4
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.5,
+     -3.9,
+     1.5
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "fuel cells",
+     "t": 0.2,
+     "part": "fuel_cells"
+    }
+   ]
+  },
+  {
+   "id": "L46b",
+   "lines": [
+    46
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "alarms": {
+     "MASTER ALARM": 0.0,
+     "MAIN BUS B UNDERVOLT": 0.0,
+     "FC 1": 0.25,
+     "FC 3": 0.0,
+     "FC 2": 0.55,
+     "MAIN BUS A UNDERVOLT": 0.7
+    },
+    "gauges": {
+     "fc_flow": [
+      [
+       0.1,
+       0.7
+      ],
+      [
+       0.7,
+       0.0
+      ]
+     ],
+     "bus_volts": [
+      [
+       0.3,
+       26
+      ],
+      [
+       0.95,
+       3
+      ]
+     ],
+     "o2_press": 0
+    }
+   },
+   "camera": {
+    "pos": [
+     0.25,
+     -0.95,
+     0.4
+    ],
+    "look": [
+     0.12,
+     0,
+     0.32
+    ],
+    "lens": 34,
+    "pos_to": [
+     0.2,
+     -0.85,
+     0.4
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "main power",
+     "t": 0.6,
+     "anchor": "bus_volts"
+    }
+   ]
+  },
+  {
+   "id": "L47a",
+   "lines": [
+    47
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 0.5,
+    "earth_at": [
+     140,
+     -10,
+     2.6
+    ]
+   },
+   "camera": {
+    "pos": [
+     6.2667,
+     -6.0382,
+     2.2602
+    ],
+    "look": [
+     1.2,
+     0,
+     0
+    ],
+    "lens": 34,
+    "pos_to": [
+     7.4114,
+     -4.8529,
+     2.2602
+    ],
+    "look_to": [
+     1.2,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0,
+    0.48
+   ],
+   "labels": [
+    {
+     "text": "capsule",
+     "t": 0.3,
+     "part": "cm"
+    }
+   ]
+  },
+  {
+   "id": "L47b",
+   "lines": [
+    47
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "lights": 0.7,
+    "alarms": {
+     "MAIN BUS B UNDERVOLT": 0.0
+    },
+    "gauges": {
+     "bus_volts": [
+      [
+       0,
+       3
+      ],
+      [
+       0.5,
+       25.5
+      ]
+     ],
+     "o2_press": 0,
+     "fc_flow": 0
+    }
+   },
+   "camera": {
+    "pos": [
+     0.42,
+     -0.6,
+     0.38
+    ],
+    "look": [
+     0.4,
+     0,
+     0.3
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.4,
+     -0.52,
+     0.36
+    ]
+   },
+   "frac": [
+    0.48,
+    1
+   ],
+   "labels": [
+    {
+     "text": "batteries",
+     "t": 0.5,
+     "anchor": "bus_volts"
+    }
+   ]
+  },
+  {
+   "id": "L48",
+   "lines": [
+    48
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "lights": [
+     [
+      0.05,
+      1.0
+     ],
+     [
+      0.9,
+      0.04
+     ]
+    ],
+    "gauges": {
+     "bus_volts": [
+      [
+       0.6,
+       25.5
+      ],
+      [
+       0.9,
+       0
+      ]
+     ],
+     "o2_press": 0,
+     "fc_flow": 0
+    }
+   },
+   "camera": {
+    "pos": [
+     0.05,
+     -1.45,
+     0.5
+    ],
+    "look": [
+     0.0,
+     0,
+     0.38
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.0,
+     -1.3,
+     0.48
+    ]
+   }
+  },
+  {
+   "id": "L49a",
+   "lines": [
+    49
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 0.3,
+    "earth_at": [
+     100,
+     -8,
+     2.6
+    ]
+   },
+   "camera": {
+    "pos": [
+     -4.0331,
+     -11.5619,
+     3.1187
+    ],
+    "look": [
+     5.0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -1.4319,
+     -13.1873,
+     3.1187
+    ],
+    "look_to": [
+     5.0,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "lunar module",
+     "t": 0.5,
+     "part": "lm"
+    }
+   ]
+  },
+  {
+   "id": "L49b",
+   "lines": [
+    49
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 0.2,
+    "moon_at": [
+     80,
+     10,
+     4.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     13.7376,
+     -6.073,
+     0.993
+    ],
+    "look": [
+     6.5,
+     0,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     12.573,
+     -7.2376,
+     0.993
+    ],
+    "look_to": [
+     6.5,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "AQUARIUS",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L50",
+   "lines": [
+    50
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": [
+     [
+      0.1,
+      0.0
+     ],
+     [
+      0.7,
+      1.0
+     ]
+    ],
+    "gauges": {
+     "co2": 1.0,
+     "cabin_temp": 66,
+     "water": 85
+    }
+   },
+   "camera": {
+    "pos": [
+     0.1,
+     -1.2,
+     0.5
+    ],
+    "look": [
+     0.1,
+     0,
+     0.4
+    ],
+    "lens": 34,
+    "pos_to": [
+     0.12,
+     -1.1,
+     0.48
+    ]
+   }
+  },
+  {
+   "id": "L51a",
+   "lines": [
+    51
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "gauges": {
+     "water": [
+      [
+       0,
+       85
+      ],
+      [
+       1,
+       76
+      ]
+     ],
+     "co2": 1.5,
+     "cabin_temp": 64
+    }
+   },
+   "camera": {
+    "pos": [
+     0.45,
+     -0.75,
+     0.35
+    ],
+    "look": [
+     0.36,
+     0,
+     0.3
+    ],
+    "lens": 38,
+    "pos_to": [
+     0.42,
+     -0.68,
+     0.34
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "2 PEOPLE",
+     "sub": "2 DAYS",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L51b",
+   "lines": [
+    51
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "gauges": {
+     "water": [
+      [
+       0,
+       76
+      ],
+      [
+       1,
+       60
+      ]
+     ],
+     "co2": 2.5,
+     "cabin_temp": 62
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.2,
+     -0.9,
+     0.55
+    ],
+    "look": [
+     0.0,
+     0,
+     0.45
+    ],
+    "lens": 36,
+    "pos_to": [
+     -0.15,
+     -0.82,
+     0.52
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "3 PEOPLE",
+     "sub": "4 DAYS",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L52a",
+   "lines": [
+    52
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.85,
+      0.15
+     ]
+    ],
+    "gauges": {
+     "cabin_temp": [
+      [
+       0.2,
+       62
+      ],
+      [
+       1,
+       50
+      ]
+     ],
+     "co2": 3.0,
+     "water": 60
+    }
+   },
+   "camera": {
+    "pos": [
+     0.25,
+     -1.3,
+     0.5
+    ],
+    "look": [
+     0.25,
+     0,
+     0.4
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.2,
+     -1.2,
+     0.48
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L52b",
+   "lines": [
+    52
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": 0.15,
+    "frost": [
+     [
+      0.0,
+      0.1
+     ],
+     [
+      1.0,
+      0.9
+     ]
+    ],
+    "gauges": {
+     "cabin_temp": [
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       38
+      ]
+     ],
+     "co2": 3.2
+    }
+   },
+   "camera": {
+    "pos": [
+     0.62,
+     -0.75,
+     0.5
+    ],
+    "look": [
+     0.72,
+     0,
+     0.44
+    ],
+    "lens": 36,
+    "pos_to": [
+     0.64,
+     -0.68,
+     0.48
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "50 °F",
+     "sub": "CABIN",
+     "t": 0.1,
+     "pos": "tr",
+     "count": [
+      50,
+      38,
+      0.2,
+      2.2
+     ],
+     "fmt": "{} °F"
+    }
+   ]
+  },
+  {
+   "id": "L53",
+   "lines": [
+    53
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": 0.2,
+    "frost": 0.9,
+    "water": true,
+    "gauges": {
+     "water": 45,
+     "co2": 3.4,
+     "cabin_temp": 38
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.25,
+     -0.55,
+     0.45
+    ],
+    "look": [
+     -0.05,
+     -0.25,
+     0.42
+    ],
+    "lens": 42,
+    "pos_to": [
+     -0.22,
+     -0.5,
+     0.44
+    ]
+   }
+  },
+  {
+   "id": "L54a",
+   "lines": [
+    54
+   ],
+   "hero_args": {
+    "set": "map",
+    "draw": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.44
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     5.0,
+     -12.5,
+     11.0
+    ],
+    "look": [
+     6.0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     5.5,
+     -11.5,
+     10.0
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "cards": [
+    {
+     "text": "NOT TO SCALE",
+     "sub": "",
+     "t": 0.1,
+     "pos": "br"
+    }
+   ]
+  },
+  {
+   "id": "L54b",
+   "lines": [
+    54
+   ],
+   "hero_args": {
+    "set": "map",
+    "draw": [
+     [
+      0.0,
+      0.44
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     9.0,
+     -9.0,
+     12.0
+    ],
+    "look": [
+     7.0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     8.0,
+     -8.5,
+     12.5
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "cards": [
+    {
+     "text": "NOT TO SCALE",
+     "sub": "",
+     "t": 0.0,
+     "pos": "br"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Moon",
+     "t": 0.2,
+     "part": "moon"
+    },
+    {
+     "text": "Earth",
+     "t": 1.6,
+     "part": "earth"
+    }
+   ]
+  },
+  {
+   "id": "L55a",
+   "lines": [
+    55
+   ],
+   "hero_args": {
+    "set": "map",
+    "draw": 1.0
+   },
+   "camera": {
+    "pos": [
+     12.0,
+     -3.6,
+     1.2
+    ],
+    "look": [
+     12.0,
+     0,
+     0
+    ],
+    "lens": 34,
+    "pos_to": [
+     13.2,
+     -3.2,
+     1.0
+    ]
+   },
+   "frac": [
+    0,
+    0.42
+   ],
+   "labels": [
+    {
+     "text": "behind the Moon",
+     "t": 0.3,
+     "part": "far_side"
+    }
+   ]
+  },
+  {
+   "id": "L55b",
+   "lines": [
+    55
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 0.1,
+    "moon_at": [
+     90,
+     -32,
+     60.0
+    ],
+    "earth_at": [
+     100,
+     22,
+     1.8
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.2687,
+     -21.2296,
+     5.3223
+    ],
+    "look": [
+     2.5,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     3.9891,
+     -21.2945,
+     5.3223
+    ],
+    "look_to": [
+     2.5,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0.42,
+    1
+   ],
+   "cards": [
+    {
+     "text": "248,655 MILES",
+     "sub": "FROM EARTH",
+     "t": 0.3,
+     "pos": "tl",
+     "count": [
+      240000,
+      248655,
+      0.3,
+      3.0
+     ],
+     "fmt": "{:,} MILES"
+    }
+   ]
+  },
+  {
+   "id": "L56a",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": 0.2,
+    "frost": 0.8,
+    "gauges": {
+     "co2": 3.5,
+     "cabin_temp": 38
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.3,
+     -1.25,
+     0.6
+    ],
+    "look": [
+     0.05,
+     0,
+     0.42
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.22,
+     -1.12,
+     0.58
+    ]
+   },
+   "frac": [
+    0,
+    0.4
+   ]
+  },
+  {
+   "id": "L56b",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": 0.2,
+    "frost": 0.8,
+    "gauges": {
+     "co2": [
+      [
+       0.0,
+       3.5
+      ],
+      [
+       1.0,
+       9.5
+      ]
+     ],
+     "cabin_temp": 38
+    }
+   },
+   "camera": {
+    "pos": [
+     0.15,
+     -0.55,
+     0.5
+    ],
+    "look": [
+     0.12,
+     0,
+     0.42
+    ],
+    "lens": 42,
+    "pos_to": [
+     0.13,
+     -0.45,
+     0.46
+    ]
+   },
+   "frac": [
+    0.4,
+    1
+   ],
+   "labels": [
+    {
+     "text": "carbon dioxide",
+     "t": 0.3,
+     "anchor": "co2"
+    }
+   ]
+  },
+  {
+   "id": "L57a",
+   "lines": [
+    57
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "lm_cart"
+    ],
+    "cut": true,
+    "front": [
+     [
+      0.0,
+      0.2
+     ],
+     [
+      1.0,
+      0.45
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.15,
+     -0.65,
+     0.28
+    ],
+    "look": [
+     -0.22,
+     0,
+     0.12
+    ],
+    "lens": 42,
+    "pos_to": [
+     -0.2,
+     -0.55,
+     0.24
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "labels": [
+    {
+     "text": "filters",
+     "t": 0.3,
+     "part": "lm_cart"
+    }
+   ]
+  },
+  {
+   "id": "L57b",
+   "lines": [
+    57
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "lm_cart"
+    ],
+    "cut": true,
+    "front": [
+     [
+      0.0,
+      0.45
+     ],
+     [
+      1.0,
+      0.9
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.42,
+     -0.36,
+     0.2
+    ],
+    "look": [
+     -0.22,
+     0,
+     0.1
+    ],
+    "lens": 46,
+    "pos_to": [
+     -0.38,
+     -0.3,
+     0.18
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "cards": [
+    {
+     "text": "SIZED FOR 2 PEOPLE",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L58",
+   "lines": [
+    58
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "spares"
+    ],
+    "spares": 4
+   },
+   "camera": {
+    "pos": [
+     -0.5423,
+     -0.9126,
+     0.607
+    ],
+    "look": [
+     -0.13,
+     0.22,
+     0.12
+    ],
+    "lens": 38,
+    "pos_to": [
+     -0.2978,
+     -0.9736,
+     0.607
+    ],
+    "look_to": [
+     -0.13,
+     0.22,
+     0.12
+    ]
+   },
+   "labels": [
+    {
+     "text": "spare filters",
+     "t": 0.3,
+     "part": "spares"
+    }
+   ]
+  },
+  {
+   "id": "L59",
+   "lines": [
+    59
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "cm_cart",
+     "socket",
+     "lm_cart"
+    ],
+    "try_fit": 0.15
+   },
+   "camera": {
+    "pos": [
+     0.55,
+     -0.85,
+     0.45
+    ],
+    "look": [
+     0.1,
+     0.02,
+     0.18
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.5,
+     -0.78,
+     0.42
+    ]
+   },
+   "labels": [
+    {
+     "text": "square",
+     "t": 0.3,
+     "part": "cm_cart"
+    },
+    {
+     "text": "round",
+     "t": 1.6,
+     "anchor": "socket"
+    }
+   ]
+  },
+  {
+   "id": "L60a",
+   "lines": [
+    60
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "kit"
+    ],
+    "kit": 0.15
+   },
+   "camera": {
+    "pos": [
+     0.4452,
+     -1.2164,
+     0.6894
+    ],
+    "look": [
+     0.05,
+     0,
+     0.12
+    ],
+    "lens": 36,
+    "pos_to": [
+     0.1837,
+     -1.272,
+     0.6894
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.12
+    ]
+   },
+   "frac": [
+    0,
+    0.4
+   ],
+   "cards": [
+    {
+     "text": "ON THE GROUND",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L60b",
+   "lines": [
+    60
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "kit"
+    ],
+    "kit": -1.0
+   },
+   "camera": {
+    "pos": [
+     -0.4086,
+     -1.0301,
+     0.5304
+    ],
+    "look": [
+     0.05,
+     0,
+     0.12
+    ],
+    "lens": 38,
+    "pos_to": [
+     -0.5806,
+     -0.9348,
+     0.5304
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.12
+    ]
+   },
+   "frac": [
+    0.4,
+    1
+   ],
+   "labels": [
+    {
+     "text": "plastic bags",
+     "t": 0.2,
+     "part": "bag"
+    },
+    {
+     "text": "cardboard",
+     "t": 1.0,
+     "part": "cardboard"
+    },
+    {
+     "text": "hoses",
+     "t": 1.8,
+     "part": "hose"
+    },
+    {
+     "text": "tape",
+     "t": 2.6,
+     "part": "tape"
+    }
+   ]
+  },
+  {
+   "id": "L61",
+   "lines": [
+    61
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "kit"
+    ],
+    "build": [
+     [
+      0.05,
+      0.0
+     ],
+     [
+      0.95,
+      3.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.51,
+     -0.8833,
+     0.5621
+    ],
+    "look": [
+     0.0,
+     0,
+     0.15
+    ],
+    "lens": 38,
+    "pos_to": [
+     0.3152,
+     -0.97,
+     0.5621
+    ],
+    "look_to": [
+     0.0,
+     0,
+     0.15
+    ]
+   },
+   "cards": [
+    {
+     "text": "STEP 1",
+     "sub": "",
+     "t": 0.1,
+     "pos": "tr",
+     "count": [
+      1,
+      3,
+      0.3,
+      3.4
+     ],
+     "fmt": "STEP {}"
+    }
+   ]
+  },
+  {
+   "id": "L62a",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "kit"
+    ],
+    "build": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      0.6,
+      4.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.4547,
+     -0.8741,
+     0.4694
+    ],
+    "look": [
+     0.05,
+     0,
+     0.18
+    ],
+    "lens": 38,
+    "pos_to": [
+     -0.2952,
+     -0.9485,
+     0.4694
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.18
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "adapter",
+     "t": 1.2,
+     "part": "bag"
+    }
+   ]
+  },
+  {
+   "id": "L62b",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "lm",
+    "lights": 0.2,
+    "frost": 0.8,
+    "gauges": {
+     "co2": [
+      [
+       0.1,
+       15.0
+      ],
+      [
+       1.0,
+       6.0
+      ]
+     ],
+     "cabin_temp": 40
+    }
+   },
+   "camera": {
+    "pos": [
+     0.18,
+     -0.4,
+     0.46
+    ],
+    "look": [
+     0.12,
+     0,
+     0.42
+    ],
+    "lens": 45,
+    "pos_to": [
+     0.16,
+     -0.34,
+     0.44
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "carbon dioxide",
+     "t": 0.2,
+     "anchor": "co2"
+    }
+   ]
+  },
+  {
+   "id": "L63a",
+   "lines": [
+    63
+   ],
+   "hero_args": {
+    "set": "cabin",
+    "panel": "cm",
+    "lights": [
+     [
+      0.15,
+      0.0
+     ],
+     [
+      0.9,
+      1.0
+     ]
+    ],
+    "condense": [
+     [
+      0.0,
+      0.3
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "frost": 0.6,
+    "gauges": {
+     "bus_volts": [
+      [
+       0.2,
+       0
+      ],
+      [
+       0.7,
+       27
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     0.0,
+     -1.0,
+     0.46
+    ],
+    "look": [
+     0.0,
+     0,
+     0.38
+    ],
+    "lens": 34,
+    "pos_to": [
+     0.0,
+     -0.9,
+     0.45
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L63b",
+   "lines": [
+    63
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "earth_at": [
+     95,
+     -8,
+     16.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     -7.1635,
+     -22.4291,
+     2.5087
+    ],
+    "look": [
+     1.0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -3.1447,
+     -23.5059,
+     2.5087
+    ],
+    "look_to": [
+     1.0,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "NEAR EARTH",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L64a",
+   "lines": [
+    64
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "sep_sm": [
+     [
+      0.1,
+      0.0
+     ],
+     [
+      1.0,
+      9.0
+     ]
+    ],
+    "earth_at": [
+     100,
+     -18,
+     18.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     3.4,
+     -1.6,
+     1.6
+    ],
+    "look": [
+     -3.0,
+     -0.6,
+     0.0
+    ],
+    "lens": 34,
+    "pos_to": [
+     3.6,
+     -1.7,
+     1.7
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ]
+  },
+  {
+   "id": "L64b",
+   "lines": [
+    64
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "sep_sm": [
+     [
+      0.0,
+      9.0
+     ],
+     [
+      1.0,
+      16.0
+     ]
+    ],
+    "earth_at": [
+     100,
+     -18,
+     18.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     -3.2,
+     1.0
+    ],
+    "look": [
+     -11.0,
+     -1.4,
+     0.0
+    ],
+    "lens": 44,
+    "pos_to": [
+     2.1,
+     -3.0,
+     1.0
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "labels": [
+    {
+     "text": "a whole side panel missing",
+     "t": 0.5,
+     "anchor": "bay4"
+    }
+   ]
+  },
+  {
+   "id": "L65",
+   "lines": [
+    65
+   ],
+   "hero_args": {
+    "set": "space",
+    "show": [
+     "cm",
+     "lm"
+    ],
+    "sep_lm": [
+     [
+      0.1,
+      0.0
+     ],
+     [
+      1.0,
+      7.0
+     ]
+    ],
+    "earth_at": [
+     80,
+     -25,
+     26.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     -9.0969,
+     -7.8714,
+     2.0876
+    ],
+    "look": [
+     3.5,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -7.5387,
+     -9.9393,
+     2.0876
+    ],
+    "look_to": [
+     3.5,
+     0,
+     0
+    ]
+   },
+   "labels": [
+    {
+     "text": "Aquarius",
+     "t": 0.4,
+     "part": "lm"
+    }
+   ]
+  },
+  {
+   "id": "L66a",
+   "lines": [
+    66
+   ],
+   "hero_args": {
+    "set": "space",
+    "show": [
+     "cm"
+    ],
+    "glow": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "earth_at": [
+     100,
+     -85,
+     60.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.6,
+     -10.5,
+     2.2
+    ],
+    "look": [
+     1.6,
+     0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     2.2,
+     -9.6,
+     1.9
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "APRIL 17, 1970",
+     "sub": "",
+     "t": 0.1,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L66b",
+   "lines": [
+    66
+   ],
+   "hero_args": {
+    "set": "sea",
+    "open_": [
+     [
+      0.0,
+      0.25
+     ],
+     [
+      0.8,
+      1.0
+     ]
+    ],
+    "alt": [
+     [
+      0,
+      420
+     ],
+     [
+      1,
+      400
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     60,
+     -110,
+     380
+    ],
+    "look": [
+     0,
+     0,
+     440
+    ],
+    "lens": 32,
+    "pos_to": [
+     55,
+     -100,
+     382
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L67",
+   "lines": [
+    67
+   ],
+   "hero_args": {
+    "set": "sea",
+    "splash": 0.25
+   },
+   "camera": {
+    "pos": [
+     14,
+     -32,
+     4.0
+    ],
+    "look": [
+     0,
+     0,
+     2.5
+    ],
+    "lens": 36,
+    "pos_to": [
+     13,
+     -30,
+     3.8
+    ]
+   }
+  },
+  {
+   "id": "L68",
+   "lines": [
+    68
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.0,
+    "burn": 1.0,
+    "fill": 1.0,
+    "env": "void"
+   },
+   "camera": {
+    "pos": [
+     -1.0303,
+     -1.2636,
+     0.4113
+    ],
+    "look": [
+     0.03,
+     0,
+     0.0
+    ],
+    "lens": 38,
+    "pos_to": [
+     -0.6409,
+     -1.5069,
+     0.4113
+    ],
+    "look_to": [
+     0.03,
+     0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "L69a",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": 0.05,
+    "drop": 0.25
+   },
+   "camera": {
+    "pos": [
+     1.0,
+     -3.3,
+     5.3
+    ],
+    "look": [
+     0.0,
+     -1.45,
+     5.05
+    ],
+    "lens": 38,
+    "shake": {
+     "t": 0.415,
+     "amp": 0.006,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "frac": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "id": "L69b",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "fill": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.1,
+     -0.19,
+     0.26
+    ],
+    "look": [
+     0.004,
+     -0.004,
+     0.22
+    ],
+    "lens": 52
+   },
+   "frac": [
+    0.2,
+    0.4
+   ],
+   "labels": [
+    {
+     "text": "a loose tube",
+     "t": 0.15,
+     "part": "fill_tube"
+    }
+   ]
+  },
+  {
+   "id": "L69c",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "switch",
+    "volts": 28,
+    "snap": null
+   },
+   "camera": {
+    "pos": [
+     0.025,
+     -0.04,
+     0.03
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.009
+    ],
+    "lens": 55
+   },
+   "frac": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "id": "L69d",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "none",
+    "gauge_at": [
+     0.72,
+     -0.35,
+     -0.05
+    ],
+    "gauge_temp": 1000
+   },
+   "camera": {
+    "pos": [
+     0.72,
+     -0.7,
+     0.0
+    ],
+    "look": [
+     0.72,
+     -0.35,
+     -0.05
+    ],
+    "lens": 50
+   },
+   "frac": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "id": "L69e",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.1,
+    "heat": 950,
+    "burn": 0.6
+   },
+   "camera": {
+    "pos": [
+     0.22,
+     -0.3,
+     0.0
+    ],
+    "look": [
+     0.075,
+     -0.02,
+     -0.02
+    ],
+    "lens": 44
+   },
+   "frac": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "id": "L70",
+   "lines": [
+    70
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "vent": 1.0,
+    "earth_at": [
+     100,
+     -8,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     -6.3029,
+     -18.6909,
+     2.0906
+    ],
+    "look": [
+     0.5,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -10.8352,
+     -23.2406,
+     2.7177
+    ],
+    "look_to": [
+     0.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L71",
+   "lines": [
+    71
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "pair": true,
+    "lox": 0.0,
+    "lox1": 0.0,
+    "burn": 1.0,
+    "fill": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.8207,
+     -2.5644,
+     0.9271
+    ],
+    "look": [
+     -0.43,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.2602,
+     -2.7684,
+     0.9271
+    ],
+    "look_to": [
+     -0.43,
+     0.0,
+     0.0
+    ]
+   },
+   "cards": [
+    {
+     "text": "APOLLO 13 REVIEW BOARD",
+     "sub": "AN UNUSUAL COMBINATION OF MISTAKES",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L72a",
+   "lines": [
+    72
+   ],
+   "hero_args": {
+    "set": "tank",
+    "cut": "half",
+    "lox": 0.6,
+    "remove": [
+     [
+      0.2,
+      0.0
+     ],
+     [
+      0.85,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.2065,
+     -1.4548,
+     0.3105
+    ],
+    "look": [
+     0.05,
+     0,
+     0.05
+    ],
+    "lens": 40,
+    "pos_to": [
+     -0.4552,
+     -1.3881,
+     0.3105
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.05
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "no thermostat switches",
+     "t": 0.3,
+     "part": "heater_tube"
+    },
+    {
+     "text": "no stirring fans",
+     "t": 1.6,
+     "part": "probe"
+    }
+   ]
+  },
+  {
+   "id": "L72b",
+   "lines": [
+    72
+   ],
+   "hero_args": {
+    "set": "tank",
+    "three": true
+   },
+   "camera": {
+    "pos": [
+     -0.7324,
+     -3.9491,
+     0.7732
+    ],
+    "look": [
+     0.4,
+     0,
+     -0.1
+    ],
+    "lens": 30,
+    "pos_to": [
+     -0.0294,
+     -4.0857,
+     0.7732
+    ],
+    "look_to": [
+     0.4,
+     0,
+     -0.1
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "a third tank",
+     "t": 0.3,
+     "anchor": "tank3"
+    },
+    {
+     "text": "an extra battery",
+     "t": 1.6,
+     "anchor": "battery"
+    }
+   ]
+  },
+  {
+   "id": "L73",
+   "lines": [
+    73
+   ],
+   "hero_args": {
+    "set": "space",
+    "panel": "off",
+    "moon_at": [
+     95,
+     -30,
+     48.0
+    ]
+   },
+   "camera": {
+    "pos": [
+     14.0351,
+     -19.9794,
+     6.6153
+    ],
+    "look": [
+     2.5,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     16.0604,
+     -18.6642,
+     6.6153
+    ],
+    "look_to": [
+     2.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L74a",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "co2",
+    "show": [
+     "adapter"
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.6613,
+     -0.7286,
+     0.489
+    ],
+    "look": [
+     0.05,
+     0,
+     0.18
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.4669,
+     -0.8548,
+     0.489
+    ],
+    "look_to": [
+     0.05,
+     0,
+     0.18
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L74b",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "shelf",
+    "lift": 0.05,
+    "drop": 0.45
+   },
+   "camera": {
+    "pos": [
+     1.4,
+     -3.9,
+     5.5
+    ],
+    "look": [
+     0.0,
+     -1.4,
+     5.05
+    ],
+    "lens": 36,
+    "shake": {
+     "t": 1.35,
+     "amp": 0.006,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L75",
+   "lines": [
+    75
+   ],
+   "hero_args": {
+    "set": "space",
+    "earth_at": [
+     96,
+     -7,
+     2.4
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.2,
+     -11.6,
+     2.9
+    ],
+    "look": [
+     -2.3,
+     -1.2,
+     0.05
+    ],
+    "lens": 30,
+    "pos_to": [
+     -0.4,
+     -8.6,
+     1.9
+    ],
+    "look_to": [
+     -2.3,
+     -1.2,
+     0.05
+    ]
+   }
+  }
+ ]
+}

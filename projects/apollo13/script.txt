@@ -1,0 +1,95 @@
+# Apollo 13: The 2-Inch Drop That Almost Killed Three Astronauts
+# One narration line per row, exactly as the user wrote it. "# [CHn ...]" rows mark chapters (title cards + YouTube
+# timestamps); "# voice-group" rows start a new Gemini request (2 requests for the whole video, about 4 minutes each).
+# One wording changed after the fact check, with the user's OK: the ground recorder "only reads up to about eighty
+# degrees" (was "eighty-five"; NSSDC and the Review Board sensor spec give 80 F), and "no thermostat switches" (was
+# "new switches"; the Apollo 14 press kit says the switches were removed from the heater circuits).
+# voice-group
+# [CH0 COLD OPEN]
+Two hundred thousand miles from Earth, a round metal tank, about as wide as a car tire, blew itself apart.
+It left three astronauts inside a spaceship that was slowly dying.
+And the chain of events behind it started two years earlier, with a drop of just two inches.
+So how can two inches almost end a mission to the Moon?
+# [CH1 THE TANK]
+Meet oxygen tank number two.
+It rides inside the service module, the big cylinder behind the crew's capsule.
+Inside, about three hundred twenty pounds of liquid oxygen, colder than minus three hundred degrees Fahrenheit.
+That oxygen has two jobs: it's the air the crew breathes, and it feeds the fuel cells that make the ship's electricity and water.
+To keep the pressure steady, a heater warms the oxygen, and two small fans stir it.
+A thermostat switch guards that heater.
+If the inside of the tank ever gets warmer than eighty degrees Fahrenheit, the switch snaps open and cuts the power.
+Remember that switch.
+# [CH2 TWO INCHES]
+October 1968. The tank is being removed from the spacecraft it was first built for, Apollo 10.
+As the shelf holding it is lifted, it slips, and drops about two inches.
+From the outside, the tank looks perfect.
+But inside, a thin metal fill tube may have been knocked loose.
+Nobody can see it. The tank is checked, approved, and later installed in Apollo 13.
+# [CH3 THE WRONG VOLTAGE]
+Years earlier, the tank's heater was designed to run on the spacecraft's own power: twenty-eight volts.
+Then the rules changed. On the launch pad, the heaters would also run on sixty-five volts from ground equipment.
+The heaters were upgraded for the new voltage.
+But the company that made the thermostat switches was never told.
+So the switches inside tank two are still built for twenty-eight volts.
+# [CH4 THE TEST]
+March 1970. Two weeks before launch, a full practice countdown.
+The tanks are filled with liquid oxygen, and then they have to be emptied again.
+Tank one empties normally. Tank two won't.
+With the fill tube loose, the gas pushed in to force the liquid out just slips straight back out.
+So the team chooses a shortcut: turn on the heater and boil the oxygen away.
+The heater runs for about eight hours.
+The tank warms past eighty degrees, and the switch snaps open, just as designed.
+But at sixty-five volts, the spark across its tiny contacts welds them shut.
+Now nothing can switch the heater off.
+Inside the tank, temperatures may have climbed close to a thousand degrees.
+Outside, nobody notices. The temperature recorder on the ground only reads up to about eighty degrees.
+The heat cooks the Teflon insulation on the fan wires, leaving bare metal in places.
+The tank is filled again, and declared ready to fly.
+# voice-group
+# [CH5 FIFTY-FIVE HOURS]
+April eleventh, 1970. Apollo 13 launches toward the Moon.
+For two days, the flight is smooth.
+Then, fifty-five hours and fifty-four minutes after launch, the crew is asked to do a routine chore: stir the oxygen tanks.
+Inside tank two, the fans spin up.
+Two damaged wires touch.
+A spark. And in pure oxygen, the Teflon insulation catches fire.
+The pressure soars. In seconds, the tank bursts.
+The blast blows an entire outer panel off the service module, and damages tank one right beside it.
+On board: a loud bang, a shudder, warning lights.
+Then the words that became famous: Houston, we've had a problem.
+# [CH6 A DYING SHIP]
+Both oxygen tanks are now venting into space.
+Starved of oxygen, the fuel cells fail, and the ship's main power goes with them.
+The capsule that must bring the crew home now depends on its batteries, which were meant only for the last hours of the trip.
+To save them for the return to Earth, the capsule is shut down almost completely.
+# [CH7 THE LIFEBOAT]
+But Apollo 13 carries a second spacecraft: the lunar module, Aquarius, built to land two astronauts on the Moon.
+It becomes their lifeboat.
+It was designed to support two people for about two days. Now it must keep three alive for about four.
+To stretch its power, almost everything is switched off, and the cabin cools to near freezing.
+Water is rationed.
+And the ship can't simply turn around. It has to swing around the Moon and let gravity throw it back toward Earth.
+Behind the Moon, Apollo 13 reaches the farthest point from Earth humans had ever traveled.
+# [CH8 SQUARE AND ROUND]
+Then a quieter danger grows: carbon dioxide, the gas the crew breathes out.
+The lunar module's filters soak it up, but they were sized for two people, and they're filling fast.
+The capsule has plenty of spare filters.
+But they're square, and the lunar module's filter slots are round.
+On the ground, engineers gather only what the crew has on board: plastic bags, cardboard, hoses, and tape.
+They build an adapter, and read the instructions up to the spacecraft, step by step.
+The adapter is built in space. And the carbon dioxide level starts to fall.
+# [CH9 HOME]
+Near Earth, the frozen capsule has to be powered back up, with a procedure written in days.
+The crew lets the service module go, and for the first time sees the damage: a whole side panel missing.
+Then they let go of Aquarius, the lifeboat that kept them alive.
+April seventeenth, 1970. Three parachutes open over the Pacific Ocean.
+All three astronauts are home.
+# [CH10 THE CHAIN]
+The investigation found no single villain.
+A drop of two inches. A loose tube. A switch nobody updated. A gauge that couldn't read high enough. A heater left on for hours.
+Each one was small. Together, they nearly cost three lives.
+NASA's review board called it an unusual combination of mistakes.
+The tanks were redesigned: no thermostat switches, no stirring fans in the oxygen, a third tank, and an extra battery.
+Apollo 13 never landed on the Moon.
+But it proved what a team can do when everything goes wrong, and that the smallest mistakes can be the most dangerous.
+Because it all began with a drop of just two inches.
