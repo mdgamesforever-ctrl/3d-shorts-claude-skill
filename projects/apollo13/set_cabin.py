@@ -370,7 +370,7 @@ def build(panel="cm", alarms=None, fans=None, lights=1.0, frost=0.0, condense=0.
 
         def _cond(s, t):
             c_ = ctk(s)
-            sc = np.clip((c_ - (1 - br)) / max(1e-3, br), 0, 1) * br
+            sc = np.clip((c_ - (1 - br)) / np.maximum(1e-3, br), 0, 1) * br
             L.set_particles(bob, bbase, np.stack([bx, np.full(nb, PANEL_Y - 0.0035), bz], 1), sc)
         anim.append(_cond)
         parts["droplets"] = [bob]
