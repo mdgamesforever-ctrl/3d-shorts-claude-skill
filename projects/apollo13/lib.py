@@ -290,7 +290,7 @@ def teflon(name="teflon", burn=0.0):
     bv = _node(nt, "ShaderNodeValue", -1100, 600)
     bv.name = "burn"
     bv.outputs[0].default_value = burn
-    vec = _coords(nt, (40, 40, 40))
+    vec = _coords(nt, (150, 150, 150))
     nz = _noise(nt, vec, 1.2, 5.0, 0.6, y=300)
     # colour: white -> amber -> brown -> black by burn, mottled
     ramp = _node(nt, "ShaderNodeValToRGB", -250, 450)
@@ -309,7 +309,7 @@ def teflon(name="teflon", burn=0.0):
     sub.inputs[1].default_value = 0.17
     nt.links.new(sub.outputs[0], ramp.inputs["Fac"])
     # cracks: voronoi edge distance, stretched along the wire, open with burn > 0.55
-    mp2 = _coords(nt, (60, 60, 220), x=-1300)
+    mp2 = _coords(nt, (420, 420, 1500), x=-1300)     # fine cracks running round the wire
     vo = _node(nt, "ShaderNodeTexVoronoi", -700, -100)
     vo.feature = "DISTANCE_TO_EDGE"
     vo.inputs["Scale"].default_value = 1.0

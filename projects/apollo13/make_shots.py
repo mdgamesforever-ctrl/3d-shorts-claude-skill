@@ -243,7 +243,7 @@ shot("L44", [44], space(panel="off", vent=1.0, earth_at=[60, -10, 2.4]), orb((-1
 # ================================================================ CH6 A DYING SHIP
 shot("L45", [45], space(panel="off", vent=1.0, show=["sm", "cm"]), cam([-4.6, -7.4, -1.6], [-2.3, -1.6, 0.0], [-4.2, -7.0, -1.5], lens=30),
      labels=[lab("oxygen tanks", 0.3, anchor="o2_tank_2")])
-shot("L46a", [46], space(panel="off", vent=0.7), cam([-0.4, -4.2, 1.6], [-1.1, -1.4, 0.4], [-0.5, -3.9, 1.5], lens=32), frac=[0, 0.5],
+shot("L46a", [46], space(panel="off", vent=0.7), cam([0.6, -6.8, 1.9], [-1.3, -1.3, 0.2], [0.3, -6.3, 1.8], lens=30), frac=[0, 0.5],
      labels=[lab("fuel cells", 0.2, part="fuel_cells")])
 shot("L46b", [46], cabin(panel="cm", alarms={"MASTER ALARM": 0.0, "MAIN BUS B UNDERVOLT": 0.0, "FC 1": 0.25, "FC 3": 0.0, "FC 2": 0.55,
                                               "MAIN BUS A UNDERVOLT": 0.7},
@@ -279,7 +279,7 @@ shot("L54a", [54], map_(draw=[[0.0, 0.0], [1.0, 0.44]]), cam([5.0, -12.5, 11.0],
 shot("L54b", [54], map_(draw=[[0.0, 0.44], [1.0, 1.0]]), cam([9.0, -9.0, 12.0], [7.0, 0, 0], [8.0, -8.5, 12.5], lens=30), frac=[0.45, 1],
      cards=[card("NOT TO SCALE", "", 0.0, "br")], labels=[lab("Moon", 0.2, part="moon"), lab("Earth", 1.6, part="earth")])
 shot("L55a", [55], map_(draw=1.0), cam([12.0, -3.6, 1.2], [12.0, 0, 0], [13.2, -3.2, 1.0], lens=34), frac=[0, 0.42],
-     labels=[lab("behind the Moon", 0.3, part="far_side")])
+     labels=[lab("behind the Moon", 0.3, anchor="far_side")])
 shot("L55b", [55], space(panel="off", vent=0.1, moon_at=[90, -32, 60.0], earth_at=[100, 22, 1.8]), orb((2.5, 0, 0), 22, -6, 14, 30, az1=4),
      frac=[0.42, 1], cards=[card("248,655 MILES", "FROM EARTH", 0.3, count=[240000, 248655, 0.3, 3.0], fmt="{:,} MILES")])
 
