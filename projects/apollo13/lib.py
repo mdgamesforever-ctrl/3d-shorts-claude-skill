@@ -188,12 +188,16 @@ def glass(name="glass", tint="#e6f2f4", alpha=0.18, rough=0.03):
     nt.nodes.clear()
     o = _node(nt, "ShaderNodeOutputMaterial", 600, 0)
     tr = _node(nt, "ShaderNodeBsdfTransparent", 0, 100)
+    tr.name = "transparent"
     tr.inputs["Color"].default_value = hexlin(tint)
     gl = _node(nt, "ShaderNodeBsdfGlossy", 0, -100)
+    gl.name = "glossy"
     gl.inputs["Roughness"].default_value = rough
     fr = _node(nt, "ShaderNodeFresnel", 0, 300)
+    fr.name = "fresnel"
     fr.inputs["IOR"].default_value = 1.5
     mx = _node(nt, "ShaderNodeMixShader", 300, 0)
+    mx.name = "mix"
     add = _node(nt, "ShaderNodeMath", 150, 300, operation="ADD")
     add.inputs[1].default_value = alpha
     nt.links.new(fr.outputs[0], add.inputs[0])
@@ -209,8 +213,7 @@ def film(name="plastic_film", tint="#f2f5f4", milk=0.22, rough=0.12, crinkle=0.3
     """Thin clear plastic sheet (a bag): mostly see-through, a little milky, sharp glints off crinkles."""
     m = glass(name, tint=tint, alpha=milk, rough=rough)
     nt = m.node_tree
-    gl = [n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfGlossy"][0]
-    fr = [n for n in nt.nodes if n.bl_idname == "ShaderNodeFresnel"][0]
+    gl, fr = nt.nodes["glossy"], nt.nodes["fresnel"]
     tc = _node(nt, "ShaderNodeTexCoord", -700, -200)
     nz = _node(nt, "ShaderNodeTexVoronoi", -500, -200)
     nz.inputs["Scale"].default_value = scale
@@ -226,8 +229,7 @@ def film(name="plastic_film", tint="#f2f5f4", milk=0.22, rough=0.12, crinkle=0.3
     nt.links.new(bp.outputs["Normal"], gl.inputs["Normal"])
     nt.links.new(bp.outputs["Normal"], fr.inputs["Normal"])
     # milky diffuse share so the sheet reads as plastic, not glass
-    mx = [n for n in nt.nodes if n.bl_idname == "ShaderNodeMixShader"][0]
-    tr = [n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfTransparent"][0]
+    mx, tr = nt.nodes["mix"], nt.nodes["transparent"]
     df = _node(nt, "ShaderNodeBsdfDiffuse", 0, 250)
     df.inputs["Color"].default_value = hexlin("#e9ecea")
     m2 = _node(nt, "ShaderNodeMixShader", 150, 150)
