@@ -45,5 +45,5 @@ grep -v "^#" projects/<slug>/script.txt | wc -w      # 100-140 when you write it
 ## Voice
 
 - Default: Piper `en_US-libritts_r-medium`, speaker 0 (calm, neutral). `python engine/voice/tts.py projects/<slug>/script.txt out/<slug>/voice --audition` writes `audition_speaker00..11.wav` into that folder; listen, pick one and pass `--speaker N`.
-- Better quality with a key: `--voice gemini` with `GEMINI_API_KEY` set (voice name via `GEMINI_VOICE`, model via `GEMINI_TTS_MODEL`; one request per script, delivery notes in `projects/<slug>/voice_style.txt`) or `--voice elevenlabs` (needs `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`). Only when the user asks; these send the script text to that provider.
+- Better quality with a key: `--voice gemini` with `GEMINI_API_KEY` set (voice Charon for every Unsealed Lab video, model via `GEMINI_TTS_MODEL`; one request per script, delivery notes in `projects/<slug>/voice_style.txt`) or `--voice elevenlabs` (needs `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`). Only when the user asks; these send the script text to that provider.
 - Re-running only re-records lines that changed (takes are cached per line).

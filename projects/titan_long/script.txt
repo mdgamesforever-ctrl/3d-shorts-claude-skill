@@ -1,0 +1,80 @@
+# Why the Titan Sub Imploded — Shown From the Inside
+# One narration line per row. "# [CHn ...]" rows mark chapters (title cards + YouTube timestamps); "# voice-group" rows
+# start a new Gemini request (free tier: 10 requests a day; the whole script takes 5).
+# Two wordings were changed after the fact check, with the user's OK: "almost a year" (dive 80 -> dive 88 is 11 months)
+# and "may have further weakened" (the Coast Guard report hedges the winter damage).
+# voice-group
+# [CH0 HOOK]
+Two miles under the North Atlantic, this hull is about to fail.
+It takes less time than a blink.
+But the warning signs started almost a year earlier — and they were recorded.
+This is how the Titan submersible was built, how it was damaged, and exactly what happened in its final second.
+# [CH1 THE PRESSURE]
+Titan was built to carry five people down to the wreck of the Titanic, almost 3,800 meters below the surface.
+Every 10 meters of seawater adds about one more atmosphere of pressure.
+At sea level, the air presses on you with about one kilogram on every square centimeter.
+At Titanic's depth, it's nearly 400 kilograms on every square centimeter.
+That's like stacking a small car on a patch the size of your thumbnail.
+Spread over a whole hull, the force adds up to tens of thousands of tons.
+Anything holding air down there is squeezed from every side, every second.
+# voice-group
+# [CH2 THE DESIGN]
+Most deep-diving crewed submersibles keep people inside a thick metal sphere.
+A sphere spreads the squeeze evenly — no point carries more load than any other.
+Titan was different.
+Its cabin was a cylinder, so five people could fit inside.
+And the cylinder wasn't metal. It was carbon fiber, about 13 centimeters thick.
+Carbon fiber is made of thin layers of fibers bonded together with resin.
+Pulled apart, it is incredibly strong. That's why race cars and aircraft use it.
+But crushed from the outside, it behaves less predictably. Its layers can start to separate.
+That separation has a name: delamination.
+# [CH3 THE JOINT]
+Each end of the cylinder was closed with a titanium ring and a titanium dome.
+The carbon cylinder was glued into those titanium rings.
+Titanium and carbon fiber don't shrink the same way under pressure or with temperature.
+So on every dive, the joint between them was pushed and pulled in slightly different ways.
+Down, up. Squeeze, release. Dive after dive.
+# voice-group
+# [CH4 THE WARNING SYSTEM]
+Titan's builders knew the hull could be damaged without anyone seeing it.
+So they fitted it with a real-time monitoring system.
+Acoustic sensors listened for the tiny cracking sounds fibers make when they break.
+And eight strain gauges measured how much the hull stretched and squeezed.
+On a healthy hull, the strain follows the same curve every dive: deeper, more squeeze, then back to normal.
+If that curve ever changed, something inside had changed.
+# [CH5 DIVE 80]
+July 15, 2022. Dive number 80. Titan is coming back up from the Titanic.
+Then — a loud bang through the hull.
+Both the acoustic sensors and the strain gauges recorded it.
+At the time, it was explained as the hull shifting in its cradle and popping back into place.
+But investigators later studied the data.
+After that bang, four of the eight strain gauges showed a different response.
+And that change didn't go away. It stayed, dive after dive.
+Investigators concluded the hull likely suffered one or more delaminations at the end of dive 80.
+Inside the carbon wall, layers that should have been one solid piece had started to come apart.
+From the outside, the hull looked exactly the same.
+# voice-group
+# [CH6 THE WINTER]
+Sometime between dive 82 and its final dive, the hull took more damage — and investigators still don't know what caused it.
+Over the winter of 2022 to 2023, the submersible was stored outdoors in a parking lot in St. John's, Newfoundland.
+Investigators said the temperature swings that winter may have further weakened the hull.
+And for the dives in 2023, there is no strain data available at all.
+# [CH7 DIVE 88]
+June 18, 2023. Dive number 88.
+Titan heads down toward the Titanic with five people on board.
+About an hour and a half into the descent, it sends an automated message from 3,346 meters.
+Here, the water presses on the hull with over 330 times the pressure at the surface.
+Somewhere in the damaged carbon wall, the weakened layers can no longer share the load.
+One section bends inward. Engineers call this a local buckling failure.
+Once one spot gives way, the rest of the hull can't hold the ocean back.
+The whole pressure vessel collapses inward. Researchers think it was over in milliseconds.
+On the support ship above, the crew heard a bang and didn't know what it meant.
+Four days later, Titan's debris was found on the seafloor, about 500 meters from the Titanic's bow.
+# voice-group
+# [CH8 WHAT WE LEARNED]
+In 2025, the U.S. Coast Guard called the disaster preventable.
+The NTSB found the cause was an inadequate engineering process — the hull's real strength and durability were never properly proven.
+And the monitoring data that showed the damage after dive 80 was misread.
+Titan had a system built to warn it. The warning came — almost a year early.
+Five people lost their lives in the North Atlantic.
+The ocean doesn't forgive a hidden crack. That's why deep-sea engineering is built on testing, not trust.

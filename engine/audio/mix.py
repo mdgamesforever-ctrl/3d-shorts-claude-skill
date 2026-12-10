@@ -81,7 +81,7 @@ def measure(path):
 
 
 def build(voice_wav, events, out_wav, duration=None, music_style="full", music_under_db=17.0, fade_out=1.6, sfx_peak_db=-9.0,
-          end_fade=0.4, sfx_under_db=None):
+          end_fade=0.4, sfx_under_db=None, sections=None):
     """music_style / music_under_db / fade_out come from shots.json "sound" (see WORKFLOW.md).  end_fade = the fade of the
     whole mix at the very end (0.03 = cut on the last word without a click); the music always fades over fade_out.
     sfx_under_db: if set, the effects track's RMS while someone speaks is placed this many dB under the voice RMS
@@ -94,7 +94,11 @@ def build(voice_wav, events, out_wav, duration=None, music_style="full", music_u
     mask = np.repeat(active, wn)
     mask = np.pad(mask, (0, max(0, total - len(mask))))[:total]
     v_active_db = rms_db(voice[mask]) if mask.any() else rms_db(voice)
-    bed = BED.make_bed(total / SR, style=music_style, fade_out=fade_out)
+    if music_style == "doc":                               # long documentary: one dark-ambient mood per chapter
+        import doc_bed
+        bed = doc_bed.make_doc_bed(total / SR, sections or [], fade_out=fade_out)
+    else:
+        bed = BED.make_bed(total / SR, style=music_style, fade_out=fade_out)
     bed = np.pad(bed, (0, max(0, total - len(bed))))[:total]
     # bed level: 17 dB under speech RMS while speaking, +5 dB louder in the gaps (it "breathes" between lines)
     bed_gain_db = v_active_db - float(music_under_db) - rms_db(bed)

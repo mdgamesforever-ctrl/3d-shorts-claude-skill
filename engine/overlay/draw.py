@@ -47,13 +47,15 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def caption_chunks(lines, max_words=3):
-    """[(start, end, text)] - each narration line split into 2-3 word chunks timed by character share."""
+def caption_chunks(lines, max_words=3, max_chars=None):
+    """[(start, end, text)] - each narration line split into 2-3 word chunks timed by character share.  max_chars: more
+    chunks when one would be longer than that (so a caption never wraps onto a second line)."""
     out = []
     for ln in lines:
         groups = []
         # split at punctuation first so a caption never straddles a clause ("back," | "and the pull")
-        clauses = [c.split() for c in re.findall(r"[^,;:.!?\u2014]+[,;:.!?\u2014]*", ln["text"]) if c.strip()]
+        # (a comma or point inside a number - "3,800", "4.5" - is not a clause break)
+        clauses = [c.split() for c in re.findall(r"(?:[^,;:.!?\u2014]|(?<=\d)[,.](?=\d))+[,;:.!?\u2014]*", ln["text"]) if c.strip()]
         merged = []
         for words in clauses:                            # one-word clauses ("Fan," "squeeze,") flash too fast: pair them
             if merged and len(merged[-1]) == 1 and len(merged[-1]) + len(words) <= max_words:
@@ -63,6 +65,18 @@ def caption_chunks(lines, max_words=3):
         for words in merged:
             n = len(words)
             k = -(-n // max_words)                      # fewest chunks, then spread the words evenly
+
+            def _split(k):
+                base, extra = divmod(n, k)
+                return [base + (1 if j < extra else 0) for j in range(k)]
+            while max_chars and k < n:
+                sz, i, too_long = _split(k), 0, False
+                for take in sz:
+                    too_long |= len(" ".join(words[i:i + take])) > max_chars
+                    i += take
+                if not too_long:
+                    break
+                k += 1
             base, extra = divmod(n, k)
             i = 0
             for j in range(k):
@@ -80,12 +94,16 @@ def caption_chunks(lines, max_words=3):
 
 
 class Overlay:
-    def __init__(self, cfg, lines, W, H):
+    def __init__(self, cfg, lines, W, H, chapters=None):
         self.cfg, self.W, self.H = cfg, W, H
-        self.s = W / 1080.0
-        self.chunks = caption_chunks(lines)
+        self.land = W > H                       # landscape (long videos): lower-third captions, chapter cards, data panels
+        self.s = (H if self.land else W) / 1080.0
+        self.chunks = caption_chunks(lines, int(cfg.get("caption_words", 7 if self.land else 3)),
+                                     cfg.get("caption_chars", 42 if self.land else None))
         self.title = cfg.get("title", "")
-        self.cap_y = float(cfg.get("caption_y", CAPTION_Y))
+        self.cap_y = float(cfg.get("caption_y", 0.87 if self.land else CAPTION_Y))
+        self.chapters = chapters or []
+        self.lines = lines
 
     # ------------------------------------------------------------ pieces
     def _caption(self, layer, t):
@@ -95,14 +113,19 @@ class Overlay:
             return
         a, b, text = cur
         k = 1.0 if self.cfg.get("caption_snap", True) else ease((t - a) / 0.08)      # snap in: no fade, no slide
-        fnt = font(FONT_BOLD, int(88 * self.s))
-        lines = wrap(d, text.upper() if self.cfg.get("caption_caps", False) else text, fnt, self.W * 0.86)
-        lh = int(100 * self.s)
+        fnt = font(FONT_BOLD, int((62 if self.land else 88) * self.s))
+        lines = wrap(d, text.upper() if self.cfg.get("caption_caps", False) else text, fnt, self.W * (0.72 if self.land else 0.86))
+        lh = int((72 if self.land else 100) * self.s)
         y0 = int(self.H * self.cap_y) - (len(lines) * lh) // 2 - int(12 * self.s) + int((1 - k) * 12 * self.s)
         for i, ln in enumerate(lines):
             w = d.textlength(ln, font=fnt)
             d.text(((self.W - w) / 2, y0 + i * lh), ln, font=fnt, fill=WHITE + (int(255 * k),),
-                   stroke_width=int(9 * self.s), stroke_fill=INK + (int(255 * k),))
+                   stroke_width=int((7 if self.land else 9) * self.s), stroke_fill=INK + (int(255 * k),))
+
+    def caption_band(self):
+        """(top, bottom) pixel rows the captions may use: labels, cards and panels stay out of it."""
+        half = (0.075 if self.land else CAPTION_HALF) * self.H
+        return self.H * self.cap_y - half, self.H * self.cap_y + half
 
     def _title(self, layer, t):
         if t > 1.9:
@@ -141,8 +164,8 @@ class Overlay:
 
     def _labels(self, layer, labels, anchors_now, t_in_shot):
         d = ImageDraw.Draw(layer)
-        fnt = font(FONT_SEMI, int(float(self.cfg.get("label_px", 58)) * self.s))
-        right = float(self.cfg.get("label_right", 0.85))
+        fnt = font(FONT_SEMI, int(float(self.cfg.get("label_px", 40 if self.land else 58)) * self.s))
+        right = float(self.cfg.get("label_right", 0.96 if self.land else 0.85))
         placed = []
         items = []
         for i, lb in enumerate(labels):
@@ -173,10 +196,10 @@ class Overlay:
             for (qx0, qy0, qx1, qy1) in placed:                          # keep pills apart
                 if px < qx1 and px + w > qx0 and abs(py - qy0) < h + 14 * self.s:
                     py = qy0 + h + 18 * self.s
-            band0, band1 = self.H * (self.cap_y - CAPTION_HALF), self.H * (self.cap_y + CAPTION_HALF)
+            band0, band1 = self.caption_band()
             if py + h > band0 and py < band1:                                   # never over the captions: nearest side
                 py = band0 - h if (py + h / 2) < (band0 + band1) / 2 else band1
-            py = max(self.H * 0.08, min(self.H * 0.82 - h, py))
+            py = max(self.H * (0.06 if self.land else 0.08), min((band0 - h - 8 * self.s) if self.land else (self.H * 0.82 - h), py))
             placed.append((px, py, px + w, py + h))
             al = int(255 * a)
             ex = px if side == "right" else px + w                            # leader attaches to the near edge
@@ -198,6 +221,11 @@ class Overlay:
             self._title(layer, t_global)
         elif shot.get("badge"):
             self._badge(layer, shot["badge"], t_in_shot)
+        if self.land:
+            from overlay import long as LONG
+            LONG.panels(self, layer, shot, t_in_shot)
+            below = LONG.chapter_card(self, layer, t_global)
+            LONG.cards(self, layer, shot, t_in_shot, below)
         self._labels(layer, shot.get("labels", []), anchors_now, t_in_shot)
         self._caption(layer, t_global)
         out = base.convert("RGBA")

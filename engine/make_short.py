@@ -70,8 +70,8 @@ def validate(project):
         if s.get("reveal", "none") not in REVEALS:
             err.append(f"{sid}: reveal must be one of {REVEALS}")
         if s.get("flash"):                                  # flash-forward: fixed length, plays over the start of line 0
-            if i != 0 or not float(s.get("seconds", 0)) > 0:
-                err.append(f'{sid}: a "flash" shot must be the first shot and give "seconds"')
+            if any(not x.get("flash") for x in shots[:i]) or not float(s.get("seconds", 0)) > 0:
+                err.append(f'{sid}: "flash" shots must come first (one or more in a row) and give "seconds"')
             continue
         ls = s.get("lines")
         fr = s.get("frac")                                  # [f0, f1]: this shot covers that part of ONE line
@@ -126,7 +126,8 @@ def do_voice(project, out, a, cfg):
     script = os.path.join(project, "script.txt")
     marker = os.path.join(vdir, "engine.txt")
     tail, lead = float(sound_cfg(cfg)["tail"]), float(sound_cfg(cfg)["lead"])
-    sig = f"{a.voice}|{a.speaker}|{tail}|{lead}|{a.max_seconds}"
+    vc = cfg.get("voice", {})                         # long videos: {"kind": "...", "chapter_gap": 0.5, "group_gap": 0.3}
+    sig = f"{a.voice}|{a.speaker}|{tail}|{lead}|{a.max_seconds}|{json.dumps(vc, sort_keys=True)}"
     same = os.path.exists(marker) and open(marker).read() == sig
     if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt")):
         print("voice: up to date")
@@ -135,6 +136,13 @@ def do_voice(project, out, a, cfg):
            "--tail", str(tail), "--lead", str(lead)]
     if a.max_seconds:
         cmd += ["--max-seconds", str(a.max_seconds)]
+    if vc.get("kind"):
+        cmd += ["--kind", vc["kind"]]
+    if vc.get("name"):
+        cmd += ["--gemini-voice", vc["name"]]
+    for k in ("chapter_gap", "group_gap"):
+        if k in vc:
+            cmd += ["--" + k.replace("_", "-"), str(vc[k])]
     if subprocess.run(cmd).returncode != 0:
         die("voice synthesis failed", "voice / Piper section")
     open(marker, "w").write(sig)
@@ -147,8 +155,8 @@ def do_timing(cfg, out, a):
     for i, s in enumerate(cfg["shots"]):
         last = i == len(cfg["shots"]) - 1
         fr = s.get("frac")
-        if s.get("flash"):
-            end = round(float(s["seconds"]), 3)
+        if s.get("flash"):                                 # flash shots play back to back from 0 over the start of line 0
+            end = round(t + float(s["seconds"]), 3)
         elif last:
             end = total
         elif fr and fr[1] < 1:
@@ -158,18 +166,39 @@ def do_timing(cfg, out, a):
             end = round((lines[s["lines"][-1]]["end"] + lines[s["lines"][-1] + 1]["start"]) / 2, 3)
         timing.append({"id": s["id"], "start": round(t, 3), "end": end, "seconds": round(end - t, 3)})
         t = end
-    json.dump({"total": total, "shots": timing, "lines": lines}, open(os.path.join(out, "timing.json"), "w"), indent=1)
+    chapters = [dict(c, start=round(0.0 if c["line"] == 0 else lines[c["line"]]["start"] - 0.25, 3)) for c in lj.get("chapters", [])]
+    json.dump({"total": total, "shots": timing, "lines": lines, "chapters": chapters}, open(os.path.join(out, "timing.json"), "w"), indent=1)
+    if chapters:                                       # YouTube chapter list: the first must be 0:00
+        with open(os.path.join(out, "chapters.txt"), "w") as f:
+            for c in chapters:
+                sec = int(c["start"]) if c["line"] else 0
+                f.write(f"{sec // 60}:{sec % 60:02d} {c['title'].title()}\n")
     short = [s["id"] for s in timing if s["seconds"] < 2.2]
     print(f"timing: {total:.1f}s total, shots {min(s['seconds'] for s in timing):.1f}-{max(s['seconds'] for s in timing):.1f}s")
     if short:
         print(f"  warning: shots under 2.2 s ({short}) - merge them with a neighbour (WORKFLOW.md, Shot length)")
-    if not (LEN_MIN <= total <= LEN_MAX) and not a.max_seconds:
-        print(f"  warning: total length {total:.0f}s - the length follows the script, but a Short over {LEN_MAX} s or under {LEN_MIN} s is unusual")
+    lmax = float(cfg.get("max_length", LEN_MAX))
+    if not (LEN_MIN <= total <= lmax) and not a.max_seconds:
+        print(f"  warning: total length {total:.0f}s - the length follows the script, but over {lmax:.0f} s or under {LEN_MIN} s is unusual")
     return timing
 
 
 def render_mode(a):
-    """-> (mode dir name, (W, H), samples, step)"""
+    """-> (mode dir name, (W, H), samples, step).  "format": "landscape" in shots.json swaps every default size (1920x1080 final)."""
+    land = getattr(a, "cfg", {}).get("format") == "landscape"
+    if land:
+        if a.stills:
+            return "stills", tuple(map(int, (a.res or "960x540").split("x"))), a.samples or 16, 1
+        if a.clip:
+            return "clip", tuple(map(int, (a.res or "960x540").split("x"))), a.samples or 8, a.step or 1
+        if a.res:
+            W, H = map(int, a.res.split("x"))
+            return f"final_{W}x{H}" + ("_dn" if a.denoise else ""), (W, H), a.samples or 32, a.step or 1
+        if a.quick:
+            return "quick", (640, 360), a.samples or 4, a.step or 3
+        if a.draft:
+            return "draft", (960, 540), a.samples or 8, a.step or 3
+        return "final", (1920, 1080), a.samples or 32, a.step or 1
     if a.stills:
         return "stills", (540, 960), a.samples or 16, 1
     if a.clip:
@@ -213,6 +242,8 @@ def shot_ranges(a, timing):
             c = next((c for c in chunks if c[0] <= t < c[1]), None)
             if c and t - c[0] < 0.15:
                 t = c[0] + 0.15
+            if "still_at" in shots[tm["id"]]:                # chosen moment of the shot (fraction)
+                t = tm["start"] + float(shots[tm["id"]]["still_at"]) * tm["seconds"]
             k = max(0, min(n - 1, int((t - tm["start"]) * fps)))
             r[tm["id"]] = (k, k + 1)
         return r
@@ -252,6 +283,41 @@ def drop_broken_frames(d):
     return good
 
 
+def do_gapcheck(project, cfg, out, a):
+    """No floating parts, no clipping: build every shot's scene (start and end of the shot) and refuse to render when
+    any object is not resting on / attached to its support, or passes through another object (engine/blender/gapcheck.py:
+    gap check + intersection check).  Cached on the hero code + shots.json."""
+    blender = find_blender()
+    if not blender:
+        die("Blender not found", "run python engine/setup/doctor.py")
+    files = [os.path.join(project, "shots.json"), os.path.join(HERE, "blender", "gapcheck.py"), os.path.join(HERE, "blender", "studio.py")]
+    if "script" in cfg["hero"]:
+        files.append(os.path.join(project, cfg["hero"]["script"]))
+    if "module" in cfg["hero"]:
+        files.append(os.path.join(HERE, "blender", "props", cfg["hero"]["module"] + ".py"))
+    sig = "".join(hashlib.sha1(open(f, "rb").read()).hexdigest() for f in files if os.path.exists(f))
+    sig += hashlib.sha1(open(a.timing_path, "rb").read()).hexdigest()
+    rep = os.path.join(out, "gapcheck.json")
+    sp = rep + ".sig"
+    want = [x for x in (a.shots or a.only_shot or "").split(",") if x]
+    if not want and os.path.exists(sp) and open(sp).read() == sig:
+        print("gapcheck: up to date (no floating parts)")
+        return
+    cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "gapcheck.py"), "--",
+           "--project", project, "--timing", a.timing_path, "--out", rep, "--cache", os.path.join(out, "gapcheck_cache.json")] \
+        + (["--shots", ",".join(want)] if want else [])
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    for ln in r.stdout.splitlines():
+        if ln.startswith(("gapcheck", "clipcheck", "    frame")):
+            print(ln)
+    if r.returncode != 0:
+        die("floating or clipping parts found (see above and out/<slug>/gapcheck.json) - every object must rest on or be "
+            "attached to its support, and no object may pass through another",
+            "CLAUDE.md: no floating parts, no clipping; run with --no-gapcheck only to look at a broken scene")
+    if not want:
+        open(sp, "w").write(sig)
+
+
 def do_render(project, cfg, timing, out, a):
     blender = find_blender()
     if not blender:
@@ -271,18 +337,31 @@ def do_render(project, cfg, timing, out, a):
     code_sig = "".join(hashlib.sha1(open(p, "rb").read()).hexdigest() for p in sorted(
         [os.path.join(HERE, "blender", n) for n in ("studio.py", "shots.py", "hero_import.py")] + [os.path.join(HERE, "blender", "props", "kit.py")] + hero_files) if os.path.exists(p))
     shots = {s["id"]: s for s in cfg["shots"]}
+    # shots.json "keep_frames": true (long videos, hours per shot): a shot whose own spec is unchanged keeps its finished
+    # frames when only the engine / hero code changed.  After a code change that does alter a finished shot, delete
+    # out/<slug>/<mode>/frames/<id> to render it again.
+    keep_frames = bool(cfg.get("keep_frames"))
     for tm in timing:
         if a.only_shot and tm["id"] != a.only_shot:
+            continue
+        if a.shots and tm["id"] not in a.shots.split(","):
             continue
         sid = tm["id"]
         if sid not in ranges:
             continue
         rng = ranges[sid]
         d = os.path.join(froot, sid)
-        sig = hashlib.sha1((json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{tm['start']:.3f}|{mode}|{res}|{samples}|{step}|{rng}|{code_sig}").encode()).hexdigest()
-        sp = os.path.join(d, "spec.sig")
+        spec = json.dumps(shots[sid], sort_keys=True) + hero_sig + f"{tm['seconds']:.2f}|{tm['start']:.3f}|{mode}|{res}|{samples}|{step}|{rng}"
+        base = hashlib.sha1(spec.encode()).hexdigest()                 # the shot itself, without the engine / hero code
+        sig = hashlib.sha1((spec + f"|{code_sig}").encode()).hexdigest()
+        sp, bp = os.path.join(d, "spec.sig"), os.path.join(d, "spec.base.sig")
         same = os.path.exists(sp) and open(sp).read() == sig
-        if os.path.exists(os.path.join(d, "meta.json")) and same:
+        done = os.path.exists(os.path.join(d, "meta.json"))
+        if done and not same and keep_frames and os.path.exists(bp) and open(bp).read() == base:
+            print(f"render {sid}: up to date (code changed, finished frames kept: \"keep_frames\")")
+            open(sp, "w").write(sig)
+            continue
+        if done and same:
             print(f"render {sid}: up to date")
             continue
         if os.path.isdir(d) and not same:
@@ -290,6 +369,7 @@ def do_render(project, cfg, timing, out, a):
         os.makedirs(d, exist_ok=True)
         resumed = drop_broken_frames(d) if same else 0               # interrupted earlier: keep the good frames, resume
         open(sp, "w").write(sig)
+        open(bp, "w").write(base)
         cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "shots.py"), "--",
                "--project", project, "--shot", sid, "--outdir", d, "--seconds", f"{tm['seconds']:.3f}", "--t0", f"{tm['start']:.3f}",
                "--res", f"{res[0]}x{res[1]}", "--samples", str(samples), "--step", str(step)]
@@ -348,6 +428,11 @@ def do_audio(cfg, timing, out, a):
     snd = sound_cfg(cfg)
     opts = dict(music_style=snd["music"], music_under_db=snd["music_under_db"], fade_out=a.fade_out or snd["fade_out"], sfx_peak_db=snd["sfx_peak_db"],
                 end_fade=snd.get("end_fade", 0.4), sfx_under_db=snd.get("sfx_under_db"))
+    if snd["music"] == "doc":                              # chapter moods: "moods": {"CH0": "hook", ...}, extra [t, mood] in "mood_at"
+        tj = json.load(open(os.path.join(out, "timing.json")))
+        moods = snd.get("moods", {})
+        opts["sections"] = sorted([[c["start"] if c["line"] else 0.0, moods.get(c["tag"], "design")] for c in tj.get("chapters", [])]
+                                  + [list(x) for x in snd.get("mood_at", [])])
     sig = hashlib.sha1((json.dumps(ev) + json.dumps(opts, sort_keys=True) + str(os.path.getmtime(voice))).encode()).hexdigest()
     sp = mixp + ".sig"
     if os.path.exists(mixp) and os.path.exists(sp) and open(sp).read() == sig:
@@ -368,8 +453,10 @@ def do_assemble(project, cfg, timing, out, a):
         sdir = os.path.join(out, "stills")
         paths = []
         for tm in timing:
+            if a.shots and tm["id"] not in a.shots.split(","):
+                continue
             tl1 = AS.Timeline(cfg, [tm], os.path.join(sdir, "frames"))
-            ov = Overlay(cfg, tj["lines"], tl1.W, tl1.H)
+            ov = Overlay(cfg, tj["lines"], tl1.W, tl1.H, tj.get("chapters"))
             k = tl1.meta[tm["id"]]["frames"][0]["k"]
             im = AS.frame_at(tl1, ov, tm["start"] + (k + 0.5) / 30.0, first=(tm["id"] == timing[0]["id"]))
             p = os.path.join(sdir, f"{tm['id']}.jpg")
@@ -379,7 +466,7 @@ def do_assemble(project, cfg, timing, out, a):
         print("stills:", sdir)
         return None
     tl = AS.Timeline(cfg, timing if not a.clip else [t for t in timing if t["id"] in shot_ranges(a, timing)], os.path.join(out, mode, "frames"))
-    ov = Overlay(cfg, tj["lines"], tl.W, tl.H)
+    ov = Overlay(cfg, tj["lines"], tl.W, tl.H, tj.get("chapters"))
     if a.clip:
         c0, c1 = parse_clip(a.clip, timing)
         mp4 = os.path.join(out, "clip.mp4")
@@ -405,9 +492,10 @@ def do_verify(mp4, a):
     au = next((s for s in j["streams"] if s["codec_type"] == "audio"), None)
     dur = float(j["format"]["duration"])
     exp = render_mode(a)[1]
-    ok = [(v["width"], v["height"]) == exp, v["r_frame_rate"] == "30/1", au is not None, a.clip or LEN_MIN <= dur <= LEN_MAX]
+    lmax = float(a.cfg.get("max_length", LEN_MAX))
+    ok = [(v["width"], v["height"]) == exp, v["r_frame_rate"] == "30/1", au is not None, a.clip or LEN_MIN <= dur <= lmax]
     print(f"verify: {v['width']}x{v['height']} {v['r_frame_rate']} fps, {dur:.1f}s, audio={au['codec_name'] if au else 'MISSING'}  ->  "
-          + ("OK" if all(ok) else f"CHECK (length outside {LEN_MIN}-{LEN_MAX} s or format mismatch)"))
+          + ("OK" if all(ok) else f"CHECK (length outside {LEN_MIN}-{lmax:.0f} s or format mismatch)"))
     rep = os.path.join(os.path.dirname(mp4), "audio_report.json")
     if os.path.exists(rep):
         print("audio:", open(rep).read())
@@ -462,6 +550,7 @@ def main():
     ap.add_argument("--voice", default=os.environ.get("SHORTS_VOICE", "piper"))
     ap.add_argument("--speaker", type=int, default=int(os.environ.get("SHORTS_SPEAKER", 0)))
     ap.add_argument("--only-shot")
+    ap.add_argument("--shots", help="comma list of shot ids to render (with --stills: key stills of just these shots)")
     ap.add_argument("--res", help="render size WxH, e.g. 720x1280 (final mode)")
     ap.add_argument("--samples", type=int)
     ap.add_argument("--step", type=int)
@@ -474,6 +563,8 @@ def main():
     ap.add_argument("--max-seconds", type=float, help="tighten the voice (lead, gaps, tail, inner pauses) to fit this length")
     ap.add_argument("--fade-out", type=float, default=0.0, help="fade the last N seconds of the mix")
     ap.add_argument("--skip-verify", action="store_true")
+    ap.add_argument("--gapcheck", action="store_true", help="only run the gap + intersection (clipping) checks and stop")
+    ap.add_argument("--no-gapcheck", action="store_true", help="render even if parts float (debugging only)")
     a = ap.parse_args()
     project = os.path.abspath(a.project)
     slug = os.path.basename(project.rstrip("/\\"))
@@ -489,6 +580,10 @@ def main():
     timing = do_timing(cfg, out, a)
     if a.estimate:
         do_estimate(project, cfg, timing, out, a)
+        return
+    if not a.no_gapcheck:
+        do_gapcheck(project, cfg, out, a)
+    if a.gapcheck:
         return
     do_render(project, cfg, timing, out, a)
     if a.only_shot:

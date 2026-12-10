@@ -8,9 +8,13 @@ A shot's camera "fit_az" (list of azimuths) fixes the azimuths the distance fit 
 view and fit_az frame the hero identically (a seamless loop from the last shot back into the first); "fit_push" (default:
 the shot's push) is the push the fit keeps room for - give a pushing flash-forward "fit_push": 0 so it starts exactly
 where a non-pushing last shot ends.
+Explicit camera (documentary moves): a shot camera with "pos" and "look" (xyz) - optional "pos_to", "look_to", "lens" /
+"lens_to" (mm), "ease" (true), "roll", "shake" {"at": s, "amp": m, "decay": s} - glides from the first pose to the second
+over the shot instead of the automatic hero fit.  "format": "landscape" in shots.json renders 1920x1080 (draft 960x540).
 A hero may animate: if its dict has "animate", shots.py calls hero["animate"](s, t) before every frame (s = shot progress
 0..1, t = seconds since the start of the Short); it must be a pure function of (s, t) - it moves objects, rewrites mesh
-vertices, changes materials.  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
+vertices, changes materials.  "post_camera" (s, t), if present, runs after the camera is placed for the frame (particles that
+fill the camera's view).  "frame_points" (list of xyz) replaces the hero geometry for camera framing, and a shot's
 camera "track": "<part>" makes the camera follow that part as it moves (track_amount 0..1, default 1).
 
 Reads <project>/shots.json (see WORKFLOW.md for the schema).  Per frame it writes f_<k>.png (k = frame index inside the
@@ -78,7 +82,11 @@ def main():
     n = max(2, int(round(float(a["seconds"]) * fps)))
     step = int(a["step"] or (3 if (a["draft"] or a["quick"]) else 1))
     samples = int(a["samples"] or (4 if a["quick"] else 8 if a["draft"] else 32))
+    if shot.get("samples") and not (a["quick"] or a["draft"]):    # a key shot may ask for more samples than the run
+        samples = max(samples, int(shot["samples"]))
     res = (360, 640) if a["quick"] else (540, 960) if a["draft"] else (1080, 1920)
+    if cfg.get("format") == "landscape":
+        res = (640, 360) if a["quick"] else (960, 540) if a["draft"] else (1920, 1080)
     if a["res"]:
         res = tuple(int(v) for v in str(a["res"]).lower().split("x"))
     k_lo, k_hi = 0, n
@@ -88,17 +96,25 @@ def main():
     hero = load_hero(cfg["hero"], project, shot.get("hero_args"))
     all_objs = [o for v in hero["parts"].values() for o in v]
     anim = hero.get("animate")
-    if anim:
+    post_cam = hero.get("post_camera")
+    if anim:                                  # animate(s, t) or the older one-argument animate(s)
+        import inspect
+        if len(inspect.signature(anim).parameters) < 2:
+            anim = (lambda f: (lambda s_, t_: f(s_)))(hero["animate"])
         anim(0.0, float(a["t0"]))
+    landscape = cfg.get("format") == "landscape"
     P = S.hero_points(all_objs)
-    floor_z = float(P[:, 2].min()) - 0.08
+    floor_z = float(hero["floor_z"]) if hero.get("floor_z") is not None else float(P[:, 2].min()) - 0.08   # a hero on a stand puts the floor under it
     cam = shot.get("camera", {})
     az0, el0 = float(cam.get("az", 35)), float(cam.get("el", 9))
-    S.build_studio("9:16", res=res, samples=samples, floor_z=floor_z, az_deg=az0, el_deg=el0)
+    S.build_studio("16:9" if landscape else "9:16", res=res, samples=samples, floor_z=floor_z, az_deg=az0, el_deg=el0)
     rc = cfg.get("render", {})
     if str(rc.get("engine", "")).lower() == "cycles":
         S.use_cycles(samples, denoise=rc.get("denoise", True), bounces=rc.get("bounces"), threshold=rc.get("adaptive", 0.02))
         bpy.context.scene.render.use_persistent_data = bool(rc.get("persistent", False))
+    for k, v in (rc.get("eevee") or {}).items():          # shots.json "render": {"eevee": {"use_raytracing": false, ...}}
+        if hasattr(bpy.context.scene.eevee, k):
+            setattr(bpy.context.scene.eevee, k, v)
     if hero.get("after_studio"):
         hero["after_studio"]()
 
@@ -143,8 +159,9 @@ def main():
             ob["delay"] = float(fl.get("delay", 0.0))
             flow_objs.append(ob)
 
-    S.add_glow(denoise=a["denoise"])
-    S.add_contact_shadow(all_objs)
+    S.add_glow(denoise=a["denoise"], mist=hero.get("mist"))
+    if not hero.get("no_contact_shadow"):
+        S.add_contact_shadow(all_objs)
 
     def set_explode(e):
         if not explode:
@@ -159,12 +176,15 @@ def main():
     orbit = float(cam.get("orbit", 18))
     fpts = np.array(hero["frame_points"], dtype=float) if hero.get("frame_points") is not None else None
     fit_azs = [float(a_) for a_ in cam["fit_az"]] if cam.get("fit_az") else [az0 - orbit / 2, az0 + orbit / 2]
-    fits = [S.frame_hero(all_objs if reveal != "explode" else body, az_f, el0, extra=extra,
-                         target_w=float(cam.get("width", 0.86)), points=fpts, push=float(cam.get("fit_push", cam.get("push", 0.08))),
-                         vcenter=float(cam.get("vcenter", 0.54)), v_floor=cam.get("v_floor", S.CAPTION_TOP),
-                         v_top=float(cam.get("v_top", 0.91)), lens=float(cam.get("lens", 60)))
+    path_cam = "pos" in cam                   # explicit camera: "pos"/"look" (+ "pos_to"/"look_to"/"lens_to") eased over the shot
+    fits = [] if path_cam else [S.frame_hero(all_objs if reveal != "explode" else body, az_f, el0, extra=extra,
+                         target_w=float(cam.get("width", 0.62 if landscape else 0.86)), points=fpts,
+                         push=float(cam.get("fit_push", cam.get("push", 0.08))),
+                         vcenter=float(cam.get("vcenter", 0.56 if landscape else 0.54)),
+                         v_floor=cam.get("v_floor", 0.24 if landscape else S.CAPTION_TOP),
+                         v_top=float(cam.get("v_top", 0.92 if landscape else 0.91)), lens=float(cam.get("lens", 60)))
             for az_f in fit_azs]
-    fit = max(fits, key=lambda f: f["distance"])
+    fit = max(fits, key=lambda f: f["distance"]) if fits else None
     set_explode(0.0)
 
     # ---- label anchors
@@ -202,7 +222,7 @@ def main():
         Pp = S.hero_points(objs_of(hero, [nm]), 800)
         return (Pp.min(0) + Pp.max(0)) / 2
 
-    c_fit = part_centre(track) if track else None
+    c_fit = part_centre(track) if track and not path_cam else None
     sc = bpy.context.scene
     frames_meta = []
     t_start = time.time()
@@ -218,18 +238,21 @@ def main():
             for o in objs:
                 o.rotation_euler.x = math.radians(rps * 360.0 * t)
         set_explode(S.smooth01(min(1.0, s / 0.55)))
-        if hero.get("animate"):                  # optional hero hook: move parts with shot progress (a ball sliding down a pipe)
-            hero["animate"](s)
         for fo in flow_objs:
             g = S.smooth01(max(0.0, (s - fo["delay"]) / 0.55))
             fo.data.bevel_factor_end = max(0.001, g)
             fo.hide_render = g <= 0.002
-        fit_k = fit
-        if track:
-            off = (part_centre(track) - c_fit) * track_amt
-            fit_k = dict(fit, target=tuple(np.array(fit["target"]) + off))
-        S.place_camera(fit_k, az0, el0, orbit_deg=orbit, push=float(cam.get("push", 0.08)), focus=focus,
-                       focus_amount=float(cam.get("focus_amount", 0.55)), s=s)
+        if path_cam:
+            S.path_camera(cam, s, t - float(a["t0"]), track=(part_centre(track) if track else None))
+        else:
+            fit_k = fit
+            if track:
+                off = (part_centre(track) - c_fit) * track_amt
+                fit_k = dict(fit, target=tuple(np.array(fit["target"]) + off))
+            S.place_camera(fit_k, az0, el0, orbit_deg=orbit, push=float(cam.get("push", 0.08)), focus=focus,
+                           focus_amount=float(cam.get("focus_amount", 0.55)), s=s)
+        if post_cam:                                  # hero parts that follow the camera (particles filling the view)
+            post_cam(s, t)
         frames_meta.append({"k": k, "anchors": S.project_points(anchor_points())})
         out = os.path.join(a["outdir"], f"f_{k:05d}.png")
         if not os.path.exists(out):

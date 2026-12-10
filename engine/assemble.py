@@ -16,7 +16,9 @@ class Timeline:
         self.meta = {}
         for s in timing:
             self.meta[s["id"]] = json.load(open(os.path.join(frames_root, s["id"], "meta.json")))
-        self.shots = {s["id"]: s for s in cfg["shots"]}
+        self.shots = {s["id"]: dict(s) for s in cfg["shots"]}
+        for s in timing:                                   # panels animate over the shot: give them its length
+            self.shots[s["id"]]["_seconds"] = s["seconds"]
         m0 = next(iter(self.meta.values()))
         self.W, self.H = m0["width"], m0["height"]
         self._cache = (None, None)
