@@ -53,7 +53,8 @@ def caption_chunks(lines, max_words=3):
     for ln in lines:
         groups = []
         # split at punctuation first so a caption never straddles a clause ("back," | "and the pull")
-        clauses = [c.split() for c in re.findall(r"[^,;:.!?\u2014]+[,;:.!?\u2014]*", ln["text"]) if c.strip()]
+        # (a comma or point inside a number - "3,800", "4.5" - is not a clause break)
+        clauses = [c.split() for c in re.findall(r"(?:[^,;:.!?\u2014]|(?<=\d)[,.](?=\d))+[,;:.!?\u2014]*", ln["text"]) if c.strip()]
         merged = []
         for words in clauses:                            # one-word clauses ("Fan," "squeeze,") flash too fast: pair them
             if merged and len(merged[-1]) == 1 and len(merged[-1]) + len(words) <= max_words:
