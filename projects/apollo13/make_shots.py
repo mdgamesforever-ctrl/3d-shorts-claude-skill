@@ -201,7 +201,7 @@ shot("L31", [31], tank(cut="half", lox=0.03, fill=1.0, heat=[[0, 400], [1, 1000]
      cards=[card("80 °F", "INSIDE THE TANK", 0.1, count=[80, 1000, 0.2, 3.4], fmt="{:,} °F")])
 shot("L32a", [32], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=1000), orb((0.3, -0.1, -0.15), 2.4, -30, 6, 36, az1=-20),
      frac=[0, 0.4])
-shot("L32b", [32], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=[[0, 70], [0.25, 1000]]), cam([0.72, -0.72, 0.0], [0.72, -0.35, -0.05], [0.72, -0.62, -0.02], lens=50),
+shot("L32b", [32], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=[[0, 70], [0.25, 1000]]), cam([0.62, -1.15, 0.08], [0.72, -0.35, -0.05], [0.66, -1.0, 0.05], lens=46),
      frac=[0.4, 1], labels=[lab("temperature recorder", 0.4, anchor="gauge")],
      cards=[card("80 °F", "INSIDE THE TANK", 0.1, "tr", count=[80, 1000, 0.6, 3.0], fmt="{:,} °F")])
 shot("L33a", [33], tank(cut="half", lox=0.03, heat=900, burn=[[0, 0.3], [1, 0.75]]), cam([0.12, -0.17, 0.27], [0.07, -0.02, 0.24], [0.1, -0.15, 0.26], lens=50),
@@ -329,7 +329,7 @@ shot("L68", [68], tank(cut="half", lox=0.0, burn=1.0, fill=1.0, env="void"), orb
 shot("L69a", [69], shelf(lift=0.05, drop=0.25), cam([1.0, -3.3, 5.3], [0.0, -1.45, 5.05], lens=38, shake=SHAKE(0.25 * 1.66, 0.006)), frac=[0, 0.2])
 shot("L69b", [69], tank(cut="half", fill=1.0), cam([0.1, -0.19, 0.26], list(FILL), lens=52), frac=[0.2, 0.4], labels=[lab("a loose tube", 0.15, part="fill_tube")])
 shot("L69c", [69], sw(volts=28, snap=None), cam([0.025, -0.04, 0.03], [0.0, 0.0, 0.009], lens=55), frac=[0.4, 0.6])
-shot("L69d", [69], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=1000), cam([0.72, -0.7, 0.0], [0.72, -0.35, -0.05], lens=50), frac=[0.6, 0.8])
+shot("L69d", [69], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=1000), cam([0.6, -1.1, 0.1], [0.72, -0.35, -0.05], lens=46), frac=[0.6, 0.8])
 shot("L69e", [69], tank(cut="half", lox=0.1, heat=950, burn=0.6), cam([0.22, -0.3, 0.0], list(HEATER), lens=44), frac=[0.8, 1])
 shot("L70", [70], space(panel="off", vent=1.0, earth_at=[100, -8, 2.4]), orb((0.5, 0, 0), 20, -20, 6, 30, d1=26, az1=-26))
 shot("L71", [71], tank(cut="half", pair=True, lox=0.0, lox1=0.0, burn=1.0, fill=1.0), orb(PAIR_C, 3.0, 26, 18, 32, az1=14),
@@ -343,6 +343,29 @@ shot("L74a", [74], co2(show=["adapter"]), orb((0.05, 0, 0.18), 1.0, 40, 18, 40, 
 shot("L74b", [74], shelf(lift=0.05, drop=0.45), cam([1.4, -3.9, 5.5], [0.0, -1.4, 5.05], lens=36, shake=SHAKE(0.45 * 3.0, 0.006)), frac=[0.5, 1])
 # the last shot glides INTO the flash-forward's first pose: same set, same Earth, panel still on, so the video loops
 shot("L75", [75], space(earth_at=EARTH_FAR), cam([2.2, -11.6, 2.9], LOOP_LOOK, LOOP_POS, LOOP_LOOK, lens=30))
+
+# ---- close-ups inside the tank: keep enough of the surroundings in frame to read what the part is
+def _widen(c, dmin, k):
+    import math as _m
+    for pk, lk in (("pos", "look"), ("pos_to", "look_to")):
+        if pk not in c:
+            continue
+        lo = c.get(lk) or c["look"]
+        v = [c[pk][i] - lo[i] for i in range(3)]
+        d = _m.sqrt(sum(x * x for x in v))
+        if d < dmin:
+            f = max(dmin, d * k) / d
+            c[pk] = [round(lo[i] + v[i] * f, 4) for i in range(3)]
+    c["lens"] = min(c.get("lens", 38), 46)
+    if "lens_to" in c:
+        c["lens_to"] = min(c["lens_to"], 46)
+
+
+for _s in S:
+    st = _s["hero_args"]["set"]
+    if st == "tank":
+        _widen(_s["camera"], 0.5, 1.9)
+
 
 # ================================================================ sound (real, subtle; nothing outside the hull in vacuum)
 events = []
