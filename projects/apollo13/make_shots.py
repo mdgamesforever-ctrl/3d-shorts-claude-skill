@@ -214,7 +214,7 @@ shot("L34", [34], tank(cut="half", lox=[[0, 0.05], [1, 0.85]], fill=1.0, burn=1.
 # ================================================================ CH5 FIFTY-FIVE HOURS
 shot("L35a", [35], space(earth_at=[120, -18, 14.0]), orb((2.0, 0, 0), 26, -48, 4, 32, az1=-40, d1=24), frac=[0, 0.5],
      cards=[card("APRIL 11, 1970", "", 0.2)])
-shot("L35b", [35], space(earth_at=[40, 8, 30.0], moon_at=[200, -6, 3.0]), orb((2.0, 0, 0), 18, 120, -8, 32, az1=132), frac=[0.5, 1])
+shot("L35b", [35], space(earth_at=[40, 8, 30.0], moon_at=[200, -6, 3.0]), orb((2.0, 0, 0), 20, 62, 14, 32, az1=72), frac=[0.5, 1])
 shot("L36", [36], space(roll=3.0, moon_at=[60, 4, 3.4], earth_at=[220, -6, 3.0]), orb((2.0, 0, 0), 20, 25, 10, 32, az1=30))
 shot("L37a", [37], space(earth_at=[96, -7, 2.6]), orb((-2.3, 0, 0), 12, -40, 12, 34, az1=-30, d1=10.5), frac=[0, 0.42],
      cards=[card("55 H 54 MIN", "AFTER LAUNCH", 0.3)])
@@ -312,9 +312,9 @@ shot("L63a", [63], cabin(panel="cm", lights=[[0.15, 0.0], [0.9, 1.0]], condense=
                          gauges={"bus_volts": [[0.2, 0], [0.7, 27]]}), cam([0.0, -1.0, 0.46], [0.0, 0, 0.38], [0.0, -0.9, 0.45], lens=34), frac=[0, 0.5])
 shot("L63b", [63], space(panel="off", earth_at=[95, -8, 16.0]), orb((1.0, 0, 0), 24, -20, 6, 30, az1=-10), frac=[0.5, 1],
      cards=[card("NEAR EARTH", "", 0.2)])
-shot("L64a", [64], space(panel="off", sep_sm=[[0.1, 0.0], [1.0, 9.0]], earth_at=[100, -18, 18.0]), cam([3.4, -1.6, 1.6], [-3.0, -0.6, 0.0], [3.6, -1.7, 1.7], lens=34),
+shot("L64a", [64], space(panel="off", sep_sm=[[0.1, 0.0], [1.0, 9.0]], earth_at=[0, -89, 1.0]), cam([3.4, -1.6, 1.6], [-3.0, -0.6, 0.0], [3.6, -1.7, 1.7], lens=34),
      frac=[0, 0.45])
-shot("L64b", [64], space(panel="off", sep_sm=[[0.0, 9.0], [1.0, 16.0]], earth_at=[100, -18, 18.0]), cam([2.0, -3.2, 1.0], [-11.0, -1.4, 0.0], [2.1, -3.0, 1.0], lens=44),
+shot("L64b", [64], space(panel="off", sep_sm=[[0.0, 9.0], [1.0, 16.0]], earth_at=[0, -89, 1.0]), cam([2.0, -3.2, 1.0], [-11.0, -1.4, 0.0], [2.1, -3.0, 1.0], lens=44),
      frac=[0.45, 1], labels=[lab("a whole side panel missing", 0.5, anchor="bay4")])
 shot("L65", [65], space(show=["cm", "lm"], sep_lm=[[0.1, 0.0], [1.0, 7.0]], earth_at=[80, -25, 26.0]), orb((3.5, 0, 0), 15, -58, 8, 30, az1=-48),
      labels=[lab("Aquarius", 0.4, part="lm")])
@@ -326,11 +326,11 @@ shot("L67", [67], sea(splash=0.25), cam([14, -32, 4.0], [0, 0, 2.5], [13, -30, 3
 
 # ================================================================ CH10 THE CHAIN
 shot("L68", [68], tank(cut="half", lox=0.0, burn=1.0, fill=1.0, env="void"), orb((0.03, 0, 0.0), 1.7, -40, 14, 38, az1=-24))
-shot("L69a", [69], shelf(lift=0.05, drop=0.25), cam([1.0, -3.3, 5.3], [0.0, -1.45, 5.05], lens=38, shake=SHAKE(0.25 * 1.66, 0.006)), frac=[0, 0.2])
-shot("L69b", [69], tank(cut="half", fill=1.0), cam([0.1, -0.19, 0.26], list(FILL), lens=52), frac=[0.2, 0.4], labels=[lab("a loose tube", 0.15, part="fill_tube")])
-shot("L69c", [69], sw(volts=28, snap=None), cam([0.025, -0.04, 0.03], [0.0, 0.0, 0.009], lens=55), frac=[0.4, 0.6])
-shot("L69d", [69], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=1000), cam([0.6, -1.1, 0.1], [0.72, -0.35, -0.05], lens=46), frac=[0.6, 0.8])
-shot("L69e", [69], tank(cut="half", lox=0.1, heat=950, burn=0.6), cam([0.22, -0.3, 0.0], list(HEATER), lens=44), frac=[0.8, 1])
+shot("L69a", [69], shelf(lift=0.05, drop=0.25), cam([1.0, -3.3, 5.3], [0.0, -1.45, 5.05], lens=38, shake=SHAKE(0.25 * 1.66, 0.006)), frac=[0, 0.17])
+shot("L69b", [69], tank(cut="half", fill=1.0), cam([0.1, -0.19, 0.26], list(FILL), lens=52), frac=[0.17, 0.32], labels=[lab("a loose tube", 0.15, part="fill_tube")])
+shot("L69c", [69], sw(volts=28, snap=None), cam([0.025, -0.04, 0.03], [0.0, 0.0, 0.009], lens=55), frac=[0.32, 0.55])
+shot("L69d", [69], tank(cut="none", gauge_at=[0.72, -0.35, -0.05], gauge_temp=1000), cam([0.6, -1.1, 0.1], [0.72, -0.35, -0.05], lens=46), frac=[0.55, 0.79])
+shot("L69e", [69], tank(cut="half", lox=0.1, heat=950, burn=0.6), cam([0.22, -0.3, 0.0], list(HEATER), lens=44), frac=[0.79, 1])
 shot("L70", [70], space(panel="off", vent=1.0, earth_at=[100, -8, 2.4]), orb((0.5, 0, 0), 20, -20, 6, 30, d1=26, az1=-26))
 shot("L71", [71], tank(cut="half", pair=True, lox=0.0, lox1=0.0, burn=1.0, fill=1.0), orb(PAIR_C, 3.0, 26, 18, 32, az1=14),
      cards=[card("APOLLO 13 REVIEW BOARD", "AN UNUSUAL COMBINATION OF MISTAKES", 0.2)])

@@ -40,7 +40,7 @@ def sweeps(cut):
 
 def mats():
     M = {}
-    M["inconel"] = L.metal("inconel", "#a39d94", 0.36, 0.06, 6.0)
+    M["inconel"] = L.metal("inconel", "#a39d94", 0.22, 0.06, 6.0)
     M["jacket"] = L.metal("jacket", "#bdb9b2", 0.34, 0.05, 3.0, brushed=(2.0, 2.0, 140.0), aniso=0.4)
     M["cut_metal"] = L.metal("cut_metal", "#d6d2cb", 0.16, 0.03, 30.0)
     M["mli"] = L.foil("mli", "#c9b98e", 0.22, 0.8, 30.0)
