@@ -47,8 +47,9 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def caption_chunks(lines, max_words=3):
-    """[(start, end, text)] - each narration line split into 2-3 word chunks timed by character share."""
+def caption_chunks(lines, max_words=3, max_chars=None):
+    """[(start, end, text)] - each narration line split into 2-3 word chunks timed by character share.  max_chars: more
+    chunks when one would be longer than that (so a caption never wraps onto a second line)."""
     out = []
     for ln in lines:
         groups = []
@@ -64,6 +65,18 @@ def caption_chunks(lines, max_words=3):
         for words in merged:
             n = len(words)
             k = -(-n // max_words)                      # fewest chunks, then spread the words evenly
+
+            def _split(k):
+                base, extra = divmod(n, k)
+                return [base + (1 if j < extra else 0) for j in range(k)]
+            while max_chars and k < n:
+                sz, i, too_long = _split(k), 0, False
+                for take in sz:
+                    too_long |= len(" ".join(words[i:i + take])) > max_chars
+                    i += take
+                if not too_long:
+                    break
+                k += 1
             base, extra = divmod(n, k)
             i = 0
             for j in range(k):
@@ -85,7 +98,8 @@ class Overlay:
         self.cfg, self.W, self.H = cfg, W, H
         self.land = W > H                       # landscape (long videos): lower-third captions, chapter cards, data panels
         self.s = (H if self.land else W) / 1080.0
-        self.chunks = caption_chunks(lines, int(cfg.get("caption_words", 7 if self.land else 3)))
+        self.chunks = caption_chunks(lines, int(cfg.get("caption_words", 7 if self.land else 3)),
+                                     cfg.get("caption_chars", 42 if self.land else None))
         self.title = cfg.get("title", "")
         self.cap_y = float(cfg.get("caption_y", 0.87 if self.land else CAPTION_Y))
         self.chapters = chapters or []
