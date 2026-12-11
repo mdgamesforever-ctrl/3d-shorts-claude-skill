@@ -280,7 +280,7 @@ def lox(name="lox"):
     nt.links.new(mx.outputs[0], ad.inputs[0])
     nt.links.new(em.outputs[0], ad.inputs[1])
     nt.links.new(ad.outputs[0], o.inputs[0])
-    _blend(m, dithered=True)
+    _blend(m)                     # blended, not dithered: no speckle at low sample counts
     return m
 
 

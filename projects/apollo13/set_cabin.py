@@ -376,7 +376,7 @@ def build(panel="cm", alarms=None, fans=None, lights=1.0, frost=0.0, condense=0.
         parts["droplets"] = [bob]
         free["droplets"] = "beads of condensation clinging to the panel"
     if water:                                              # a floating ball of drinking water, wobbling
-        wmat = L.glass("water_ball", tint="#d8ecff", alpha=0.12, rough=0.01)
+        wmat = L.glass("water_ball", tint="#cfe6ff", alpha=0.24, rough=0.01)
         ball = L.uv_sphere("water_ball", (0, 0, 0), 0.03, wmat, seg=48, rings=24)
         ball.location = (-0.05, PANEL_Y - 0.25, 0.42)
         valve = L.cyl("drink_valve", (-0.05, PANEL_Y - 0.0, 0.42 + 0.2), (-0.05, PANEL_Y - 0.12, 0.42 + 0.2), 0.008,

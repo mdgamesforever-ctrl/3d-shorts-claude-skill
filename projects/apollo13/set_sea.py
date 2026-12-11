@@ -154,6 +154,7 @@ def build(alt=None, splash=None, open_=None, chutes=True, sun=2.6, **_):
     rng = np.random.default_rng(4)
     ns = 900
     spm = L.simple("spray", "#f4f7f8", 0.0, 0.2, Alpha=0.85)
+    L._blend(spm)
     sob, sbase = L.particle_mesh("spray", ns, spm, 0.05, "tet")
     s_ang = rng.uniform(0, 2 * math.pi, ns)
     s_v = rng.uniform(2.0, 9.0, ns)

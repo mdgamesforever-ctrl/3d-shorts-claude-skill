@@ -615,6 +615,7 @@ def build(cut="half", lox=0.0, lox1=None, pair=False, stand=True, env="lab", tir
     # ---- boiling: vapour bubbles leave the hot ribbons and rise to the surface
     if bubbles:
         bm_ = L.simple("bubble", "#eaf5ff", 0.0, 0.05, Alpha=0.85)
+        L._blend(bm_)
         nb = 260
         bob, bbase = L.particle_mesh("bubbles", nb, bm_, 0.0026, "tet")
         rng = np.random.default_rng(7)
