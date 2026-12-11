@@ -305,13 +305,19 @@ def do_gapcheck(project, cfg, out, a):
     if not want and os.path.exists(sp) and open(sp).read() == sig:
         print("gapcheck: up to date (no floating parts)")
         return
-    cmd = [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender", "gapcheck.py"), "--",
+    cmd = [blender, "-b", "--factory-startup", "--python-exit-code", "3", "-P", os.path.join(HERE, "blender", "gapcheck.py"), "--",
            "--project", project, "--timing", a.timing_path, "--out", rep, "--cache", os.path.join(out, "gapcheck_cache.json")] \
         + (["--shots", ",".join(want)] if want else [])
+    if os.path.exists(rep):
+        os.remove(rep)                                 # a report left from an earlier run must not hide a crash in this one
     r = subprocess.run(cmd, capture_output=True, text=True)
     for ln in r.stdout.splitlines():
         if ln.startswith(("gapcheck", "clipcheck", "    frame")):
             print(ln)
+    if r.returncode == 3 or (r.returncode == 0 and not os.path.exists(rep)):     # the check itself crashed (a scene error)
+        print("\n".join(l for l in (r.stdout + r.stderr).splitlines()[-30:] if "EGL" not in l))
+        die("the gap check crashed while building or animating a shot (traceback above) - nothing was checked past it",
+            "fix the scene error, then run --gapcheck again")
     if r.returncode != 0:
         die("floating or clipping parts found (see above and out/<slug>/gapcheck.json) - every object must rest on or be "
             "attached to its support, and no object may pass through another",

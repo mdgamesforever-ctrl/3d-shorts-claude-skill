@@ -369,7 +369,7 @@ def tire(origin, M=None):
                 rim, axis="Y", n=96, center=origin)
     for o in (t, w):
         L.transform(o, Matrix.Translation(origin) @ Matrix.Rotation(math.radians(-38), 4, "Z") @ Matrix.Translation(-Vector(origin)))
-    return [t, w]
+    return [L.join([t, w], "tire")]                    # rubber tyre on its steel wheel: one mounted assembly
 
 
 def three_tanks(M):
@@ -679,8 +679,9 @@ def build(cut="half", lox=0.0, lox1=None, pair=False, stand=True, env="lab", tir
             tau = 0.06
             d1 = spd * tau * (1 - math.exp(-dt / tau))
             d0 = spd * tau * (1 - math.exp(-max(0.0, dt - 0.02) / tau))
-            head = pc + dirs * d1[:, None]
-            tail = pc + dirs * d0[:, None]
+            pcn = np.array(pc)
+            head = pcn + dirs * d1[:, None]
+            tail = pcn + dirs * d0[:, None]
             w = 0.0005 * max(0.0, 1 - dt / 0.5)
             L.set_streaks(sob, tail, head, w)
         anim.append(_spark)
