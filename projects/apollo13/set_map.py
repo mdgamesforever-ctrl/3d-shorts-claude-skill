@@ -78,6 +78,7 @@ def build(draw=1.0, marker=True, moon_spin=0.0, **_):
     def _env():
         L.env_space(sun=4.0, sun_dir=(0.3, -0.5, 0.8), fill=0.25, stars=0.3)
     return L.finish(parts, anchors, {"path": [tuple(p) for p in P[::10]]}, anim, after=[_env], free=free, floor_z=None,
+                    embed_ok={"marker": "the spacecraft dot rides on the drawn trajectory line (a diagram)"},
                     self_group={}, clip=(0.05, 500.0))
 
 
