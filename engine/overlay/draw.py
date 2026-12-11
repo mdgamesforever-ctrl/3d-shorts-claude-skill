@@ -47,6 +47,15 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
+_ABBR = r"(?<=\bSt)\.|(?<=\bMt)\.|(?<=\bDr)\.|(?<=\bMr)\.|(?<=\bMs)\.|(?<=\bJr)\.|(?<=\bvs)\.|(?<=\b[A-Z])\.(?=[A-Z]\.)|(?<=\b[A-Z]\.[A-Z])\.(?= [A-Z])"
+CLAUSE = r"(?:[^,;:.!?\u2014]|(?<=\d)[,.](?=\d)|" + _ABBR + r")+[,;:.!?\u2014]*"
+
+
+def glyphs(s):
+    """Barlow has no arrow glyph (it would draw as a box): "82 → 88" becomes "82–88", a trailing arrow is dropped."""
+    return s.replace(" → ", "\u2013").replace(" →", "").replace("→", "\u2013") if s else s
+
+
 def caption_chunks(lines, max_words=3, max_chars=None):
     """[(start, end, text)] - each narration line split into 2-3 word chunks timed by character share.  max_chars: more
     chunks when one would be longer than that (so a caption never wraps onto a second line)."""
@@ -55,7 +64,8 @@ def caption_chunks(lines, max_words=3, max_chars=None):
         groups = []
         # split at punctuation first so a caption never straddles a clause ("back," | "and the pull")
         # (a comma or point inside a number - "3,800", "4.5" - is not a clause break)
-        clauses = [c.split() for c in re.findall(r"(?:[^,;:.!?\u2014]|(?<=\d)[,.](?=\d))+[,;:.!?\u2014]*", ln["text"]) if c.strip()]
+        # nor is the point of an abbreviation ("St. John's", "U.S. Coast Guard", "Dr.")
+        clauses = [c.split() for c in re.findall(CLAUSE, ln["text"]) if c.strip()]
         merged = []
         for words in clauses:                            # one-word clauses ("Fan," "squeeze,") flash too fast: pair them
             if merged and len(merged[-1]) == 1 and len(merged[-1]) + len(words) <= max_words:

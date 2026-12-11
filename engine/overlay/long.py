@@ -16,7 +16,7 @@ fades), and every curve is labelled ILLUSTRATIVE where it is a schematic of a de
 """
 import math
 from PIL import Image, ImageDraw
-from overlay.draw import font, FONT_BOLD, FONT_SEMI, CORAL, INK, WHITE, MINT, wrap
+from overlay.draw import font, FONT_BOLD, FONT_SEMI, CORAL, INK, WHITE, MINT, wrap, glyphs
 
 PANEL_BG = (5, 17, 22)
 GRID = (60, 92, 100)
@@ -51,6 +51,7 @@ def chapter_card(ov, layer, t, hold=2.8):
 
 def _card(ov, layer, kicker, title, sub, big=False):
     s = ov.s
+    kicker, title, sub = glyphs(kicker), glyphs(title), glyphs(sub)
     d = ImageDraw.Draw(layer)
     x, y = int(ov.W * 0.055), int(ov.H * 0.085)
     fk = font(FONT_BOLD, int(30 * s))
@@ -84,7 +85,7 @@ def cards(ov, layer, shot, t, below=None):
         d = ImageDraw.Draw(layer)
         ft = font(FONT_BOLD, int(float(cd.get("px", 54)) * s))
         fs = font(FONT_SEMI, int(float(cd.get("sub_px", 34)) * s))
-        text, sub = cd["text"], cd.get("sub", "")
+        text, sub = glyphs(cd["text"]), glyphs(cd.get("sub", ""))
         if "count" in cd:                                     # {"count": [from, to, t0, t1], "fmt": "{:,} m"}
             a, b, c0, c1 = cd["count"]
             k = min(1.0, max(0.0, (t - c0) / max(1e-3, c1 - c0)))
@@ -159,11 +160,16 @@ def _axes(d, box, k, xl="DEPTH", yl="SQUEEZE", small=False):
         d.line((gx0, yy, gx1, yy), fill=GRID + (110,), width=max(1, int(1 * k)))
     d.line((gx0, gy1, gx1, gy1), fill=GREY + (255,), width=max(1, int(2 * k)))
     d.line((gx0, gy0, gx0, gy1), fill=GREY + (255,), width=max(1, int(2 * k)))
-    d.text((gx1 - d.textlength(xl + " →", font=fa), gy1 + int(4 * k)), xl + " →", font=fa, fill=GREY + (255,))
-    tmp = Image.new("RGBA", (int(d.textlength(yl + " →", font=fa)) + 4, fa.size + 8), (0, 0, 0, 0))
-    ImageDraw.Draw(tmp).text((0, 0), yl + " →", font=fa, fill=GREY + (255,))
-    tmp = tmp.rotate(90, expand=True)
-    d._image.alpha_composite(tmp, (int(x0), int(gy0)))
+    ah = max(3, int((5 if small else 8) * k))                # arrowheads drawn, not typed (Barlow has no arrow glyph)
+    d.polygon([(gx1 + ah, gy1), (gx1 - ah, gy1 - ah * 0.7), (gx1 - ah, gy1 + ah * 0.7)], fill=GREY + (255,))
+    d.polygon([(gx0, gy0 - ah), (gx0 - ah * 0.7, gy0 + ah), (gx0 + ah * 0.7, gy0 + ah)], fill=GREY + (255,))
+    if xl:
+        d.text((gx1 - d.textlength(xl, font=fa) - ah * 2, gy1 + int(4 * k)), xl, font=fa, fill=GREY + (255,))
+    if yl:
+        tmp = Image.new("RGBA", (int(d.textlength(yl, font=fa)) + 4, fa.size + 8), (0, 0, 0, 0))
+        ImageDraw.Draw(tmp).text((0, 0), yl, font=fa, fill=GREY + (255,))
+        tmp = tmp.rotate(90, expand=True)
+        d._image.alpha_composite(tmp, (int(x0), int(gy0 + ah * 2)))
     return gx0, gy0, gx1, gy1
 
 
