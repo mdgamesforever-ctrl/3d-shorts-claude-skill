@@ -49,6 +49,8 @@ These apply to long videos (landscape explainers of several minutes). Every Unse
 
 Settings that every long video uses (first made for `projects/apollo13`); they add to the LONG VIDEO RULES above.
 
+- Long videos: 7–10 minutes, set by the script, landscape 1920x1080, objects-only disaster documentaries shown from the inside, Charon calm serious voice.
+
 - Landscape 1920x1080 at 30 fps: `"format": "landscape"` in `shots.json`. The script sets the length; never pad it.
 - Chapters: each `[CHAPTER]` / `# [CHn TITLE]` line in the script is a marker and is never spoken. Each chapter gets a short on-screen title that snaps in over the action (no black title cards), and the same titles with their start times go into the description's chapter list (`out/<slug>/chapters.txt`, first chapter at 0:00).
 - Voice: Gemini, voice Charon, in a calm, serious documentary style (`voice_style.txt`, `"voice": {"name": "Charon", "kind": "long documentary video"}`). Use as few requests as possible: about one per 4 minutes of script (whole chapter groups via `# voice-group`), never one per line, and at least 25 s between requests. Takes are cached; never re-request a take that is already cached.
