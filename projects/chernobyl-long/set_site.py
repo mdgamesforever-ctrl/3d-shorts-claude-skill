@@ -271,6 +271,7 @@ def build(time="night", wreck=False, fire=0.0, smoke=0.0, heli=None, sacks=None,
     NSM = 150
     sm_seed = rng.uniform(0, 1, (NSM, 4))
     smoke_ob = L.sprite_mesh("plume", NSM, M["smoke"])
+    smoke_ob.visible_shadow = False                 # 150 see-through sprites in every shadow map cost minutes a frame
     parts["smoke"] = [smoke_ob]
     free["smoke"] = "smoke (gas)"
     # ---------------------------------------------------------------- helicopter and sacks
@@ -409,19 +410,19 @@ def build(time="night", wreck=False, fire=0.0, smoke=0.0, heli=None, sacks=None,
         L.hide_studio()
         if time == "night":
             L.world_grad("#0b1424", "#020305", horizon="#18222f", strength=1.0)
-            L.light("moon", "SUN", (0, 0, 100), (200, 300, 0), 0.35, "#9fb2d8", size=1.0)
+            L.light("moon", "SUN", (0, 0, 100), (200, 300, 0), 0.35, "#9fb2d8", size=0.4)
             if lights:
                 for i, (x, y) in enumerate(((-70, -70), (30, -75), (70, -20), (-150, -60), (90, 60))):
                     L.light(f"flood_{i}", "SPOT", (x, y, 24.0), (0.0, 0.0, 20.0), 4.0e5, "#ffc88a", size=1.0, spot_deg=70, blend=0.8)
         elif time == "dawn":
             L.world_grad("#6f86a6", "#2c2a2e", horizon="#d8a888", strength=0.9)
-            L.light("dawn_sun", "SUN", (0, 0, 100), (-300, 400, 0), 1.6, "#ffc69a", size=2.0)
+            L.light("dawn_sun", "SUN", (0, 0, 100), (-300, 400, 0), 1.6, "#ffc69a", size=0.6)
         else:
             L.world_grad("#7fa0c8", "#3c3f3e", horizon="#c9d4dc", strength=1.1)
-            L.light("sun", "SUN", (0, 0, 100), (-250, 300, 0), 4.0, "#fff4e6", size=1.0)
+            L.light("sun", "SUN", (0, 0, 100), (-250, 300, 0), 4.0, "#fff4e6", size=0.4)
         if wreck:
-            st["fire_light"] = L.light("fire_glow", "AREA", (0.0, -2.0, H_MAIN + 3.0), (0.0, -2.0, H_MAIN + 200.0), 0.0, "#ff6a24", size=14.0)
-            L.light("fire_low", "POINT", (0.0, -2.0, H_MAIN + 1.5), (0, 0, 0), 1.5e3 * float(T["fire"](0.5)), "#ff6020", size=4.0)
+            st["fire_light"] = L.light("fire_glow", "AREA", (0.0, -2.0, H_MAIN + 3.0), (0.0, -2.0, H_MAIN + 200.0), 0.0, "#ff6a24", size=14.0, shadow=False)
+            L.light("fire_low", "POINT", (0.0, -2.0, H_MAIN + 1.5), (0, 0, 0), 1.5e3 * float(T["fire"](0.5)), "#ff6020", size=1.0)
     free.update({})
     ground = ["ground"]
     embed.update({"ground": "ground and apron", "buildings": "buildings stand on the apron",
