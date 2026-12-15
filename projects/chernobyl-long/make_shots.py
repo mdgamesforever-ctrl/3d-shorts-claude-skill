@@ -254,16 +254,16 @@ shot("L44a", [44], panel(power=0.0625, rods_in=8, clock="01:23"), cam([-1.6, -3.
 shot("L44b", [44], panel(power=0.0625, rods_in=8, press=0.55), orb(AZ5, 0.3, 14, 32, 50, d1=0.26), frac=[0.45, 1],
      labels=[lab("AZ-5", 0.3, at=list(AZ5))])
 # the slow-motion cutaway (lines 45-48): one rod channel, the rod entering from the top, its tip pushing the water out
-shot("L45", [45], core(cut="half", power=0.08, bias=0.8, rod_d=[[0, 0.0], [1, 0.3]]), orb((1.0, 0, 7.5), 8, -18, 16, 32, az1=-8, tgt1=(1.0, 0, 7.0)),
+shot("L45", [45], core(cut="quarter", hall=False, power=0.08, bias=0.8, rod_d=[[0, 0.0], [1, 0.3]]), orb((0, 0, 7.5), 18, -20, 24, 30, az1=-8),
      cards=[rods("MOVING IN")])
 shot("L46", [46], panel(power=0.0625, rods_in=8, rod_d=[[0, 0.0], [1, 0.12]]), orb((-2.0, 2.0, 2.0), 1.4, 18, 0, 38, az1=8),
      cards=[card("18 SECONDS", "ALL THE WAY IN", 0.3)])
-shot("L47a", [47], core(cut="half", power=[[0, 0.08], [1, 0.1]], bias=1.0, rod_d=[[0, 0.3], [1, 0.75]]), orb((1.0, 0, 4.5), 7, 26, 6, 32, az1=16),
-     frac=[0, 0.5], labels=[lab("not boron", 0.2, at=[1.0, -0.05, 7.4])])
-shot("L47b", [47], core(cut="half", power=[[0, 0.1], [1, 0.14]], bias=1.0, rod_d=[[0, 0.75], [1, 1.0]]), orb((1.0, 0, 1.0), 4.0, -24, 4, 35, az1=-14),
-     frac=[0.5, 1], labels=[lab("the graphite tip", 0.2, at=[1.0, -0.05, 0.6])])
-shot("L48", [48], core(cut="half", power=[[0, 0.14], [1, 0.35]], bias=1.0, rod_d=[[0, 1.0], [1, 1.25]]), orb((1.0, 0, 0.2), 3.2, 16, -6, 35, az1=6),
-     labels=[lab("water", 0.2, at=[1.0, -0.05, 0.1])])
+shot("L47a", [47], core(cut="half", power=[[0, 0.08], [1, 0.1]], bias=1.0, rod_d=[[0, 0.3], [1, 0.75]]), orb((1.0, 0, 7.0), 13, 22, 14, 30, az1=12),
+     frac=[0, 0.5], labels=[lab("boron", 0.3, anchor="absorber")])
+shot("L47b", [47], chan(power=[[0, 0.1], [1, 0.14]], bias=1.0, rod_d=[[0, 0.75], [1, 1.0]]), orb((0.2, 0, 0.5), 2.2, -12, 6, 35, az1=-3),
+     frac=[0.5, 1], labels=[lab("the graphite tip", 0.3, at=[0.25, -0.02, 0.42])])
+shot("L48", [48], chan(power=[[0, 0.14], [1, 0.35]], bias=1.0, rod_d=[[0, 1.0], [1, 1.25]]), orb((0.15, 0, 0.1), 1.8, 16, -4, 35, az1=7),
+     labels=[lab("water", 0.3, at=[0.25, -0.02, -0.1])])
 shot("L49a", [49], chan(power=[[0, 0.3], [1, 0.6]], bias=1.0, rod_d=1.25), orb((0.1, 0, 0.6), 1.1, -30, 8, 36, az1=-20), frac=[0, 0.5])
 shot("L49b", [49], core(cut="half", power=[[0, 0.3], [1, 0.9]], bias=1.0, rod_d=1.25), orb((0, 0, 1.2), 16, 18, 2, 30, az1=8), frac=[0.5, 1])
 shot("L50", [50], core(cut="half", power=[[0, 0.9], [1, 2.2]], bias=1.0, rod_d=[[0, 1.25], [1, 1.5]], steam_low=[[0, 0.0], [1, 0.3]]),
