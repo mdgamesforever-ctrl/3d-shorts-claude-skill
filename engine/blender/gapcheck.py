@@ -343,6 +343,9 @@ def check_shot(cfg, project, shot, t0, seconds, tol, ctol, every=10, fps=30):
             edges = {pr for pr in base_edges if pr[0] in recs and pr[1] in recs
                      and not ((pr[0] in moved or pr[1] in moved) and not same_body(*pr) and not one_body(*pr, recs))}
             edges |= {pr for pr in pairs if near(recs[pr[0]], recs[pr[1]], tol)}
+            # a self_group part that changes (or appears) mid-shot is still one body, as on the first frame
+            edges |= {(names[i], names[j]) for i in range(len(names)) for j in range(i + 1, len(names))
+                      if (names[i] in moved or names[j] in moved) and one_body(names[i], names[j], recs)}
             if full:                                      # last frame: the full clipping check again
                 pairs = [(names[i], names[j]) for i in range(len(names)) for j in range(i + 1, len(names))
                          if not one_body(names[i], names[j], recs)]
