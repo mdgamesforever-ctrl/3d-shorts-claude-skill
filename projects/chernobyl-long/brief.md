@@ -62,13 +62,14 @@ for the arch. Wikipedia only where no strong source covered a detail (marked).
 | 64-67 | All RBMKs changed: faster rods, more rods kept in, fuel changed, rods redesigned | OK - insertion "reduced from 18 s to 12 s" (+ 2.5 s fast system); ORM "between 43 and 48 control rods"; "fuel with 2.4% 235U" with extra absorbers reduces the void coefficient; rods "which would not leave water columns towards the bottom" | INSAG-7 s.4; WNA RBMK |
 | 68 | Steel arch slid into place in 2016, built for 100 years | OK - slide 14-27 Nov 2016 (EBRD); "with a 100-year design lifetime was moved into place ... in 2016" | EBRD news Nov 2016; WNA main note l |
 
-## Open points (need the user's decision before the voice is recorded)
+## Decisions on the open points (user, Dec 15, 2026)
 
-1. Line 26 - "almost ten hours": the sources give about 9 hours (14:00 to 23:10).
-2. Line 54 - lid mass: WNA 1,000 t, INSAG-7 2,000 t.
-3. Line 55 - "almost on its edge": no strong source found for the final angle.
-4. Lines 57-58 - "The graphite catches fire. It burned for about ten days.": WNA says the graphite most likely did not burn; the
-   release lasted about 10 days.
+1. Line 26: "So it was pushed back about nine hours, into the night shift."
+2. Line 54: "a steel and concrete disk weighing more than a thousand tons" (true under both WNA and INSAG-7).
+3. Line 55: "It falls back, tilted steeply, ripping out every pipe that was attached to it." The picture may still show it
+   almost upright, as in the photographs.
+4. Lines 57-58: "Air rushes into the open core. The graphite glows red hot." / "For about ten days, radioactive smoke
+   poured out of it." Shown as red-hot glowing graphite and rising smoke, no big flames.
 
 ## Sources
 - IAEA INSAG-7, The Chernobyl Accident: Updating of INSAG-1 (Safety Series 75-INSAG-7, 1992): https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf
