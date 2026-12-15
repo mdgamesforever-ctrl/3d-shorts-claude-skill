@@ -118,21 +118,21 @@ shot("L01a", [1], panel(power=0.07, rods_in=8), cam([-1.0, -3.6, 1.8], [0.6, 1.9
 shot("L01b", [1], panel(power=0.07, rods_in=8), orb(AZ5, 0.42, -18, 40, 45, az1=-8, d1=0.36), frac=[0.5, 1],
      labels=[lab("one button", 0.3, at=list(AZ5))])
 shot("L02", [2], core(cut="half", **GLOW), orb(CORE, 30, -24, 10, 30, az1=-14, d1=28))
-shot("L03", [3], core(cut="quarter", **GLOW), orb((0, 0, 5.0), 26, 28, 30, 30, d1=17, el1=22))
+shot("L03", [3], core(cut="quarter", hall=False, **GLOW), orb((0, 0, 5.0), 30, -45, 30, 30, d1=20, el1=20, az1=-40))
 
 # ================================================================ CH1 THE MACHINE
 shot("L04a", [4], site(time="night", lights=True), orb((-30, 0, 45), 300, 30, 8, 32, az1=24, d1=280), frac=[0, 0.5],
      cards=[card("APRIL 1986", "SOVIET UKRAINE", 0.3)], labels=[lab("Reactor Number Four", 0.5, at=[0, -35, 60])])
-shot("L04b", [4], core(cut="none", **GLOW), orb((0, 0, 13.0), 20, -40, 28, 26, az1=-30), frac=[0.5, 1])
+shot("L04b", [4], core(cut="none", **GLOW), orb((0, 0, 13.0), 12, -40, 30, 24, az1=-30), frac=[0.5, 1])
 shot("L05a", [5], core(cut="half", **GLOW), orb(CORE, 26, -8, 6, 30, az1=6), frac=[0, 0.5],
      labels=[lab("graphite blocks", 0.3, at=[-3.5, -0.1, 4.0])])
 shot("L05b", [5], core(cut="half", **GLOW), orb((-4.0, 0, 3.0), 9, -38, 18, 32, az1=-28), frac=[0.5, 1],
      cards=[card("7 m TALL", "ALMOST 12 m WIDE", 0.2)])
-shot("L06a", [6], core(cut="quarter", **GLOW), orb((0, 0, 7.5), 12, 20, 62, 30, az1=36), frac=[0, 0.5],
+shot("L06a", [6], core(cut="half", **GLOW), orb((0, 0, 8.0), 12, -24, 32, 30, az1=-14), frac=[0, 0.5],
      cards=[card("1,600+", "METAL TUBES", 0.3)])
 shot("L06b", [6], chan(power=1.0, neutrons=False), orb((0.0, 0, 1.8), 1.3, -30, 8, 35, az1=-18), frac=[0.5, 1],
      labels=[lab("uranium fuel", 0.4, at=[0.03, -0.01, 1.6])])
-shot("L07a", [7], chan(power=0.6, neutrons=False), orb(FUEL, 0.32, -14, 6, 45, az1=-2), frac=[0, 0.5],
+shot("L07a", [7], chan(power=0.6, neutrons=False), orb((0.016, -0.005, 1.25), 0.16, -28, 8, 45, az1=-14), frac=[0, 0.5],
      labels=[lab("ceramic pellets", 0.3, at=[0.016, -0.005, 1.25])])
 shot("L07b", [7], chan(pellets=[[0.0, 0.0], [1.0, 1.0]]), orb((0.0, 0, 0.18), 0.55, 24, 24, 40, az1=14), frac=[0.5, 1])
 shot("L08a", [8], atoms(mode="fission"), orb((0.3, 0, 0.2), 10, -12, 10, 35, az1=-4), frac=[0, 0.5])
@@ -153,7 +153,7 @@ shot("L14a", [14], core(cut="half", power=1.4, steam=0.5), orb((2.0, 0, 3.0), 14
      cards=[card("POSITIVE VOID COEFFICIENT", "", 0.2)])
 shot("L14b", [14], chan(power=[[0, 0.15], [1, 0.4]], boil=[[0, 0.2], [1, 0.7]]), orb((0.1, 0, 1.6), 1.4, 30, 12, 35, az1=20), frac=[0.5, 1],
      labels=[lab("low power", 0.3, at=[0.0, -0.02, 2.2])])
-shot("L15a", [15], core(cut="quarter", **GLOW), orb((0, 0, 8.0), 20, -30, 34, 30, az1=-20), frac=[0, 0.5],
+shot("L15a", [15], core(cut="quarter", hall=False, **GLOW), orb((0, 0, 8.0), 20, -50, 34, 30, az1=-40), frac=[0, 0.5],
      cards=[card("211", "CONTROL RODS", 0.2)])
 shot("L15b", [15], chan(power=1.0, rod_d=[[0, 0], [1, 0.6]]), orb((0.25, 0, 6.4), 1.3, -20, 10, 35, az1=-10), frac=[0.5, 1],
      labels=[lab("boron carbide", 0.3, at=[0.25, -0.02, 6.6])])
@@ -166,7 +166,8 @@ shot("L18a", [18], chan(power=1.0), orb((0.25, 0, 3.4), 2.0, -26, 8, 35, az1=-16
 shot("L18b", [18], chan(power=1.0), orb((0.25, 0, 0.6), 1.0, 30, 6, 40, az1=20), frac=[0.33, 0.66],
      labels=[lab("water", 0.3, at=[0.25, -0.02, 0.6])])
 shot("L18c", [18], core(cut="half", power=[[0, 1.0], [1, 1.6]]), orb((1.0, 0, 3.0), 10, -40, 14, 32, az1=-30), frac=[0.66, 1])
-shot("L19", [19], chan(power=0.6, neutrons=False), orb(CTIP, 0.45, -10, 10, 40, d1=0.33))
+shot("L19", [19], chan(power=0.6, neutrons=False), orb((0.25, 0, 1.3), 1.0, 30, 2, 35, d1=0.8),
+     labels=[lab("this tip", 0.3, at=[0.25, -0.02, 1.35])])
 
 # ================================================================ CH2 THE TEST
 shot("L20", [20], panel(power=0.5, rods_in=30), cam([3.5, -3.0, 1.9], [-0.5, 2.0, 1.8], [3.0, -2.6, 1.85], lens=26))
@@ -215,7 +216,7 @@ shot("L34", [34], core(cut="half", rod_d=0.0, rods_in=[[0, 9], [0.33, 6], [0.66,
      orb((1.0, 0, 6.0), 14, -20, 22, 30, az1=-10))
 shot("L35a", [35], panel(power=0.03, rods_in=[[0.1, 30], [0.9, 8]]), orb((-2.0, 2.0, 2.0), 2.6, -14, 2, 35, az1=-4), frac=[0, 0.5],
      cards=[rods("AT LEAST 15")])
-shot("L35b", [35], core(cut="quarter", rod_d=0.0, rods_in=1, rod_d_in=6.0, power=0.05), orb((0, 0, 8.0), 18, 34, 36, 30, az1=24),
+shot("L35b", [35], core(cut="quarter", hall=False, rod_d=0.0, rods_in=1, rod_d_in=6.0, power=0.05), orb((0, 0, 8.0), 18, -34, 36, 30, az1=-48),
      frac=[0.5, 1], cards=[rods(15, 8, 0.1, 1.4, color="coral")])
 shot("L36a", [36], panel(power=[[0, 0.01], [1, 0.0625]], rods_in=8), orb((0.4, 2.0, 2.0), 1.7, -26, 0, 35, az1=-16), frac=[0, 0.34],
      cards=[power(30, 200, 0.1, 2.2), rods(8)])
@@ -232,8 +233,8 @@ shot("L37c", [37], chan(power=0.06, rod_d=0.0), orb((0.25, 0, 0.5), 0.8, 24, 4, 
 shot("L37d", [37], core(cut="half", rod_d=0.0, power=0.06), orb((1.0, 0, 1.0), 7, -30, -4, 32, az1=-22), frac=[0.75, 1])
 shot("L38a", [38], plant(view="pumps"), orb((0, 0, 3.0), 26, 24, 16, 28, az1=16), frac=[0, 0.5],
      labels=[lab("all eight main pumps", 0.3, at=[0.0, -1.3, 7.0])])
-shot("L38b", [38], plant(view="pumps", inlet=True), orb((-4.0, 3.3, 1.9), 3.2, -20, 10, 35, az1=-10), frac=[0.5, 1],
-     labels=[lab("just below boiling", 0.3, at=[-4.0, 3.3, 2.4])])
+shot("L38b", [38], plant(view="pumps", inlet=True), cam([-8.0, 1.3, 2.3], [-7.0, 4.0, 1.4], [-7.6, 1.6, 2.2], [-6.6, 4.0, 1.4], lens=30), frac=[0.5, 1],
+     labels=[lab("just below boiling", 0.3, at=[-6.0, 4.0, 1.6])])
 
 # ================================================================ CH4 THE TEST STARTS
 shot("L39", [39], panel(power=0.0625, rods_in=8, clock="01:23"), orb((3.6, 2.0, 2.9), 1.2, -16, -4, 38, d1=1.0),
@@ -245,7 +246,7 @@ shot("L40b", [40], plant(view="pumps", slow=[[0, 0.0], [1, 0.35]]), orb((8.0, 0,
 shot("L41", [41], chan(power=[[0, 0.06], [1, 0.09]], bias=0.8, boil=[[0, 0.1], [1, 0.7]], flow=[[0, 1.0], [1, 0.6]], neutrons=False),
      orb((0.0, 0, 1.0), 1.3, -24, 6, 35, az1=-12, tgt1=(0.0, 0, 1.5)))
 shot("L42", [42], core(cut="half", power=[[0, 0.07], [1, 0.12]], bias=0.8, steam=[[0, 0.1], [1, 0.4]]), orb((0, 0, 2.0), 15, 30, 6, 30, az1=20))
-shot("L43", [43], core(cut="quarter", rod_d=0.0, power=[[0, 0.1], [1, 0.14]], bias=0.8, steam=0.4), orb((0, 0, 6.0), 22, -30, 28, 28, az1=-38))
+shot("L43", [43], core(cut="quarter", hall=False, rod_d=0.0, power=[[0, 0.1], [1, 0.14]], bias=0.8, steam=0.4), orb((0, 0, 6.0), 22, -55, 28, 28, az1=-40))
 
 # ================================================================ CH5 THE BUTTON
 shot("L44a", [44], panel(power=0.0625, rods_in=8, clock="01:23"), cam([-1.6, -3.4, 1.7], [0.8, 1.2, 1.2], [-1.2, -3.0, 1.65], lens=26), frac=[0, 0.45],
@@ -253,25 +254,25 @@ shot("L44a", [44], panel(power=0.0625, rods_in=8, clock="01:23"), cam([-1.6, -3.
 shot("L44b", [44], panel(power=0.0625, rods_in=8, press=0.55), orb(AZ5, 0.3, 14, 32, 50, d1=0.26), frac=[0.45, 1],
      labels=[lab("AZ-5", 0.3, at=list(AZ5))])
 # the slow-motion cutaway (lines 45-48): one rod channel, the rod entering from the top, its tip pushing the water out
-shot("L45", [45], chan(power=0.07, bias=0.8, rod_d=[[0, 0.0], [1, 0.3]], neutrons=True), orb((0.25, 0, 5.5), 2.4, -16, 14, 32, az1=-8, tgt1=(0.25, 0, 4.8)),
+shot("L45", [45], core(cut="half", power=0.08, bias=0.8, rod_d=[[0, 0.0], [1, 0.3]]), orb((1.0, 0, 7.5), 8, -18, 16, 32, az1=-8, tgt1=(1.0, 0, 7.0)),
      cards=[rods("MOVING IN")])
 shot("L46", [46], panel(power=0.0625, rods_in=8, rod_d=[[0, 0.0], [1, 0.12]]), orb((-2.0, 2.0, 2.0), 1.4, 18, 0, 38, az1=8),
      cards=[card("18 SECONDS", "ALL THE WAY IN", 0.3)])
-shot("L47a", [47], chan(power=[[0, 0.07], [1, 0.1]], bias=1.0, rod_d=[[0, 0.3], [1, 0.75]]), orb((0.25, 0, 1.8), 1.2, 26, 8, 35, az1=16), frac=[0, 0.5],
-     labels=[lab("not boron", 0.2, at=[0.25, -0.02, 5.6])])
-shot("L47b", [47], chan(power=[[0, 0.1], [1, 0.14]], bias=1.0, rod_d=[[0, 0.75], [1, 1.0]]), orb((0.25, 0, 0.8), 0.9, -24, 4, 38, az1=-14), frac=[0.5, 1],
-     labels=[lab("the graphite tip", 0.2, at=[0.25, -0.02, 0.6])])
-shot("L48", [48], chan(power=[[0, 0.14], [1, 0.3]], bias=1.0, rod_d=[[0, 1.0], [1, 1.25]]), orb((0.25, 0, 0.1), 0.8, 14, -4, 40, az1=4),
-     labels=[lab("water", 0.2, at=[0.25, -0.02, -0.2])])
+shot("L47a", [47], core(cut="half", power=[[0, 0.08], [1, 0.1]], bias=1.0, rod_d=[[0, 0.3], [1, 0.75]]), orb((1.0, 0, 4.5), 7, 26, 6, 32, az1=16),
+     frac=[0, 0.5], labels=[lab("not boron", 0.2, at=[1.0, -0.05, 7.4])])
+shot("L47b", [47], core(cut="half", power=[[0, 0.1], [1, 0.14]], bias=1.0, rod_d=[[0, 0.75], [1, 1.0]]), orb((1.0, 0, 1.0), 4.0, -24, 4, 35, az1=-14),
+     frac=[0.5, 1], labels=[lab("the graphite tip", 0.2, at=[1.0, -0.05, 0.6])])
+shot("L48", [48], core(cut="half", power=[[0, 0.14], [1, 0.35]], bias=1.0, rod_d=[[0, 1.0], [1, 1.25]]), orb((1.0, 0, 0.2), 3.2, 16, -6, 35, az1=6),
+     labels=[lab("water", 0.2, at=[1.0, -0.05, 0.1])])
 shot("L49a", [49], chan(power=[[0, 0.3], [1, 0.6]], bias=1.0, rod_d=1.25), orb((0.1, 0, 0.6), 1.1, -30, 8, 36, az1=-20), frac=[0, 0.5])
 shot("L49b", [49], core(cut="half", power=[[0, 0.3], [1, 0.9]], bias=1.0, rod_d=1.25), orb((0, 0, 1.2), 16, 18, 2, 30, az1=8), frac=[0.5, 1])
 shot("L50", [50], core(cut="half", power=[[0, 0.9], [1, 2.2]], bias=1.0, rod_d=[[0, 1.25], [1, 1.5]], steam_low=[[0, 0.0], [1, 0.3]]),
      orb((1.0, 0, 3.0), 11, -18, 6, 32, az1=-28), labels=[lab("accelerator", 0.4, at=[1.0, -0.05, 0.8])])
 shot("L51a", [51], panel(power=0.0625, rods_in=8, rod_d=0.1), orb(AZ5, 0.55, -30, 22, 42, az1=-20), frac=[0, 0.5])
 shot("L51b", [51], core(cut="half", power=1.2, bias=1.0, rod_d=1.4, steam_low=0.3), orb(CORE, 24, 30, 10, 30, az1=22), frac=[0.5, 1])
-shot("L52a", [52], panel(power=[[0, 0.07], [1, 0.17]], rods_in=8, rod_d=0.15, alarm=[[0.0, 0.0], [0.15, 1.0]]), orb((1.9, 2.0, 3.05), 1.8, -10, -6, 35, az1=0),
+shot("L52a", [52], panel(power=[[0, 0.0625], [1, 0.166]], rods_in=8, rod_d=0.15, alarm=[[0.0, 0.0], [0.15, 1.0]]), orb((1.9, 2.0, 3.05), 1.8, -10, -6, 35, az1=0),
      frac=[0, 0.5], cards=[card("01:23:43", "", 0.15), power(200, 530, 0.2, 1.8)])
-shot("L52b", [52], panel(power=[[0, 0.17], [1, 0.6]], rods_in=8, rod_d=0.2, alarm=1.0), orb((0.4, 2.0, 2.0), 1.4, 20, 2, 38, az1=10), frac=[0.5, 1],
+shot("L52b", [52], panel(power=[[0, 0.166], [1, 0.25]], rods_in=8, rod_d=0.2, alarm=1.0), orb((0.4, 2.0, 2.0), 1.4, 20, 2, 38, az1=10), frac=[0.5, 1],
      cards=[power(530)])
 shot("L53a", [53], chan(power=[[0, 1.0], [1, 3.0]], bias=1.0, rod_d=1.25, steam_low=[[0, 0.1], [0.6, 1.0]], boil=0.8), orb((0.1, 0, 0.6), 1.3, 26, 6, 36, az1=16),
      frac=[0, 0.5], cards=[power("OFF SCALE")])
@@ -301,7 +302,8 @@ shot("L59", [59], core(cut="none", wreck=True, fire=[[0, 0.3], [1, 1.0]], smoke=
 shot("L60", [60], site(time="night", wreck=True, fire=1.0, smoke=1.0), orb((20, 0, 120), 420, -20, 6, 30, az1=-14),
      cards=[card("ABOUT 10 DAYS", "", 0.2)])
 shot("L61a", [61], site(time="day", wreck=True, fire=0.6, smoke=0.4, heli=[[0, -60.0], [1, -30.0]], stack=True),
-     cam([60.0, -90.0, 215.0], [-40.0, -2.0, 200.0], [55.0, -84.0, 214.0], [-15.0, -2.0, 200.0], lens=32), frac=[0, 0.5])
+     cam([-10.0, -95.0, 235.0], [-45.0, -2.0, 160.0], [-5.0, -90.0, 232.0], [-30.0, -2.0, 155.0], lens=30), frac=[0, 0.5],
+     labels=[lab("Helicopters", 0.3, at=[-45.0, -2.0, 203.0])])
 shot("L61b", [61], site(time="day", wreck=True, fire=0.6, smoke=0.3, heli=[[0, -1.5], [1, 1.5]], sacks=-3.4, stack=True),
      cam([45.0, -70.0, 95.0], [0.0, -2.0, 60.0], [40.0, -66.0, 92.0], lens=30), frac=[0.5, 1], cards=[card("5,000 TONS", "SAND, CLAY, BORON, LEAD", 0.3)])
 shot("L62a", [62], map_(view="map", line=0.0), orb((-2.24, 6.4, 0), 5.5, -10, 55, 35, az1=-2), frac=[0, 0.4],
@@ -321,14 +323,14 @@ shot("L66b", [66], panel(power=[[0, 0.5], [0.7, 0.62], [1, 0.4]], rods_in=30, ro
 shot("L67", [67], panel(power=0.5, rods_in=30), cam([-3.2, -2.8, 1.5], [0.6, 1.5, 1.1], [-2.8, -2.4, 1.45], lens=28))
 
 # ================================================================ CH7 AFTER
-shot("L68a", [68], panel(power=0.0, rods_in=211), cam([2.6, -3.0, 1.6], [0.5, 1.5, 1.1], [2.5, -2.85, 1.6], lens=28), frac=[0, 0.5])
+shot("L68a", [68], panel(power=0.0, rods_in=211), cam([-3.4, -3.6, 1.7], [0.0, 1.6, 1.2], [-3.2, -3.35, 1.7], lens=28), frac=[0, 0.5])
 shot("L68b", [68], site(time="dawn", wreck=True, fire=0.15, smoke=0.25), orb((0, 0, 40), 380, 20, 4, 35, az1=17), frac=[0.5, 1])
 shot("L69a", [69], city(light="dawn"), cam([-20.0, -80.0, 25.0], [20.0, 100.0, 25.0], [-14.0, -74.0, 25.0], lens=28), frac=[0, 0.5],
      cards=[card("PRIPYAT", "ABOUT 49,000 PEOPLE", 0.3)])
 shot("L69b", [69], city(light="dawn"), orb((-10.0, 100.0, 13.0), 42, 30, 6, 32, az1=24), frac=[0.5, 1])
 shot("L70", [70], core(cut="half", **GLOW), orb(CORE, 26, -36, 16, 30, az1=-28))
 shot("L71", [71], core(cut="half", rod_d=[[0, 0.0], [0.7, 6.5]], rods_in=6, rod_d_in=6.5, power=[[0, 1.0], [1, 0.3]]), orb((1.0, 0, 4.0), 13, 24, 14, 32, az1=14),
-     cards=[card("18 s → 12 s", "", 0.3, "tr")])
+     cards=[card("12 SECONDS", "ALL THE WAY IN (WAS 18)", 0.3, "tr")])
 shot("L72", [72], chan(power=1.0, neutrons=False), orb(FUEL, 0.6, 30, 10, 40, az1=18),
      labels=[lab("the fuel", 0.3, at=[0.03, -0.01, 1.4])])
 shot("L73", [73], chan(power=[[0, 1.0], [1, 0.25]], rod_d=[[0, 0.0], [1, 3.0]]), orb((0.25, 0, 2.6), 2.2, -24, 8, 34, az1=-14),

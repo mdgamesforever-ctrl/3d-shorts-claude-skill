@@ -85,9 +85,9 @@ class Spinner:
         blur = sweep > 0.35
         R = lambda a: Matrix.Translation(self.pivot) @ Matrix.Rotation(a, 4, self.axis) @ Matrix.Translation(-self.pivot)
         self.solid.matrix_world = R(angle)
-        self.solid.hide_render = blur
+        self.solid.hide_render = bool(blur)
         for k, c in enumerate(self.copies):
-            c.hide_render = not blur
+            c.hide_render = bool(not blur)
             c.matrix_world = R(angle - min(sweep, 2 * math.pi) * k / self.K)
 
 
@@ -181,7 +181,7 @@ def _pumps(M, T, inlet=False, **_):
         win = L.lathe("suction_cut", [(0.72, -16.0), (0.8, -16.0), (0.8, 16.0), (0.72, 16.0), (0.72, -16.0)], [M["pipe"], M["steel_cut"]],
                       axis="X", a0=-90.0, a1=90.0, n=64, cap=True, center=(0, 4.0, 1.4))
         back = L.lathe("suction_back", [(0.72, -16.0), (0.8, -16.0), (0.8, 16.0), (0.72, 16.0), (0.72, -16.0)], [M["pipe"], M["steel_cut"]],
-                       axis="X", a0=90.0, a1=270.0, n=64, cap=True, center=(0, 4.0, 1.4))
+                       axis="X", a0=-90.0, a1=90.0, n=64, cap=True, center=(0, 4.0, 1.4))
         win.hide_render = True
         wt = L.lathe("inlet_water", [(0.0, -16.0), (0.715, -16.0), (0.715, 16.0), (0.0, 16.0), (0.0, -16.0)], [M["water"], M["water"]],
                      axis="X", a0=-90.0, a1=90.0, n=48, cap=True, center=(0, 4.0, 1.4))
@@ -387,7 +387,8 @@ def _diesel(M, T, **_):
         gen = L.cyl(f"dgen_{q}", (x + 2.5, 0, 1.6), (x + 4.4, 0, 1.6), 1.25, M["gen"], n=48)
         gfeet = L.box(f"dgen_feet_{q}", (x + 3.45, 0, 0.55), (1.9, 2.0, 0.3), M["dark"])
         fly = L.cyl(f"flywheel_{q}", (x + 1.9, 0, 1.6), (x + 2.3, 0, 1.6), 1.15, M["steel"], n=64)
-        parts[f"diesel{q}"] = [L.join([blk, base] + heads + [rock, turbo, gfeet], f"diesel_{q}"), exh, gen]
+        crank = L.cyl(f"crank_{q}", (x + 1.75, 0, 1.6), (x + 2.55, 0, 1.6), 0.18, M["steel"], n=24)     # carries the flywheel
+        parts[f"diesel{q}"] = [L.join([blk, base] + heads + [rock, turbo, gfeet, crank], f"diesel_{q}"), exh, gen]
         parts[f"flywheel{q}"] = [fly]
         st = L.box(f"fstripe_{q}", (x + 2.1, -0.0, 2.5), (0.42, 0.3, 0.45), M["stripe"])
         spn = Spinner(f"fspin_{q}", (x + 2.1, 0, 1.6), (1, 0, 0), st, M)

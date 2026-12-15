@@ -53,10 +53,10 @@ def _map(M, line=0.0, **_):
         u = L.clamp01(lt(s))
         n = int(math.floor(u * N + 1e-6))
         for k, sg in enumerate(segs):
-            sg.hide_render = k >= n
+            sg.hide_render = bool(k >= n)
         p = pts[min(N, n)]
         head.location = p - a
-        head.hide_render = u <= 0.0 or u >= 1.0
+        head.hide_render = bool(u <= 0.0 or u >= 1.0)
     anim.append(_ln)
 
     def _env():
@@ -64,7 +64,8 @@ def _map(M, line=0.0, **_):
         L.world_grad("#1a2230", "#07090c", strength=0.5)
         L.light("map_key", "AREA", (-4, -10, 12), (0, 0, 0), 3500, "#f4f0e6", size=10.0)
         L.light("map_fill", "AREA", (8, 6, 8), (0, 0, 0), 600, "#cfe0ff", size=8.0)
-    embed.update({"map": "map printed on its board", "pins": "pins stuck into the board"})
+    embed.update({"map": "map printed on its board", "pins": "pins stuck into the board",
+                  "trace_head": "the glowing tip of the line being drawn sits on the line"})
     return parts, anchors, anim, free, embed, ["map"], _env
 
 
@@ -84,7 +85,7 @@ def _monitor(M, alarm=0.0, count=None, **_):
     dets = [L.box(f"det_{s}", (s * 0.455, 0.0, 1.05), (0.012, 0.46, 1.7), M["detector"]) for s in (-1, 1)]
     beam = L.box("beam", (0, 0, 2.18), (1.48, 0.6, 0.16), M["monitor"], bevel=0.02)
     disp_png = L.texture("rad_display", {"kind": "plate", "text": "ALARM", "size": [512, 160], "bg": [30, 8, 8], "fg": [255, 70, 50]})
-    disp = L.text_tex_plane("display", (0, -0.31, 2.18), 0.34, 0.1, disp_png, emit_strength=2.0, rough=0.2)
+    disp = L.text_tex_plane("display", (0, -0.3045, 2.18), 0.34, 0.1, disp_png, emit_strength=2.0, rough=0.2)
     disp_off = L.box("display_glass", (0, -0.3015, 2.18), (0.36, 0.004, 0.12), M["glass_dark"])
     beacon = L.cyl("beacon", (0.6, 0.0, 2.26), (0.6, 0.0, 2.42), 0.07, M["beacon"], n=20)
     bbase = L.cyl("beacon_base", (0.6, 0.0, 2.24), (0.6, 0.0, 2.27), 0.085, M["steel"], n=20)
@@ -99,8 +100,8 @@ def _monitor(M, alarm=0.0, count=None, **_):
         on = a > 0.5 and (t * 2.5) % 1.0 < 0.5
         bs = next(n for n in M["beacon"].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         bs.inputs["Emission Strength"].default_value = 40.0 if on else 0.0
-        disp.hide_render = not (a > 0.5)
-        disp_off.hide_render = a > 0.5
+        disp.hide_render = bool(not (a > 0.5))
+        disp_off.hide_render = bool(a > 0.5)
         if "bl" in st:
             st["bl"].data.energy = 8.0 if on else 0.0
     anim.append(_al)

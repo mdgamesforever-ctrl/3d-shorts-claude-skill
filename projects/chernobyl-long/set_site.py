@@ -49,7 +49,7 @@ def mats():
     M["hot"] = L.red_hot("site_hot_graphite", "#2a2a2c")
     M["lid"] = L.metal("site_lid", "#5d5850", 0.5, 0.08)
     M["steel"] = L.paint("shelter_steel", "#6d6a62", 0.6, 0.12, 0.05)
-    M["arch"] = L.metal("arch_skin", "#c9ccce", 0.28, 0.05, 0.02)
+    M["arch"] = L.metal("arch_skin", "#b9bcbd", 0.5, 0.08, 0.02)
     M["arch_truss"] = L.paint("arch_truss", "#9a9ea0", 0.5, 0.05, 0.05)
     M["rail"] = L.metal("arch_rail", "#6a6a66", 0.35, 0.06)
     M["heli"] = L.paint("heli_paint", "#4d5540", 0.55, 0.1, 0.3)
@@ -352,7 +352,7 @@ def build(time="night", wreck=False, fire=0.0, smoke=0.0, heli=None, sacks=None,
                 o.scale = (1.0, 1.0, max(0.001, hh * ui))
             nb = int(math.floor(L.clamp01((u - 0.9) / 0.1) * 14 + 1e-6))     # roof pipes laid one by one, west to east
             for k, b in enumerate(beams):
-                b.hide_render = k >= nb
+                b.hide_render = bool(k >= nb)
         anim.append(_sh)
     # ---------------------------------------------------------------- NSC arch on its rails
     if arch is not None:
@@ -384,7 +384,7 @@ def build(time="night", wreck=False, fire=0.0, smoke=0.0, heli=None, sacks=None,
         L.set_value(M["hot"], "temp", 450.0 + 420.0 * f)
         L.set_value(M["hot"], "flick", 0.6 * f)
         L.set_value(M["hot"], "t", t)
-        M["smoke"].node_tree.nodes["emit"].outputs[0].default_value = 0.22 * f
+        M["smoke"].node_tree.nodes["emit"].outputs[0].default_value = 0.07 * f
         if "fire_light" in st:
             st["fire_light"].data.energy = 2.5e4 * f
     anim.append(_anim)

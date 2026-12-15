@@ -179,7 +179,7 @@ def power(sp):
 
 def clock(sp):
     W = H = 512
-    im = Image.new("RGB", (W, H), (238, 236, 228))
+    im = Image.new("RGB", (W, H), tuple(sp.get("bg", (238, 236, 228))))
     d = ImageDraw.Draw(im)
     c = W / 2
     d.ellipse([0, 0, W, H], fill=(240, 238, 230), outline=(25, 25, 25), width=12)

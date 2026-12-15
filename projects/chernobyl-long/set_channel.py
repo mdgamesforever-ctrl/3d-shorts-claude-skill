@@ -40,7 +40,9 @@ def mats():
     M["pellet_cut"] = L.simple("ch_uo2_cut", "#2b221d", 0.1, 0.7)
     M["steel"] = L.metal("ch_steel", "#8c8e8c", 0.34, 0.05, 30.0)
     M["steel_cut"] = L.metal("ch_steel_cut", "#c4c3bd", 0.22, 0.03, 30.0)
-    M["b4c"] = L.simple("ch_b4c", "#1f2022", 0.2, 0.82)
+    M["b4c"] = L.simple("ch_b4c", "#2a2b2d", 0.1, 0.9)
+    M["disp_cut"] = L.graphite("ch_displacer_cut", joint=0.0, hexcol="#5a5a60")                # freshly machined graphite
+    M["alu"] = L.metal("ch_alu_clad", "#c7cacb", 0.3, 0.05, 60.0, brushed=(4.0, 4.0, 300.0))     # the displacer's aluminium shell
     M["water"] = L.water("ch_water", tint="#d4ecf6", deep="#2a6f9a", alpha=0.06, emit=0.0)
     M["rod_water"] = L.water("ch_rod_water", tint="#c4e4f6", deep="#2f7fc0", alpha=0.12, emit=0.07)
     M["glow"] = L.channel_glow("ch_glow", z0=0.0, h=7.0)
@@ -155,7 +157,7 @@ def build(power=1.0, bias=0.0, boil=0.0, rod_d=0.0, neutrons=True, xenon=0.0, pe
     rr = 0.0345
     ab = _half_cyl("absorber", rr, 0.0, ABS_LEN, [M["steel"], M["b4c"]], n=24, cx=RODX)
     lk = _half_cyl("telescope", 0.014, 0.0, LINK_LEN, [M["steel"], M["steel_cut"]], n=16, cx=RODX)
-    dp = _half_cyl("displacer", rr, 0.0, DISP_LEN, [M["graphite"], M["graphite_cut"]], n=24, cx=RODX)
+    dp = _half_cyl("displacer", rr, 0.0, DISP_LEN, [M["alu"], M["disp_cut"]], n=24, cx=RODX)    # graphite in an aluminium tube
     rw = _half_cyl("rod_water", TI - 0.0008, 0.0, 1.0, [M["rod_water"], M["rod_water"]], n=24, cx=RODX, cy=0.0006)
     parts["absorber"], parts["link"], parts["displacer"], parts["rod_water"] = [ab], [lk], [dp], [rw]
     # ---------------------------------------------------------------- bubbles (vapour leaving the hot cladding)
@@ -295,7 +297,7 @@ def _pellet_rig(M, fill):
                    a0=0.0, a1=180.0, n=24, cap=True, center=(0, 0, 0.0))
     clad_back = L.lathe("clad_back", [(0.0059, 0.0), (0.0068, 0.0), (0.0068, H), (0.0059, H), (0.0059, 0.0)], [M["clad"], M["zirc_cut"]],
                         a0=180.0, a1=360.0, n=24, cap=True, center=(0, 0, 0.0))
-    clad_back.hide_render = True                                         # the front half is cut away to show the stack
+    clad_back.hide_render = bool(True)                                         # the front half is cut away to show the stack
     endcap = L.cyl("end_plug", (0, 0, 0.0), (0, 0, 0.012), 0.0068, M["clad"], n=24)
     for o in (clad, endcap):
         o.location = (0, 0, 0.06)
@@ -322,7 +324,7 @@ def _pellet_rig(M, fill):
             if u <= 0:
                 p.location = (0.14 + (q % 4 - 1.5) * 0.017, (q // 4 % 2 - 0.5) * 0.02, 0.012)
                 p.rotation_euler = (math.pi / 2, 0, 0)
-                p.hide_render = q > N - 1
+                p.hide_render = bool(q > N - 1)
             else:
                 drop = 0.06 + H - (zr - 0.06)
                 tf = math.sqrt(2 * drop / g)

@@ -485,7 +485,7 @@ def build(cut="half", power=1.0, bias=0.0, steam=0.0, steam_low=0.0, rod_d=0.0, 
         ax = rng.normal(0, 1, (nb, 3))
         ax /= np.linalg.norm(ax, axis=1)[:, None]
         wv = rng.uniform(2.0, 9.0, nb)
-        hotsel = (rng.uniform(0, 1, nb) < 0.22) | (fate == 2)              # most thrown blocks are dark; some glow
+        hotsel = (rng.uniform(0, 1, nb) < 0.08) | ((fate == 2) & (rng.uniform(0, 1, nb) < 0.5))              # most thrown blocks are dark; some glow
         blk = L.boxes("thrown_graphite", bc, np.stack([np.full(nb, 2 * HB), np.full(nb, 2 * HB), np.array(bdim) - 0.004], 1),
                       [M["graphite"], M["hot"]], mat_index=hotsel.astype(int))
         bbase = (np.array([v.co[:] for v in blk.data.vertices]).reshape(nb, 8, 3) - bc[:, None, :])
@@ -736,7 +736,7 @@ def build(cut="half", power=1.0, bias=0.0, steam=0.0, steam_low=0.0, rod_d=0.0, 
     c_t0 = rs.uniform(T1, T1 + 2.2, NC)
     c_v = rs.uniform(12, 26, NC)
     sm_seed = rs.uniform(0, 1, (NSM, 4))
-    NF = 90
+    NF = 45
     frag_m = L.red_hot("fragments", "#3a2f28")
     frag = L.boxes("fuel_fragments", np.zeros((NF, 3)), np.stack([rs.uniform(0.06, 0.22, NF)] * 3, 1) * np.array([1.0, 0.8, 0.6]), frag_m)
     fbase = np.array([v.co[:] for v in frag.data.vertices]).reshape(NF, 8, 3)
@@ -770,13 +770,13 @@ def build(cut="half", power=1.0, bias=0.0, steam=0.0, steam_low=0.0, rod_d=0.0, 
             d["ab"].matrix_world = Matrix.Translation((0, 0, zd + DISP_LEN + LINK_LEN))
             wl = max(0.0, zd + 2.5)
             d["wt"].matrix_world = Matrix.Translation((0, 0, -2.5)) @ Matrix.Scale(max(1e-3, wl), 4, Vector((0, 0, 1)))
-            d["wt"].hide_render = wl < 1e-3
+            d["wt"].hide_render = bool(wl < 1e-3)
         for o in inner:                                                   # the tubes, fuel and rods are shattered
-            o.hide_render = tb >= T2
+            o.hide_render = bool(tb >= T2)
         if blue:
             blue.data.energy = 320.0 * min(pw, 8.0) * (1.0 - L.clamp01(tb / 1.2) if blasting else 1.0) * (tb < T2 or not blasting)
         fr = trk["fire"](s)
-        L.set_value(M["hot"], "temp", 20.0 + 930.0 * fr if not (blasting and 0 <= tb - T2 < 6) else max(20.0 + 930.0 * fr, 720.0))
+        L.set_value(M["hot"], "temp", 20.0 + 930.0 * fr if not (blasting and 0 <= tb - T2 < 6) else max(20.0 + 930.0 * fr, 640.0))
         L.set_value(M["hot"], "flick", 0.9 if (fr > 0 or blasting) else 0.0)
         L.set_value(M["hot"], "t", t)
         redl.data.energy = 3000.0 * fr
@@ -796,7 +796,7 @@ def build(cut="half", power=1.0, bias=0.0, steam=0.0, steam_low=0.0, rod_d=0.0, 
             V[~on] = np.array([0.0, 0.0, -500.0])
             frag.data.vertices.foreach_set("co", V.reshape(-1).astype(np.float32))
             frag.data.update()
-            L.set_value(frag_m, "temp", 1250.0)
+            L.set_value(frag_m, "temp", 900.0)
             L.set_value(frag_m, "flick", 0.6)
             L.set_value(frag_m, "t", t)
         else:

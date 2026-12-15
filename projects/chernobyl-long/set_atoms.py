@@ -250,7 +250,7 @@ def build(mode="fission", steam=0.0, xenon=0.0, burn=0.0, **_):
                 pos = st["mp"][i] + st["spread"][i] * frac
                 pos = pos + 0.03 * np.array([math.sin(t * 3 + i), math.cos(t * 2.3 + i * 1.7), math.sin(t * 2.7 + i * 0.7)])
                 o.location = tuple(pos)
-                o.hide_render = not present
+                o.hide_render = bool(not present)
             for i in range(len(st["lz"])):
                 if k >= NN:
                     break
@@ -268,7 +268,7 @@ def build(mode="fission", steam=0.0, xenon=0.0, burn=0.0, **_):
                         fl[f], fsc[f] = mpos, 1.0 - dt / 0.25
                         f += 1
                     if mode == "xenon" and burn_ > 0.5:
-                        st["mol"][j].hide_render = st["mol"][j].hide_render or dt > 0.1
+                        st["mol"][j].hide_render = bool(st["mol"][j].hide_render or dt > 0.1)
                     continue
                 p = np.array([x0, st["ly"][i], st["lz"][i]])
                 P_[k], T_[k], sc[k] = p, p - np.array([0.42, 0, 0]), 1.0

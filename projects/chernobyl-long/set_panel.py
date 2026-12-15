@@ -131,7 +131,7 @@ def build(power=0.0, rods_in=211, rod_d=0.0, press=None, alarm=0.0, clock="01:23
                                     mat_index=[1 if rng.random() < 0.2 else 0 for _ in lampc])]
     anchors["alarms"] = (1.9, WALL_Y - 0.05, 3.05)
     # clock
-    ck = L.text_tex_plane("clock_face", (3.6, WALL_Y - 0.012, 2.9), 0.5, 0.5, L.texture("clock", {"kind": "clock"}))
+    ck = L.text_tex_plane("clock_face", (3.6, WALL_Y - 0.012, 2.9), 0.5, 0.5, L.texture("clock", {"kind": "clock", "bg": [143, 163, 164]}))
     ckr = L.cyl("clock_rim", (3.6, WALL_Y - 0.004, 2.9), (3.6, WALL_Y - 0.03, 2.9), 0.27, M["black"], n=48, cap=False)
     hh, mm_ = [int(v) for v in clock.split(":")]
     h_hand = L.box("hour_hand", (0, 0, 0.06), (0.014, 0.004, 0.13), M["needle"])
@@ -205,7 +205,7 @@ def build(power=0.0, rods_in=211, rod_d=0.0, press=None, alarm=0.0, clock="01:23
         btn.matrix_world = Matrix.Translation(axis_n * dz) @ btn_M0
         lit = press_t is not None and tl >= press_t
         bsdf = next(n for n in M["button"].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-        bsdf.inputs["Emission Strength"].default_value = 1.6 if lit else 0.0
+        bsdf.inputs["Emission Strength"].default_value = 0.0      # the real button has no light
         # rod needles: angle 0 (up) = withdrawn .. 270 deg = fully in
         n_in = T["rods_in"](s)
         d = T["rod_d"](s)
