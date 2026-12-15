@@ -284,9 +284,22 @@ def _align(words, lines):
     """-> [(start, end, coverage)] per line: script tokens matched to transcript tokens in order (difflib)."""
     import difflib, re
 
+    nums = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve "
+                                            "thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+
     def norm(t):
         t = re.sub(r"(\d),(\d)", r"\1\2", t.lower()).replace("-", " ")
-        return re.findall(r"[a-z']+|\d+", t)
+        toks = [nums.get(w, w) for w in re.findall(r"[a-z']+|\d+", t)]
+        out, run = [], []                          # spelled letters "a z" -> "az" (Whisper writes "AZ5" for "A Z Five")
+        for w in toks + [""]:
+            if len(w) == 1 and w.isalpha():
+                run.append(w)
+                continue
+            out += ["".join(run)] if len(run) > 1 else run
+            run = []
+            if w:
+                out.append(w)
+        return out
     aw, ai = [], []
     for i, (_, _, w) in enumerate(words):
         for tok in norm(w):
@@ -316,6 +329,8 @@ def asr_line_times(take_path, a, lines):
     at its own words."""
     cache = take_path + ".asr.json"
     model = None
+    if os.path.exists(cache) and os.path.getmtime(cache) < os.path.getmtime(take_path):
+        os.remove(cache)                           # a re-recorded take with the same prompt (same name): stale words
     if os.path.exists(cache):
         words = json.load(open(cache))
     else:

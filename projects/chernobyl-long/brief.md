@@ -71,12 +71,24 @@ for the arch. Wikipedia only where no strong source covered a detail (marked).
 4. Lines 57-58: "Air rushes into the open core. The graphite glows red hot." / "For about ten days, radioactive smoke
    poured out of it." Shown as red-hot glowing graphite and rising smoke, no big flames.
 
+## Added lines (user, Dec 15, 2026, after the first read came out at 6:36) - all checked OK
+
+| Line | Fact | Result | Source |
+|---|---|---|---|
+| 7b | Uranium packed into thousands of small ceramic pellets in each tube | OK - "Pellets of slightly-enriched uranium oxide are enclosed in a zircaloy tube 3.65m long ... A set of 18 fuel rods ... Two of these end on end occupy each pressure tube"; pellets 11.5 mm x 15 mm (Wikipedia) -> about 36 x 3.4 m / 15 mm = ~8,000 pellets per tube | WNA RBMK; Wikipedia RBMK |
+| 26b | Emergency core cooling system switched off so it couldn't interfere | OK - "The emergency core cooling system (ECCS) was isolated (part of the test procedure) to prevent it from interrupting the test later"; 14:00 on 25 April | WNA seq.; INSAG-7 Table I-I |
+| 36b | All eight main pumps running, water just below boiling | OK - "all eight pumps were running ... the core inlet coolant was only slightly subcooled"; "a low level of subcooling of the coolant below the boiling temperature (3°C)" | INSAG-7 s.2.8, Annex I |
+| 58b | Helicopters dropped about 5,000 t of sand, clay, boron and lead | OK - "about 5000 t including about 40t of boron carbide, 2400 t of lead, 1800 t of sand and clay, and 800 t of dolomite. About 1800 helicopter flights" | WNA seq. |
+| 58c-e | Two days later, Forsmark (Sweden, >1,000 km away) radiation alarms; not theirs; that is how the world found out | OK - gate monitors alarmed on the morning of 28 April 1986; Swedish authority notified about 10:00; the source was traced to the USSR, and Moscow acknowledged the accident that evening after Swedish inquiries. Forsmark-Chernobyl about 1,240 km. Nuance: Polish scientists measured high levels on 27 April but raised no international alarm | SSM (Swedish Radiation Safety Authority) "Chernobyl - its impact on Sweden" (1986); Sveriges Radio "25 years after Chernobyl, how Sweden found out"; Kyiv Post; Wikipedia |
+| 67b | Within seven months sealed in a hurried concrete shell, not meant to last | OK - "A reinforced concrete casing was built around the ruined reactor building over the seven months following the accident ... designed for a lifetime of around 20 to 30 years, as well as being hastily constructed" | WNA main note l |
+
 ## Sources
 - IAEA INSAG-7, The Chernobyl Accident: Updating of INSAG-1 (Safety Series 75-INSAG-7, 1992): https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf
 - World Nuclear Association, Chernobyl Accident 1986: https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident
 - WNA, Chernobyl Accident Appendix 1: Sequence of Events: https://world-nuclear.org/information-library/appendices/chernobyl-accident-appendix-1-sequence-of-events
 - WNA, RBMK Reactors: https://world-nuclear.org/information-library/appendices/rbmk-reactors
 - EBRD, "Major step in unique engineering project as Chernobyl arch slides into place" (14 Nov 2016) and "Unique engineering feat concluded as Chernobyl arch has reached resting place" (29 Nov 2016): https://www.ebrd.com/home/news-and-events/news/2016/unique-engineering-feat-concluded-as-chernobyl-arch-has-reached-resting-place.html
+- Sveriges Radio, "25 years after Chernobyl, how Sweden found out": https://sverigesradio.se/artikel/25-years-after-chernobyl-how-sweden-found-out ; SSM, "Chernobyl - its impact on Sweden" (1986): https://www.stralsakerhetsmyndigheten.se/contentassets/66f4f029351d4baea989543f24414795/198612-chernobyl---its-impact-on-sweden
 - Wikipedia (secondary, only where marked): Chernobyl disaster; RBMK; Chernobyl New Safe Confinement.
 - NEA/OECD, Chernobyl: Assessment of Radiological and Health Impacts (2002) - requested, blocked by the site for this server.
 
