@@ -129,7 +129,8 @@ def do_voice(project, out, a, cfg):
     vc = cfg.get("voice", {})                         # long videos: {"kind": "...", "chapter_gap": 0.5, "group_gap": 0.3}
     sig = f"{a.voice}|{a.speaker}|{tail}|{lead}|{a.max_seconds}|{json.dumps(vc, sort_keys=True)}"
     same = os.path.exists(marker) and open(marker).read() == sig
-    if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt")):
+    if same and newer(os.path.join(vdir, "lines.json"), script, os.path.join(project, "voice_style.txt"),
+                      os.path.join(project, "say.json")):
         print("voice: up to date")
         return
     cmd = [venv_python(), os.path.join(HERE, "voice", "tts.py"), script, vdir, "--engine", a.voice, "--speaker", str(a.speaker),
