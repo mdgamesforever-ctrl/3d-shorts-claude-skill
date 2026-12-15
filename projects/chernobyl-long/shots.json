@@ -1,0 +1,7510 @@
+{
+ "title": "The Button That Blew Up Chernobyl",
+ "format": "landscape",
+ "max_length": 600,
+ "hero": {
+  "script": "hero.py"
+ },
+ "render": {
+  "eevee": {
+   "use_raytracing": false,
+   "shadow_ray_count": 1,
+   "shadow_step_count": 4,
+   "shadow_resolution_scale": 0.5
+  }
+ },
+ "keep_frames": true,
+ "caption_snap": true,
+ "title_card": false,
+ "title_card_long": {
+  "line": 3,
+  "kicker": "UNSEALED LAB",
+  "title": "The Button That Blew Up Chernobyl",
+  "sub": "Reactor No. 4, April 26, 1986",
+  "hold": 2.4
+ },
+ "voice": {
+  "name": "Charon",
+  "kind": "long documentary video",
+  "chapter_gap": 0.6,
+  "group_gap": 0.5,
+  "gap_max": 0.75
+ },
+ "sound": {
+  "cut_whoosh": false,
+  "reveal_fx": false,
+  "label_ticks": false,
+  "music": "doc",
+  "moods": {
+   "CH0": "hook",
+   "CH1": "design",
+   "CH2": "pressure",
+   "CH3": "dive80",
+   "CH4": "warning",
+   "CH5": "dive88",
+   "CH6": "after",
+   "CH7": "learned"
+  },
+  "mood_at": [],
+  "music_under_db": 16,
+  "lead": 0.0,
+  "tail": 0.35,
+  "end_fade": 0.25,
+  "fade_out": 0.0,
+  "events": [
+   {
+    "shot": "L00",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.71
+   },
+   {
+    "shot": "L01a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.345
+   },
+   {
+    "shot": "L01b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.345
+   },
+   {
+    "shot": "L02",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.64
+   },
+   {
+    "shot": "L03",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.26
+   },
+   {
+    "shot": "L04b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.04
+   },
+   {
+    "shot": "L05a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.03
+   },
+   {
+    "shot": "L05b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.03
+   },
+   {
+    "shot": "L06a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.625
+   },
+   {
+    "shot": "L06b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.625
+   },
+   {
+    "shot": "L07a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.385
+   },
+   {
+    "shot": "L07b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.385
+   },
+   {
+    "shot": "L10a",
+    "t": 0.0,
+    "kind": "drone",
+    "gain": -26,
+    "dur": 2.006
+   },
+   {
+    "shot": "L10b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 1.947
+   },
+   {
+    "shot": "L10c",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -30,
+    "dur": 1.947
+   },
+   {
+    "shot": "L13a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.63
+   },
+   {
+    "shot": "L13b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.63
+   },
+   {
+    "shot": "L14a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.28
+   },
+   {
+    "shot": "L14b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.28
+   },
+   {
+    "shot": "L15a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.06
+   },
+   {
+    "shot": "L15b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.06
+   },
+   {
+    "shot": "L16",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.65
+   },
+   {
+    "shot": "L17",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 4.925
+   },
+   {
+    "shot": "L18a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.685
+   },
+   {
+    "shot": "L18b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.685
+   },
+   {
+    "shot": "L18c",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.766
+   },
+   {
+    "shot": "L19",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.311
+   },
+   {
+    "shot": "L20",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.88
+   },
+   {
+    "shot": "L21a",
+    "t": 0.0,
+    "kind": "drone_down",
+    "gain": -26,
+    "dur": 2.534
+   },
+   {
+    "shot": "L21b",
+    "t": 0.38,
+    "kind": "engine",
+    "gain": -24,
+    "dur": 2.154
+   },
+   {
+    "shot": "L21c",
+    "t": 0.392,
+    "kind": "engine",
+    "gain": -24,
+    "dur": 2.22
+   },
+   {
+    "shot": "L22",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.77
+   },
+   {
+    "shot": "L23a",
+    "t": 0.0,
+    "kind": "spin_down",
+    "gain": -26,
+    "dur": 3.036
+   },
+   {
+    "shot": "L23b",
+    "t": 0.0,
+    "kind": "spin_down",
+    "gain": -26,
+    "dur": 3.036
+   },
+   {
+    "shot": "L23c",
+    "t": 0.0,
+    "kind": "drone",
+    "gain": -26,
+    "dur": 3.128
+   },
+   {
+    "shot": "L24",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.88
+   },
+   {
+    "shot": "L25b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -30,
+    "dur": 2.915
+   },
+   {
+    "shot": "L26",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 3.15
+   },
+   {
+    "shot": "L28",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 3.03
+   },
+   {
+    "shot": "L29",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.03
+   },
+   {
+    "shot": "L31b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.835
+   },
+   {
+    "shot": "L33",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.12
+   },
+   {
+    "shot": "L34",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 4.85
+   },
+   {
+    "shot": "L35a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.775
+   },
+   {
+    "shot": "L35b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.775
+   },
+   {
+    "shot": "L36a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.635
+   },
+   {
+    "shot": "L36b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.558
+   },
+   {
+    "shot": "L36c",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.557
+   },
+   {
+    "shot": "L37a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.545
+   },
+   {
+    "shot": "L37b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.545
+   },
+   {
+    "shot": "L37c",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.545
+   },
+   {
+    "shot": "L37d",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.545
+   },
+   {
+    "shot": "L38a",
+    "t": 0.0,
+    "kind": "drone",
+    "gain": -26,
+    "dur": 2.78
+   },
+   {
+    "shot": "L38b",
+    "t": 0.0,
+    "kind": "drone",
+    "gain": -26,
+    "dur": 2.78
+   },
+   {
+    "shot": "L39",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.83
+   },
+   {
+    "shot": "L40a",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -30,
+    "dur": 1.948
+   },
+   {
+    "shot": "L40b",
+    "t": 0.0,
+    "kind": "spin_down",
+    "gain": -26,
+    "dur": 1.891
+   },
+   {
+    "shot": "L40c",
+    "t": 0.0,
+    "kind": "drone_down",
+    "gain": -26,
+    "dur": 1.891
+   },
+   {
+    "shot": "L41",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 4.84
+   },
+   {
+    "shot": "L42",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.17
+   },
+   {
+    "shot": "L43",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.93
+   },
+   {
+    "shot": "L44a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.619
+   },
+   {
+    "shot": "L44b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 3.201
+   },
+   {
+    "shot": "L45",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.61
+   },
+   {
+    "shot": "L46",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 3.95
+   },
+   {
+    "shot": "L47a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.565
+   },
+   {
+    "shot": "L47b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.565
+   },
+   {
+    "shot": "L48",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.775
+   },
+   {
+    "shot": "L49a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.583
+   },
+   {
+    "shot": "L49b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.583
+   },
+   {
+    "shot": "L50",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.09
+   },
+   {
+    "shot": "L51a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 3.51
+   },
+   {
+    "shot": "L51b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.51
+   },
+   {
+    "shot": "L52a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.255
+   },
+   {
+    "shot": "L52b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.255
+   },
+   {
+    "shot": "L53a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.517
+   },
+   {
+    "shot": "L53b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.517
+   },
+   {
+    "shot": "L54a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.752
+   },
+   {
+    "shot": "L54b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.752
+   },
+   {
+    "shot": "L56a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.455
+   },
+   {
+    "shot": "L57b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -28,
+    "dur": 2.2
+   },
+   {
+    "shot": "L58b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.16
+   },
+   {
+    "shot": "L59",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -28,
+    "dur": 3.57
+   },
+   {
+    "shot": "L60",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.93
+   },
+   {
+    "shot": "L61a",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.835
+   },
+   {
+    "shot": "L61a",
+    "t": 0.0,
+    "kind": "rotor",
+    "gain": -24,
+    "dur": 2.835
+   },
+   {
+    "shot": "L61b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.835
+   },
+   {
+    "shot": "L61b",
+    "t": 0.0,
+    "kind": "rotor",
+    "gain": -24,
+    "dur": 2.835
+   },
+   {
+    "shot": "L65",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.88
+   },
+   {
+    "shot": "L66a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.22
+   },
+   {
+    "shot": "L66b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 3.22
+   },
+   {
+    "shot": "L67",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 4.59
+   },
+   {
+    "shot": "L68a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.79
+   },
+   {
+    "shot": "L68b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.79
+   },
+   {
+    "shot": "L68b",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -30,
+    "dur": 2.79
+   },
+   {
+    "shot": "L69a",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -28,
+    "dur": 3.375
+   },
+   {
+    "shot": "L69b",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -28,
+    "dur": 3.375
+   },
+   {
+    "shot": "L70",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 1.89
+   },
+   {
+    "shot": "L71",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 4.05
+   },
+   {
+    "shot": "L72",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 2.85
+   },
+   {
+    "shot": "L73",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.95
+   },
+   {
+    "shot": "L76",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -34,
+    "dur": 2.94
+   },
+   {
+    "shot": "L77",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -30,
+    "dur": 3.2
+   },
+   {
+    "shot": "L16",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -30,
+    "dur": 3.65
+   },
+   {
+    "shot": "L34",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -30,
+    "dur": 4.85
+   },
+   {
+    "shot": "L45",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -30,
+    "dur": 2.61
+   },
+   {
+    "shot": "L71",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -30,
+    "dur": 4.05
+   },
+   {
+    "shot": "L55b",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -30,
+    "dur": 1.207
+   },
+   {
+    "shot": "L40a",
+    "t": 0.877,
+    "kind": "clunk",
+    "gain": -16
+   },
+   {
+    "shot": "L27a",
+    "t": 2.42,
+    "kind": "clunk",
+    "gain": -20
+   },
+   {
+    "shot": "L44b",
+    "t": 1.761,
+    "kind": "click",
+    "gain": -14
+   },
+   {
+    "shot": "L52a",
+    "t": 0.338,
+    "kind": "buzzer",
+    "gain": -24,
+    "dur": 1.6
+   },
+   {
+    "shot": "L52b",
+    "t": 0.0,
+    "kind": "buzzer",
+    "gain": -26,
+    "dur": 1.2
+   },
+   {
+    "shot": "L53b",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -24,
+    "dur": 2.517
+   },
+   {
+    "shot": "L54a",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -22,
+    "dur": 2.752
+   },
+   {
+    "shot": "L55a",
+    "t": 1.4,
+    "kind": "blast",
+    "gain": -10
+   },
+   {
+    "shot": "L56a",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -26,
+    "dur": 2.455
+   },
+   {
+    "shot": "L57a",
+    "t": 1.1,
+    "kind": "hullbang",
+    "gain": -16
+   },
+   {
+    "shot": "L58a",
+    "t": 0.7,
+    "kind": "blast",
+    "gain": -12
+   },
+   {
+    "shot": "flash",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -22,
+    "dur": 1.0
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "flash",
+   "flash": true,
+   "seconds": 1.0,
+   "lines": [],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 8.0,
+    "bias": 1.0,
+    "steam": 1.0,
+    "steam_low": 1.0,
+    "blast_from": 0.55,
+    "hold_tb": 1.25,
+    "rod_d": 2.4
+   },
+   "camera": {
+    "pos": [
+     15.5,
+     -33.0,
+     13.0
+    ],
+    "look": [
+     0.0,
+     0.0,
+     8.5
+    ],
+    "lens": 28,
+    "pos_to": [
+     14.8,
+     -31.6,
+     12.6
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     8.5
+    ]
+   }
+  },
+  {
+   "id": "L00",
+   "lines": [
+    0
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "none",
+    "power": 1.0
+   },
+   "camera": {
+    "pos": [
+     13.0,
+     -10.5,
+     19.5
+    ],
+    "look": [
+     0.0,
+     1.0,
+     13.2
+    ],
+    "lens": 24,
+    "pos_to": [
+     11.5,
+     -9.2,
+     18.6
+    ]
+   }
+  },
+  {
+   "id": "L01a",
+   "lines": [
+    1
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.07,
+    "rods_in": 8
+   },
+   "camera": {
+    "pos": [
+     -1.0,
+     -3.6,
+     1.8
+    ],
+    "look": [
+     0.6,
+     1.9,
+     1.5
+    ],
+    "lens": 26,
+    "pos_to": [
+     -0.6,
+     -3.2,
+     1.75
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L01b",
+   "lines": [
+    1
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.07,
+    "rods_in": 8
+   },
+   "camera": {
+    "pos": [
+     1.4006,
+     -0.056,
+     1.19
+    ],
+    "look": [
+     1.5,
+     0.25,
+     0.92
+    ],
+    "lens": 45,
+    "pos_to": [
+     1.4616,
+     -0.0231,
+     1.1514
+    ],
+    "look_to": [
+     1.5,
+     0.25,
+     0.92
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "one button",
+     "t": 0.3,
+     "at": [
+      1.5,
+      0.25,
+      0.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "lines": [
+    2
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     -12.0167,
+     -26.99,
+     8.7094
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     -6.6709,
+     -26.7555,
+     8.3621
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "L03",
+   "lines": [
+    3
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "quarter",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     10.5709,
+     -19.881,
+     18.0
+    ],
+    "look": [
+     0,
+     0,
+     5.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     7.3999,
+     -13.9171,
+     11.3683
+    ],
+    "look_to": [
+     0,
+     0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "L04a",
+   "lines": [
+    4
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "night",
+    "lights": true
+   },
+   "camera": {
+    "pos": [
+     118.5402,
+     -257.2792,
+     86.7519
+    ],
+    "look": [
+     -30,
+     0,
+     45
+    ],
+    "lens": 32,
+    "pos_to": [
+     82.7779,
+     -253.3034,
+     83.9685
+    ],
+    "look_to": [
+     -30,
+     0,
+     45
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "APRIL 1986",
+     "sub": "SOVIET UKRAINE",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Reactor Number Four",
+     "t": 0.5,
+     "at": [
+      0,
+      -35,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L04b",
+   "lines": [
+    4
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "none",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     -11.351,
+     -13.5275,
+     22.3894
+    ],
+    "look": [
+     0,
+     0,
+     13.0
+    ],
+    "lens": 26,
+    "pos_to": [
+     -8.8295,
+     -15.2931,
+     22.3894
+    ],
+    "look_to": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L05a",
+   "lines": [
+    5
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     -3.5987,
+     -25.6059,
+     6.2177
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     2.7029,
+     -25.7159,
+     6.2177
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "graphite blocks",
+     "t": 0.3,
+     "at": [
+      -3.5,
+      -0.1,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L05b",
+   "lines": [
+    5
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     -9.2698,
+     -6.745,
+     5.7812
+    ],
+    "look": [
+     -4.0,
+     0,
+     3.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -8.0184,
+     -7.5576,
+     5.7812
+    ],
+    "look_to": [
+     -4.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "7 m TALL",
+     "sub": "ALMOST 12 m WIDE",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L06a",
+   "lines": [
+    6
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "quarter",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     1.9268,
+     -5.2939,
+     18.0954
+    ],
+    "look": [
+     0,
+     0,
+     7.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     3.3114,
+     -4.5577,
+     18.0954
+    ],
+    "look_to": [
+     0,
+     0,
+     7.5
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "1,600+",
+     "sub": "METAL TUBES",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L06b",
+   "lines": [
+    6
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     -0.6437,
+     -1.1149,
+     1.9809
+    ],
+    "look": [
+     0.0,
+     0,
+     1.8
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.3978,
+     -1.2243,
+     1.9809
+    ],
+    "look_to": [
+     0.0,
+     0,
+     1.8
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "uranium fuel",
+     "t": 0.4,
+     "at": [
+      0.03,
+      -0.01,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L07a",
+   "lines": [
+    7
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.6,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     -0.047,
+     -0.3188,
+     1.2334
+    ],
+    "look": [
+     0.03,
+     -0.01,
+     1.2
+    ],
+    "lens": 45,
+    "pos_to": [
+     0.0189,
+     -0.3281,
+     1.2334
+    ],
+    "look_to": [
+     0.03,
+     -0.01,
+     1.2
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "ceramic pellets",
+     "t": 0.3,
+     "at": [
+      0.016,
+      -0.005,
+      1.25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L07b",
+   "lines": [
+    7
+   ],
+   "hero_args": {
+    "set": "channel",
+    "pellets": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.2044,
+     -0.459,
+     0.4037
+    ],
+    "look": [
+     0.0,
+     0,
+     0.18
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.1216,
+     -0.4875,
+     0.4037
+    ],
+    "look_to": [
+     0.0,
+     0,
+     0.18
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L08a",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "fission"
+   },
+   "camera": {
+    "pos": [
+     -1.7475,
+     -9.6329,
+     1.9365
+    ],
+    "look": [
+     0.3,
+     0,
+     0.2
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.387,
+     -9.8241,
+     1.9365
+    ],
+    "look_to": [
+     0.3,
+     0,
+     0.2
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L08b",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "chain"
+   },
+   "camera": {
+    "pos": [
+     4.9992,
+     -13.7352,
+     6.5078
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "lens": 35,
+    "pos_to": [
+     8.6787,
+     -15.0319,
+     7.728
+    ],
+    "look_to": [
+     0,
+     0,
+     0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L09",
+   "lines": [
+    9
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "moderate"
+   },
+   "camera": {
+    "pos": [
+     -1.3185,
+     -12.5447,
+     4.145
+    ],
+    "look": [
+     0,
+     0,
+     1.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     1.3185,
+     -12.5447,
+     4.145
+    ],
+    "look_to": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "graphite",
+     "t": 2.0,
+     "at": [
+      0.9,
+      -0.3,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L10a",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "pumps"
+   },
+   "camera": {
+    "pos": [
+     -9.5484,
+     -21.446,
+     7.9899
+    ],
+    "look": [
+     0,
+     0,
+     3.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     -6.4707,
+     -22.5661,
+     7.9899
+    ],
+    "look_to": [
+     0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0,
+    0.34
+   ],
+   "labels": [
+    {
+     "text": "Water",
+     "t": 0.2,
+     "at": [
+      -4.0,
+      3.3,
+      1.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L10b",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0,
+    "boil": 0.6,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     0.6997,
+     -1.4346,
+     3.1116
+    ],
+    "look": [
+     0.0,
+     0,
+     3.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.4399,
+     -1.5343,
+     4.3116
+    ],
+    "look_to": [
+     0.0,
+     0,
+     4.2
+    ]
+   },
+   "frac": [
+    0.34,
+    0.67
+   ],
+   "labels": [
+    {
+     "text": "boils",
+     "t": 0.4,
+     "at": [
+      0.0,
+      -0.02,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L10c",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "turbine"
+   },
+   "camera": {
+    "pos": [
+     15.3802,
+     -26.6393,
+     11.8204
+    ],
+    "look": [
+     0,
+     0,
+     3.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     11.523,
+     -28.5205,
+     11.8204
+    ],
+    "look_to": [
+     0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0.67,
+    1
+   ],
+   "labels": [
+    {
+     "text": "turbines",
+     "t": 0.3,
+     "at": [
+      2.0,
+      -3.5,
+      4.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "lines": [
+    11
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "water",
+    "steam": 0.0
+   },
+   "camera": {
+    "pos": [
+     -3.0482,
+     -9.6749,
+     3.1526
+    ],
+    "look": [
+     0,
+     -1.3,
+     1.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     -1.2404,
+     -10.1257,
+     3.1526
+    ],
+    "look_to": [
+     0,
+     -1.3,
+     1.9
+    ]
+   },
+   "labels": [
+    {
+     "text": "water",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -1.3,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "lines": [
+    12
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "water",
+    "steam": [
+     [
+      0.15,
+      0.0
+     ],
+     [
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     3.6642,
+     -10.3692,
+     3.9791
+    ],
+    "look": [
+     0,
+     -1.3,
+     1.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     1.6985,
+     -10.9329,
+     3.9791
+    ],
+    "look_to": [
+     0,
+     -1.3,
+     1.9
+    ]
+   },
+   "labels": [
+    {
+     "text": "steam",
+     "t": 1.6,
+     "at": [
+      0.0,
+      -1.3,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L13a",
+   "lines": [
+    13
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      2.2
+     ]
+    ],
+    "boil": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.8454,
+     -1.4016,
+     2.3777
+    ],
+    "look": [
+     0.1,
+     0,
+     2.2
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.5877,
+     -1.5445,
+     2.3777
+    ],
+    "look_to": [
+     0.1,
+     0,
+     2.2
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L13b",
+   "lines": [
+    13
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      1.2
+     ],
+     [
+      1,
+      2.6
+     ]
+    ],
+    "steam": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     5.3093,
+     -21.2945,
+     5.0346
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     8.9264,
+     -20.049,
+     5.0346
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L14a",
+   "lines": [
+    14
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 1.4,
+    "steam": 0.5
+   },
+   "camera": {
+    "pos": [
+     10.4563,
+     -10.0778,
+     7.7883
+    ],
+    "look": [
+     2.0,
+     0,
+     3.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     8.5778,
+     -11.3932,
+     7.7883
+    ],
+    "look_to": [
+     2.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "POSITIVE VOID COEFFICIENT",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L14b",
+   "lines": [
+    14
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      0.15
+     ],
+     [
+      1,
+      0.4
+     ]
+    ],
+    "boil": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.7847,
+     -1.1859,
+     1.8911
+    ],
+    "look": [
+     0.1,
+     0,
+     1.6
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.5684,
+     -1.2868,
+     1.8911
+    ],
+    "look_to": [
+     0.1,
+     0,
+     1.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "low power",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -0.02,
+      2.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L15a",
+   "lines": [
+    15
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "quarter",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     -8.2904,
+     -14.3594,
+     19.1839
+    ],
+    "look": [
+     0,
+     0,
+     8.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -5.671,
+     -15.5808,
+     19.1839
+    ],
+    "look_to": [
+     0,
+     0,
+     8.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "211",
+     "sub": "CONTROL RODS",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L15b",
+   "lines": [
+    15
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0,
+    "rod_d": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.1879,
+     -1.203,
+     6.6257
+    ],
+    "look": [
+     0.25,
+     0,
+     6.4
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.0277,
+     -1.2608,
+     6.6257
+    ],
+    "look_to": [
+     0.25,
+     0,
+     6.4
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "boron carbide",
+     "t": 0.3,
+     "at": [
+      0.25,
+      -0.02,
+      6.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "lines": [
+    16
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      4.0
+     ],
+     [
+      0.55,
+      4.0
+     ],
+     [
+      1.0,
+      0.5
+     ]
+    ],
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.45,
+      0.35
+     ],
+     [
+      0.55,
+      0.35
+     ],
+     [
+      1.0,
+      1.3
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -2.2574,
+     -11.3599,
+     6.5838
+    ],
+    "look": [
+     1.0,
+     0,
+     4.5
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.2353,
+     -11.753,
+     6.5838
+    ],
+    "look_to": [
+     1.0,
+     0,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "L17",
+   "lines": [
+    17
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.8,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     1.3835,
+     -2.3241,
+     3.4718
+    ],
+    "look": [
+     0.25,
+     0,
+     3.2
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.9627,
+     -2.4856,
+     2.8718
+    ],
+    "look_to": [
+     0.25,
+     0,
+     2.6
+    ]
+   },
+   "labels": [
+    {
+     "text": "graphite tip",
+     "t": 0.6,
+     "at": [
+      0.25,
+      -0.02,
+      3.4
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "text": "4.5 m",
+     "sub": "",
+     "t": 1.4,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L18a",
+   "lines": [
+    18
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0
+   },
+   "camera": {
+    "pos": [
+     -0.6182,
+     -1.7801,
+     3.6783
+    ],
+    "look": [
+     0.25,
+     0,
+     3.4
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.2959,
+     -1.9038,
+     3.6783
+    ],
+    "look_to": [
+     0.25,
+     0,
+     3.4
+    ]
+   },
+   "frac": [
+    0,
+    0.33
+   ],
+   "labels": [
+    {
+     "text": "graphite",
+     "t": 0.3,
+     "at": [
+      0.25,
+      -0.02,
+      3.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L18b",
+   "lines": [
+    18
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.7473,
+     -0.8613,
+     0.7045
+    ],
+    "look": [
+     0.25,
+     0,
+     0.6
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.5901,
+     -0.9345,
+     0.7045
+    ],
+    "look_to": [
+     0.25,
+     0,
+     0.6
+    ]
+   },
+   "frac": [
+    0.33,
+    0.66
+   ],
+   "labels": [
+    {
+     "text": "water",
+     "t": 0.3,
+     "at": [
+      0.25,
+      -0.02,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L18c",
+   "lines": [
+    18
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      1.6
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -5.2369,
+     -7.4329,
+     5.4192
+    ],
+    "look": [
+     1.0,
+     0,
+     3.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -3.8515,
+     -8.403,
+     5.4192
+    ],
+    "look_to": [
+     1.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0.66,
+    1
+   ]
+  },
+  {
+   "id": "L19",
+   "lines": [
+    19
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.6,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     0.173,
+     -0.4564,
+     1.4781
+    ],
+    "look": [
+     0.25,
+     -0.02,
+     1.4
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.1936,
+     -0.34,
+     1.4573
+    ],
+    "look_to": [
+     0.25,
+     -0.02,
+     1.4
+    ]
+   }
+  },
+  {
+   "id": "L20",
+   "lines": [
+    20
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.5,
+    "rods_in": 30
+   },
+   "camera": {
+    "pos": [
+     3.5,
+     -3.0,
+     1.9
+    ],
+    "look": [
+     -0.5,
+     2.0,
+     1.8
+    ],
+    "lens": 26,
+    "pos_to": [
+     3.0,
+     -2.6,
+     1.85
+    ]
+   }
+  },
+  {
+   "id": "L21a",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "pumps",
+    "slow": [
+     [
+      0.2,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     12.7921,
+     -11.7642,
+     6.3869
+    ],
+    "look": [
+     6.0,
+     0,
+     3.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     10.646,
+     -12.7649,
+     6.3869
+    ],
+    "look_to": [
+     6.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0,
+    0.33
+   ],
+   "labels": [
+    {
+     "text": "cooling pumps",
+     "t": 0.3,
+     "at": [
+      8.0,
+      -1.3,
+      6.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L21b",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "diesel",
+    "start": [
+     [
+      0.2,
+      0.0
+     ],
+     [
+      1.0,
+      0.4
+     ]
+    ],
+    "dial": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      10
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -7.2309,
+     -14.8256,
+     6.6127
+    ],
+    "look": [
+     0,
+     0,
+     2.5
+    ],
+    "lens": 28,
+    "pos_to": [
+     -4.5466,
+     -15.856,
+     6.6127
+    ],
+    "look_to": [
+     0,
+     0,
+     2.5
+    ]
+   },
+   "frac": [
+    0.33,
+    0.66
+   ],
+   "labels": [
+    {
+     "text": "diesel generators",
+     "t": 0.3,
+     "at": [
+      0.0,
+      0.0,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L21c",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "diesel",
+    "start": [
+     [
+      0,
+      0.4
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "dial": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      60
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.7771,
+     0.1926,
+     6.4704
+    ],
+    "look": [
+     0,
+     4.6,
+     6.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.0,
+     0.1247,
+     6.4704
+    ],
+    "look_to": [
+     0,
+     4.6,
+     6.0
+    ]
+   },
+   "frac": [
+    0.66,
+    1
+   ],
+   "cards": [
+    {
+     "text": "ABOUT A MINUTE",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "lines": [
+    22
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0,
+    "boil": [
+     [
+      0,
+      0.4
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "flow": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.4,
+      0.0
+     ]
+    ],
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     -0.6932,
+     -1.2006,
+     2.7948
+    ],
+    "look": [
+     0.0,
+     0,
+     2.6
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.4742,
+     -1.3028,
+     2.7948
+    ],
+    "look_to": [
+     0.0,
+     0,
+     2.6
+    ]
+   }
+  },
+  {
+   "id": "L23a",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "turbine",
+    "coast_": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.15
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -9.6435,
+     -20.1672,
+     8.8061
+    ],
+    "look": [
+     2.0,
+     0,
+     3.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     -6.7235,
+     -21.5914,
+     8.8061
+    ],
+    "look_to": [
+     2.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0,
+    0.33
+   ],
+   "labels": [
+    {
+     "text": "turbine",
+     "t": 0.3,
+     "at": [
+      2.0,
+      -3.5,
+      4.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L23b",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "turbine",
+    "coast_": [
+     [
+      0,
+      0.15
+     ],
+     [
+      1,
+      0.25
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     24.424,
+     -8.5287,
+     4.2365
+    ],
+    "look": [
+     19.5,
+     0,
+     2.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     22.8682,
+     -9.2542,
+     4.2365
+    ],
+    "look_to": [
+     19.5,
+     0,
+     2.5
+    ]
+   },
+   "frac": [
+    0.33,
+    0.66
+   ],
+   "labels": [
+    {
+     "text": "electricity",
+     "t": 0.3,
+     "at": [
+      19.5,
+      -2.2,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L23c",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "pumps",
+    "slow": 0.0
+   },
+   "camera": {
+    "pos": [
+     -13.4742,
+     -10.2874,
+     5.7029
+    ],
+    "look": [
+     -6.0,
+     0,
+     3.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -11.5743,
+     -11.429,
+     5.7029
+    ],
+    "look_to": [
+     -6.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0.66,
+    1
+   ],
+   "labels": [
+    {
+     "text": "pumps",
+     "t": 0.3,
+     "at": [
+      -6.0,
+      -1.3,
+      6.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "lines": [
+    24
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      0.3
+     ]
+    ],
+    "rods_in": 30
+   },
+   "camera": {
+    "pos": [
+     -0.1459,
+     0.5002,
+     2.1116
+    ],
+    "look": [
+     0.4,
+     2.0,
+     2.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.1228,
+     0.4281,
+     2.1116
+    ],
+    "look_to": [
+     0.4,
+     2.0,
+     2.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "low power",
+     "t": 0.4,
+     "at": [
+      0.4,
+      1.95,
+      2.62
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L25a",
+   "lines": [
+    25
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "stack": true
+   },
+   "camera": {
+    "pos": [
+     -199.1235,
+     -255.61,
+     63.4491
+    ],
+    "look": [
+     -40,
+     20,
+     30
+    ],
+    "lens": 32,
+    "pos_to": [
+     -159.2174,
+     -275.0735,
+     63.4491
+    ],
+    "look_to": [
+     -40,
+     20,
+     30
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "APRIL 25",
+     "sub": "AFTERNOON",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L25b",
+   "lines": [
+    25
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "turbine"
+   },
+   "camera": {
+    "pos": [
+     10.8496,
+     -10.3092,
+     6.3589
+    ],
+    "look": [
+     19.5,
+     0,
+     2.5
+    ],
+    "lens": 28,
+    "pos_to": [
+     12.7712,
+     -11.6547,
+     6.3589
+    ],
+    "look_to": [
+     19.5,
+     0,
+     2.5
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "the grid in Kyiv",
+     "t": 0.3,
+     "at": [
+      19.5,
+      -2.2,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "lines": [
+    26
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.5,
+    "rods_in": 30,
+    "clock": "23:10"
+   },
+   "camera": {
+    "pos": [
+     4.0635,
+     0.5734,
+     2.9
+    ],
+    "look": [
+     3.6,
+     2.0,
+     2.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     3.8088,
+     0.5146,
+     2.9
+    ],
+    "look_to": [
+     3.6,
+     2.0,
+     2.9
+    ]
+   },
+   "cards": [
+    {
+     "text": "ABOUT 9 HOURS LATER",
+     "sub": "NIGHT SHIFT",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L27a",
+   "lines": [
+    27
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "eccs",
+    "shut": [
+     [
+      0.1,
+      0.0
+     ],
+     [
+      0.9,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -1.4323,
+     -3.2169,
+     2.3485
+    ],
+    "look": [
+     0,
+     0,
+     1.6
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.8519,
+     -3.4167,
+     2.3485
+    ],
+    "look_to": [
+     0,
+     0,
+     1.6
+    ]
+   },
+   "frac": [
+    0,
+    0.55
+   ],
+   "labels": [
+    {
+     "text": "emergency core cooling system",
+     "t": 0.2,
+     "at": [
+      0.0,
+      -0.45,
+      2.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L27b",
+   "lines": [
+    27
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "eccs",
+    "shut": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.8912,
+     -1.5437,
+     1.5505
+    ],
+    "look": [
+     0,
+     0,
+     1.3
+    ],
+    "lens": 38,
+    "pos_to": [
+     0.6096,
+     -1.675,
+     1.5505
+    ],
+    "look_to": [
+     0,
+     0,
+     1.3
+    ]
+   },
+   "frac": [
+    0.55,
+    1
+   ],
+   "cards": [
+    {
+     "text": "EMERGENCY COOLING: OFF",
+     "sub": "",
+     "t": 0.1,
+     "pos": "tl",
+     "color": "coral"
+    }
+   ]
+  },
+  {
+   "id": "L28",
+   "lines": [
+    28
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      0.16
+     ]
+    ],
+    "rods_in": 30,
+    "clock": "00:28"
+   },
+   "camera": {
+    "pos": [
+     1.1686,
+     0.2738,
+     2.1986
+    ],
+    "look": [
+     0.4,
+     2.0,
+     2.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.8571,
+     0.1665,
+     2.1986
+    ],
+    "look_to": [
+     0.4,
+     2.0,
+     2.0
+    ]
+   },
+   "cards": [
+    {
+     "text": "00:28",
+     "sub": "",
+     "t": 0.1,
+     "pos": "tl"
+    },
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      1600,
+      500,
+      0.2,
+      2.6
+     ],
+     "fmt": "{:,} MW"
+    }
+   ]
+  },
+  {
+   "id": "L29",
+   "lines": [
+    29
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.02
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     11.6413,
+     -16.0229,
+     6.2835
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     8.6821,
+     -17.8009,
+     6.2835
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   },
+   "cards": [
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      500,
+      30,
+      0.1,
+      2.4
+     ],
+     "fmt": "{:,} MW"
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "lines": [
+    30
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "xenon",
+    "xenon": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -2.1297,
+     -9.8418,
+     3.7712
+    ],
+    "look": [
+     0,
+     -1.3,
+     1.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.6141,
+     -10.0819,
+     3.7712
+    ],
+    "look_to": [
+     0,
+     -1.3,
+     1.9
+    ]
+   },
+   "labels": [
+    {
+     "text": "xenon",
+     "t": 0.6,
+     "at": [
+      0.0,
+      -1.3,
+      2.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L31a",
+   "lines": [
+    31
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "xenon",
+    "xenon": 0.8
+   },
+   "camera": {
+    "pos": [
+     2.8316,
+     -7.6598,
+     2.6317
+    ],
+    "look": [
+     0,
+     -1.3,
+     1.9
+    ],
+    "lens": 38,
+    "pos_to": [
+     1.6842,
+     -8.0549,
+     2.6317
+    ],
+    "look_to": [
+     0,
+     -1.3,
+     1.9
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L31b",
+   "lines": [
+    31
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.1,
+    "xenon": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.1714,
+     -0.4623,
+     1.2696
+    ],
+    "look": [
+     0.03,
+     -0.01,
+     1.2
+    ],
+    "lens": 40,
+    "pos_to": [
+     -0.0729,
+     -0.4943,
+     1.2696
+    ],
+    "look_to": [
+     0.03,
+     -0.01,
+     1.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "xenon",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -0.02,
+      1.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L32a",
+   "lines": [
+    32
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "xenon",
+    "xenon": 0.6,
+    "burn": 1.0
+   },
+   "camera": {
+    "pos": [
+     -4.3257,
+     -8.7923,
+     4.3807
+    ],
+    "look": [
+     0,
+     -1.3,
+     1.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     -2.9589,
+     -9.4296,
+     4.3807
+    ],
+    "look_to": [
+     0,
+     -1.3,
+     1.9
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "full power",
+     "t": 0.2,
+     "at": [
+      0.0,
+      -1.3,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L32b",
+   "lines": [
+    32
+   ],
+   "hero_args": {
+    "set": "atoms",
+    "mode": "xenon",
+    "xenon": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "burn": 0.0
+   },
+   "camera": {
+    "pos": [
+     4.4753,
+     -9.0515,
+     2.8408
+    ],
+    "look": [
+     0,
+     -1.3,
+     1.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     3.0613,
+     -9.7109,
+     2.8408
+    ],
+    "look_to": [
+     0,
+     -1.3,
+     1.9
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "low power",
+     "t": 0.2,
+     "at": [
+      0.0,
+      -1.3,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L33",
+   "lines": [
+    33
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.03,
+    "xenon": 1.0,
+    "neutrons": true
+   },
+   "camera": {
+    "pos": [
+     0.2316,
+     -0.8542,
+     1.6177
+    ],
+    "look": [
+     0.05,
+     0,
+     1.4
+    ],
+    "lens": 38,
+    "pos_to": [
+     0.2013,
+     -0.7118,
+     1.5814
+    ],
+    "look_to": [
+     0.05,
+     0,
+     1.4
+    ]
+   }
+  },
+  {
+   "id": "L34",
+   "lines": [
+    34
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": 0.0,
+    "rods_in": [
+     [
+      0,
+      9
+     ],
+     [
+      0.33,
+      6
+     ],
+     [
+      0.66,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rod_d_in": 6.0,
+    "power": [
+     [
+      0,
+      0.03
+     ],
+     [
+      1,
+      0.08
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -3.4396,
+     -12.1977,
+     11.2445
+    ],
+    "look": [
+     1.0,
+     0,
+     6.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -1.2541,
+     -12.7834,
+     11.2445
+    ],
+    "look_to": [
+     1.0,
+     0,
+     6.0
+    ]
+   }
+  },
+  {
+   "id": "L35a",
+   "lines": [
+    35
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.03,
+    "rods_in": [
+     [
+      0.1,
+      30
+     ],
+     [
+      0.9,
+      8
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -2.6286,
+     -0.5212,
+     2.0907
+    ],
+    "look": [
+     -2.0,
+     2.0,
+     2.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     -2.1813,
+     -0.5921,
+     2.0907
+    ],
+    "look_to": [
+     -2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "AT LEAST 15",
+     "sub": "RODS IN CORE",
+     "t": 0.1,
+     "pos": [
+      0.77,
+      0.21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L35b",
+   "lines": [
+    35
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "quarter",
+    "rod_d": 0.0,
+    "rods_in": 1,
+    "rod_d_in": 6.0,
+    "power": 0.05
+   },
+   "camera": {
+    "pos": [
+     8.1431,
+     -12.0727,
+     18.5801
+    ],
+    "look": [
+     0,
+     0,
+     8.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     5.923,
+     -13.3033,
+     18.5801
+    ],
+    "look_to": [
+     0,
+     0,
+     8.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "",
+     "sub": "RODS IN CORE",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.21
+     ],
+     "count": [
+      15,
+      8,
+      0.1,
+      1.4
+     ],
+     "fmt": "{}",
+     "color": "coral"
+    }
+   ]
+  },
+  {
+   "id": "L36a",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": [
+     [
+      0,
+      0.01
+     ],
+     [
+      1,
+      0.0625
+     ]
+    ],
+    "rods_in": 8
+   },
+   "camera": {
+    "pos": [
+     -0.3452,
+     0.4721,
+     2.0
+    ],
+    "look": [
+     0.4,
+     2.0,
+     2.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.0686,
+     0.3659,
+     2.0
+    ],
+    "look_to": [
+     0.4,
+     2.0,
+     2.0
+    ]
+   },
+   "frac": [
+    0,
+    0.34
+   ],
+   "cards": [
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      30,
+      200,
+      0.1,
+      2.2
+     ],
+     "fmt": "{:,} MW"
+    },
+    {
+     "text": "",
+     "sub": "RODS IN CORE",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.21
+     ],
+     "count": [
+      8,
+      8,
+      0.1,
+      1.6
+     ],
+     "fmt": "{}"
+    }
+   ]
+  },
+  {
+   "id": "L36b",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 0.06,
+    "bias": 0.4,
+    "rod_d": 0.0
+   },
+   "camera": {
+    "pos": [
+     -10.2659,
+     -14.1297,
+     7.8546
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     -7.6563,
+     -15.6977,
+     7.8546
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   },
+   "frac": [
+    0.34,
+    0.67
+   ],
+   "cards": [
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      200,
+      200,
+      0.1,
+      1.6
+     ],
+     "fmt": "{:,} MW"
+    },
+    {
+     "text": "",
+     "sub": "RODS IN CORE",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.21
+     ],
+     "count": [
+      8,
+      8,
+      0.1,
+      1.6
+     ],
+     "fmt": "{}"
+    }
+   ]
+  },
+  {
+   "id": "L36c",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.06,
+    "bias": 0.5,
+    "boil": 0.15
+   },
+   "camera": {
+    "pos": [
+     0.6942,
+     -1.0291,
+     1.167
+    ],
+    "look": [
+     0.1,
+     0,
+     1.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.5064,
+     -1.1167,
+     1.167
+    ],
+    "look_to": [
+     0.1,
+     0,
+     1.0
+    ]
+   },
+   "frac": [
+    0.67,
+    1
+   ],
+   "labels": [
+    {
+     "text": "unstable",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -0.02,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L37a",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": 0.0,
+    "power": 0.06
+   },
+   "camera": {
+    "pos": [
+     5.6868,
+     -12.8768,
+     13.601
+    ],
+    "look": [
+     1.0,
+     0,
+     7.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     3.8491,
+     -13.4037,
+     13.601
+    ],
+    "look_to": [
+     1.0,
+     0,
+     7.5
+    ]
+   },
+   "frac": [
+    0,
+    0.25
+   ],
+   "labels": [
+    {
+     "text": "almost every brake was now out",
+     "t": 0.2,
+     "at": [
+      1.0,
+      -0.05,
+      9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L37b",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.06,
+    "rod_d": 0.0
+   },
+   "camera": {
+    "pos": [
+     -0.2942,
+     -1.4953,
+     2.1672
+    ],
+    "look": [
+     0.25,
+     0,
+     2.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.0263,
+     -1.5671,
+     2.1672
+    ],
+    "look_to": [
+     0.25,
+     0,
+     2.0
+    ]
+   },
+   "frac": [
+    0.25,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "graphite tip",
+     "t": 0.3,
+     "at": [
+      0.25,
+      -0.02,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L37c",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.06,
+    "rod_d": 0.0
+   },
+   "camera": {
+    "pos": [
+     0.5746,
+     -0.7291,
+     0.5558
+    ],
+    "look": [
+     0.25,
+     0,
+     0.5
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.4431,
+     -0.7743,
+     0.5558
+    ],
+    "look_to": [
+     0.25,
+     0,
+     0.5
+    ]
+   },
+   "frac": [
+    0.5,
+    0.75
+   ],
+   "labels": [
+    {
+     "text": "only water",
+     "t": 0.3,
+     "at": [
+      0.25,
+      -0.02,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L37d",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": 0.0,
+    "power": 0.06
+   },
+   "camera": {
+    "pos": [
+     -2.4915,
+     -6.0474,
+     0.5117
+    ],
+    "look": [
+     1.0,
+     0,
+     1.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -1.6159,
+     -6.4745,
+     0.5117
+    ],
+    "look_to": [
+     1.0,
+     0,
+     1.0
+    ]
+   },
+   "frac": [
+    0.75,
+    1
+   ]
+  },
+  {
+   "id": "L38a",
+   "lines": [
+    38
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "pumps"
+   },
+   "camera": {
+    "pos": [
+     10.1655,
+     -22.8321,
+     10.1666
+    ],
+    "look": [
+     0,
+     0,
+     3.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     6.889,
+     -24.0246,
+     10.1666
+    ],
+    "look_to": [
+     0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "all eight main pumps",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -1.3,
+      7.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L38b",
+   "lines": [
+    38
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "pumps",
+    "inlet": true
+   },
+   "camera": {
+    "pos": [
+     -5.0778,
+     0.3387,
+     2.4557
+    ],
+    "look": [
+     -4.0,
+     3.3,
+     1.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     -4.5472,
+     0.1965,
+     2.4557
+    ],
+    "look_to": [
+     -4.0,
+     3.3,
+     1.9
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "just below boiling",
+     "t": 0.3,
+     "at": [
+      -4.0,
+      3.3,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "lines": [
+    39
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0625,
+    "rods_in": 8,
+    "clock": "01:23"
+   },
+   "camera": {
+    "pos": [
+     3.27,
+     0.8493,
+     2.8163
+    ],
+    "look": [
+     3.6,
+     2.0,
+     2.9
+    ],
+    "lens": 38,
+    "pos_to": [
+     3.325,
+     1.0411,
+     2.8302
+    ],
+    "look_to": [
+     3.6,
+     2.0,
+     2.9
+    ]
+   },
+   "cards": [
+    {
+     "text": "01:23:04",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L40a",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "turbine",
+    "valve": [
+     [
+      0.1,
+      0.0
+     ],
+     [
+      0.45,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -24.6683,
+     -11.5217,
+     3.9306
+    ],
+    "look": [
+     -22.0,
+     -6.9,
+     2.6
+    ],
+    "lens": 32,
+    "pos_to": [
+     -23.8252,
+     -11.9148,
+     3.9306
+    ],
+    "look_to": [
+     -22.0,
+     -6.9,
+     2.6
+    ]
+   },
+   "frac": [
+    0,
+    0.34
+   ],
+   "labels": [
+    {
+     "text": "steam",
+     "t": 0.2,
+     "at": [
+      -22.0,
+      -6.9,
+      3.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L40b",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "turbine",
+    "valve": 1.0,
+    "coast_": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.25
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -5.1395,
+     -9.2484,
+     2.6927
+    ],
+    "look": [
+     -6.0,
+     -6.6,
+     2.4
+    ],
+    "lens": 35,
+    "pos_to": [
+     -5.6125,
+     -9.3576,
+     2.6927
+    ],
+    "look_to": [
+     -6.0,
+     -6.6,
+     2.4
+    ]
+   },
+   "frac": [
+    0.34,
+    0.67
+   ],
+   "labels": [
+    {
+     "text": "turbine coasts down",
+     "t": 0.2,
+     "at": [
+      -6.0,
+      -6.6,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L40c",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "plant",
+    "view": "pumps",
+    "slow": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.35
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     14.6084,
+     -9.7973,
+     4.5838
+    ],
+    "look": [
+     8.0,
+     0,
+     2.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     13.1805,
+     -10.6217,
+     4.5838
+    ],
+    "look_to": [
+     8.0,
+     0,
+     2.5
+    ]
+   },
+   "frac": [
+    0.67,
+    1
+   ],
+   "labels": [
+    {
+     "text": "pumps begin to slow",
+     "t": 0.2,
+     "at": [
+      8.0,
+      -1.3,
+      6.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L41",
+   "lines": [
+    41
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      0.06
+     ],
+     [
+      1,
+      0.09
+     ]
+    ],
+    "bias": 0.8,
+    "boil": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "flow": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     -0.5259,
+     -1.1811,
+     1.1359
+    ],
+    "look": [
+     0.0,
+     0,
+     1.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     -0.2688,
+     -1.2646,
+     1.6359
+    ],
+    "look_to": [
+     0.0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "L42",
+   "lines": [
+    42
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      0.07
+     ],
+     [
+      1,
+      0.12
+     ]
+    ],
+    "bias": 0.8,
+    "steam": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.4
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     7.4589,
+     -12.9192,
+     3.5679
+    ],
+    "look": [
+     0,
+     0,
+     2.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     5.1022,
+     -14.0182,
+     3.5679
+    ],
+    "look_to": [
+     0,
+     0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "L43",
+   "lines": [
+    43
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "quarter",
+    "rod_d": 0.0,
+    "power": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.14
+     ]
+    ],
+    "bias": 0.8,
+    "steam": 0.4
+   },
+   "camera": {
+    "pos": [
+     -9.7124,
+     -16.8224,
+     16.3284
+    ],
+    "look": [
+     0,
+     0,
+     6.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     -11.9591,
+     -15.307,
+     16.3284
+    ],
+    "look_to": [
+     0,
+     0,
+     6.0
+    ]
+   }
+  },
+  {
+   "id": "L44a",
+   "lines": [
+    44
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0625,
+    "rods_in": 8,
+    "clock": "01:23"
+   },
+   "camera": {
+    "pos": [
+     -1.6,
+     -3.4,
+     1.7
+    ],
+    "look": [
+     0.8,
+     1.2,
+     1.2
+    ],
+    "lens": 26,
+    "pos_to": [
+     -1.2,
+     -3.0,
+     1.65
+    ]
+   },
+   "frac": [
+    0,
+    0.45
+   ],
+   "cards": [
+    {
+     "text": "01:23:40",
+     "sub": "",
+     "t": 0.15,
+     "pos": "tl"
+    },
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      200,
+      200,
+      0.1,
+      1.6
+     ],
+     "fmt": "{:,} MW"
+    },
+    {
+     "text": "",
+     "sub": "RODS IN CORE",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.21
+     ],
+     "count": [
+      8,
+      8,
+      0.1,
+      1.6
+     ],
+     "fmt": "{}"
+    }
+   ]
+  },
+  {
+   "id": "L44b",
+   "lines": [
+    44
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0625,
+    "rods_in": 8,
+    "press": 0.55
+   },
+   "camera": {
+    "pos": [
+     1.5615,
+     0.0031,
+     1.079
+    ],
+    "look": [
+     1.5,
+     0.25,
+     0.92
+    ],
+    "lens": 50,
+    "pos_to": [
+     1.5533,
+     0.0361,
+     1.0578
+    ],
+    "look_to": [
+     1.5,
+     0.25,
+     0.92
+    ]
+   },
+   "frac": [
+    0.45,
+    1
+   ],
+   "labels": [
+    {
+     "text": "AZ-5",
+     "t": 0.3,
+     "at": [
+      1.5,
+      0.25,
+      0.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L45",
+   "lines": [
+    45
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.07,
+    "bias": 0.8,
+    "rod_d": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.3
+     ]
+    ],
+    "neutrons": true
+   },
+   "camera": {
+    "pos": [
+     -0.3919,
+     -2.2385,
+     6.0806
+    ],
+    "look": [
+     0.25,
+     0,
+     5.5
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.0741,
+     -2.306,
+     5.3806
+    ],
+    "look_to": [
+     0.25,
+     0,
+     4.8
+    ]
+   },
+   "cards": [
+    {
+     "text": "MOVING IN",
+     "sub": "RODS IN CORE",
+     "t": 0.1,
+     "pos": [
+      0.77,
+      0.21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L46",
+   "lines": [
+    46
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0625,
+    "rods_in": 8,
+    "rod_d": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.12
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -1.5674,
+     0.6685,
+     2.0
+    ],
+    "look": [
+     -2.0,
+     2.0,
+     2.0
+    ],
+    "lens": 38,
+    "pos_to": [
+     -1.8052,
+     0.6136,
+     2.0
+    ],
+    "look_to": [
+     -2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "cards": [
+    {
+     "text": "18 SECONDS",
+     "sub": "ALL THE WAY IN",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L47a",
+   "lines": [
+    47
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      0.07
+     ],
+     [
+      1,
+      0.1
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.75
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.7709,
+     -1.0681,
+     1.967
+    ],
+    "look": [
+     0.25,
+     0,
+     1.8
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.5775,
+     -1.1423,
+     1.967
+    ],
+    "look_to": [
+     0.25,
+     0,
+     1.8
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "not boron",
+     "t": 0.2,
+     "at": [
+      0.25,
+      -0.02,
+      5.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L47b",
+   "lines": [
+    47
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.14
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": [
+     [
+      0,
+      0.75
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.1152,
+     -0.8202,
+     0.8628
+    ],
+    "look": [
+     0.25,
+     0,
+     0.8
+    ],
+    "lens": 38,
+    "pos_to": [
+     0.0328,
+     -0.8711,
+     0.8628
+    ],
+    "look_to": [
+     0.25,
+     0,
+     0.8
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "the graphite tip",
+     "t": 0.2,
+     "at": [
+      0.25,
+      -0.02,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L48",
+   "lines": [
+    48
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      0.14
+     ],
+     [
+      1,
+      0.3
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      1.25
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.4431,
+     -0.7743,
+     0.0442
+    ],
+    "look": [
+     0.25,
+     0,
+     0.1
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.3057,
+     -0.7961,
+     0.0442
+    ],
+    "look_to": [
+     0.25,
+     0,
+     0.1
+    ]
+   },
+   "labels": [
+    {
+     "text": "water",
+     "t": 0.2,
+     "at": [
+      0.25,
+      -0.02,
+      -0.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L49a",
+   "lines": [
+    49
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": 1.25
+   },
+   "camera": {
+    "pos": [
+     -0.4446,
+     -0.9434,
+     0.7531
+    ],
+    "look": [
+     0.1,
+     0,
+     0.6
+    ],
+    "lens": 36,
+    "pos_to": [
+     -0.2726,
+     -1.0236,
+     0.7531
+    ],
+    "look_to": [
+     0.1,
+     0,
+     0.6
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L49b",
+   "lines": [
+    49
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": 1.25
+   },
+   "camera": {
+    "pos": [
+     4.9413,
+     -15.2076,
+     1.7584
+    ],
+    "look": [
+     0,
+     0,
+     1.2
+    ],
+    "lens": 30,
+    "pos_to": [
+     2.2254,
+     -15.8346,
+     1.7584
+    ],
+    "look_to": [
+     0,
+     0,
+     1.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L50",
+   "lines": [
+    50
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      0.9
+     ],
+     [
+      1,
+      2.2
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": [
+     [
+      0,
+      1.25
+     ],
+     [
+      1,
+      1.5
+     ]
+    ],
+    "steam_low": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -2.3806,
+     -10.4043,
+     4.1498
+    ],
+    "look": [
+     1.0,
+     0,
+     3.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -4.1359,
+     -9.6592,
+     4.1498
+    ],
+    "look_to": [
+     1.0,
+     0,
+     3.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "accelerator",
+     "t": 0.4,
+     "at": [
+      1.0,
+      -0.05,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L51a",
+   "lines": [
+    51
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0625,
+    "rods_in": 8,
+    "rod_d": 0.1
+   },
+   "camera": {
+    "pos": [
+     1.245,
+     -0.1916,
+     1.126
+    ],
+    "look": [
+     1.5,
+     0.25,
+     0.92
+    ],
+    "lens": 42,
+    "pos_to": [
+     1.3256,
+     -0.2292,
+     1.126
+    ],
+    "look_to": [
+     1.5,
+     0.25,
+     0.92
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L51b",
+   "lines": [
+    51
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 1.2,
+    "bias": 1.0,
+    "rod_d": 1.4,
+    "steam_low": 0.3
+   },
+   "camera": {
+    "pos": [
+     11.8177,
+     -20.4688,
+     7.6676
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     8.854,
+     -21.9143,
+     7.6676
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L52a",
+   "lines": [
+    52
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": [
+     [
+      0,
+      0.07
+     ],
+     [
+      1,
+      0.17
+     ]
+    ],
+    "rods_in": 8,
+    "rod_d": 0.15,
+    "alarm": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     1.5891,
+     0.2371,
+     2.8618
+    ],
+    "look": [
+     1.9,
+     2.0,
+     3.05
+    ],
+    "lens": 35,
+    "pos_to": [
+     1.9,
+     0.2099,
+     2.8618
+    ],
+    "look_to": [
+     1.9,
+     2.0,
+     3.05
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "01:23:43",
+     "sub": "",
+     "t": 0.15,
+     "pos": "tl"
+    },
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      200,
+      530,
+      0.2,
+      1.8
+     ],
+     "fmt": "{:,} MW"
+    }
+   ]
+  },
+  {
+   "id": "L52b",
+   "lines": [
+    52
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": [
+     [
+      0,
+      0.17
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "rods_in": 8,
+    "rod_d": 0.2,
+    "alarm": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.8785,
+     0.6852,
+     2.0489
+    ],
+    "look": [
+     0.4,
+     2.0,
+     2.0
+    ],
+    "lens": 38,
+    "pos_to": [
+     0.643,
+     0.6221,
+     2.0489
+    ],
+    "look_to": [
+     0.4,
+     2.0,
+     2.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "",
+     "sub": "POWER",
+     "t": 0.0,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "count": [
+      530,
+      530,
+      0.1,
+      1.6
+     ],
+     "fmt": "{:,} MW"
+    }
+   ]
+  },
+  {
+   "id": "L53a",
+   "lines": [
+    53
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      3.0
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": 1.25,
+    "steam_low": [
+     [
+      0,
+      0.1
+     ],
+     [
+      0.6,
+      1.0
+     ]
+    ],
+    "boil": 0.8
+   },
+   "camera": {
+    "pos": [
+     0.6668,
+     -1.162,
+     0.7359
+    ],
+    "look": [
+     0.1,
+     0,
+     0.6
+    ],
+    "lens": 36,
+    "pos_to": [
+     0.4564,
+     -1.2428,
+     0.7359
+    ],
+    "look_to": [
+     0.1,
+     0,
+     0.6
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "OFF SCALE",
+     "sub": "POWER",
+     "t": 0.1,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "color": "coral"
+    }
+   ]
+  },
+  {
+   "id": "L53b",
+   "lines": [
+    53
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      2.0
+     ],
+     [
+      1,
+      4.0
+     ]
+    ],
+    "bias": 1.0,
+    "rod_d": 1.5,
+    "steam_low": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -7.3034,
+     -16.4038,
+     2.7556
+    ],
+    "look": [
+     0,
+     0,
+     1.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     -4.344,
+     -17.4228,
+     2.7556
+    ],
+    "look_to": [
+     0,
+     0,
+     1.5
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "OFF SCALE",
+     "sub": "POWER",
+     "t": 0.1,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "color": "coral"
+    }
+   ]
+  },
+  {
+   "id": "L54a",
+   "lines": [
+    54
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 8.0,
+    "bias": 0.6,
+    "rod_d": 1.7,
+    "steam": 1.0,
+    "steam_low": 1.0
+   },
+   "camera": {
+    "pos": [
+     7.01,
+     -24.4467,
+     8.9057
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     2.6584,
+     -25.2925,
+     8.9057
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "OFF SCALE",
+     "sub": "POWER",
+     "t": 0.1,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "color": "coral"
+    }
+   ]
+  },
+  {
+   "id": "L54b",
+   "lines": [
+    54
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 1.2,
+    "rods_in": 8,
+    "rod_d": 0.25,
+    "alarm": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.1125,
+     0.847,
+     2.133
+    ],
+    "look": [
+     0.4,
+     2.0,
+     2.3
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.3171,
+     0.8146,
+     2.133
+    ],
+    "look_to": [
+     0.4,
+     2.0,
+     2.3
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "OFF SCALE",
+     "sub": "POWER",
+     "t": 0.1,
+     "pos": [
+      0.77,
+      0.07
+     ],
+     "color": "coral"
+    }
+   ]
+  },
+  {
+   "id": "L55a",
+   "lines": [
+    55
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 8.0,
+    "bias": 0.6,
+    "rod_d": 1.7,
+    "steam": 1.0,
+    "steam_low": 1.0,
+    "blast_from": -1.4
+   },
+   "camera": {
+    "pos": [
+     -5.2931,
+     -21.2296,
+     4.7996
+    ],
+    "look": [
+     0,
+     0,
+     2.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     -3.045,
+     -21.6666,
+     4.7996
+    ],
+    "look_to": [
+     0,
+     0,
+     2.5
+    ],
+    "shake": {
+     "t": 1.4,
+     "amp": 0.004,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L55b",
+   "lines": [
+    55
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 8.0,
+    "rod_d": [
+     [
+      0,
+      1.7
+     ],
+     [
+      1,
+      2.6
+     ]
+    ],
+    "steam": 1.0,
+    "steam_low": 1.0,
+    "blast_from": -0.5
+   },
+   "camera": {
+    "pos": [
+     5.1611,
+     -7.8258,
+     6.5628
+    ],
+    "look": [
+     1.0,
+     0,
+     5.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     4.0314,
+     -8.3287,
+     6.5628
+    ],
+    "look_to": [
+     1.0,
+     0,
+     5.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "the rods jam",
+     "t": 0.9,
+     "at": [
+      1.0,
+      -0.05,
+      6.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L56a",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 8.0,
+    "steam": 1.0,
+    "steam_low": 1.0,
+    "rod_d": 2.4,
+    "blast_from": 0.0
+   },
+   "camera": {
+    "pos": [
+     -10.1607,
+     -27.9164,
+     13.1752
+    ],
+    "look": [
+     0,
+     0,
+     9.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -7.187,
+     -28.8256,
+     13.1752
+    ],
+    "look_to": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "frac": [
+    0,
+    0.33
+   ],
+   "labels": [
+    {
+     "text": "the reactor's lid",
+     "t": 0.5,
+     "at": [
+      0.0,
+      -0.3,
+      12.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L56b",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "none",
+    "power": 8.0,
+    "steam": 1.0,
+    "steam_low": 1.0,
+    "rod_d": 2.4,
+    "blast_from": 0.6
+   },
+   "camera": {
+    "pos": [
+     25.6489,
+     -30.5671,
+     16.7903
+    ],
+    "look": [
+     0,
+     0,
+     14.0
+    ],
+    "lens": 26,
+    "pos_to": [
+     22.3132,
+     -33.0807,
+     16.7903
+    ],
+    "look_to": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "frac": [
+    0.33,
+    0.66
+   ]
+  },
+  {
+   "id": "L56c",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 8.0,
+    "steam": 1.0,
+    "steam_low": 1.0,
+    "rod_d": 2.4,
+    "blast_from": 0.4
+   },
+   "camera": {
+    "pos": [
+     14.1751,
+     -29.0633,
+     21.5066
+    ],
+    "look": [
+     0,
+     0,
+     11.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     9.9923,
+     -30.7533,
+     21.5066
+    ],
+    "look_to": [
+     0,
+     0,
+     11.0
+    ]
+   },
+   "frac": [
+    0.66,
+    1
+   ],
+   "cards": [
+    {
+     "text": "MORE THAN 1,000 TONS",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L57a",
+   "lines": [
+    57
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": 2.4,
+    "steam": 1.0,
+    "blast_from": 1.9
+   },
+   "camera": {
+    "pos": [
+     -15.1923,
+     -22.5235,
+     15.7738
+    ],
+    "look": [
+     0,
+     0,
+     9.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -11.9098,
+     -24.4187,
+     15.7738
+    ],
+    "look_to": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L57b",
+   "lines": [
+    57
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "wreck": true,
+    "fire": 0.2
+   },
+   "camera": {
+    "pos": [
+     4.5168,
+     -15.9013,
+     17.5078
+    ],
+    "look": [
+     0,
+     -2.0,
+     11.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     2.5382,
+     -16.3947,
+     17.5078
+    ],
+    "look_to": [
+     0,
+     -2.0,
+     11.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "ripping out every pipe",
+     "t": 0.2,
+     "at": [
+      -3.0,
+      0.2,
+      12.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L58a",
+   "lines": [
+    58
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "none",
+    "rod_d": 2.4,
+    "steam": 1.0,
+    "blast_from": 1.3
+   },
+   "camera": {
+    "pos": [
+     -28.9221,
+     -34.468,
+     21.5639
+    ],
+    "look": [
+     0,
+     0,
+     12.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     -25.1608,
+     -37.3024,
+     21.5639
+    ],
+    "look_to": [
+     0,
+     0,
+     12.0
+    ],
+    "shake": {
+     "t": 0.7,
+     "amp": 0.006,
+     "decay": 0.25,
+     "hz": 12
+    }
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L58b",
+   "lines": [
+    58
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "night",
+    "wreck": true,
+    "fire": 1.0,
+    "smoke": 0.5
+   },
+   "camera": {
+    "pos": [
+     133.1368,
+     -183.247,
+     84.9391
+    ],
+    "look": [
+     0,
+     0,
+     45
+    ],
+    "lens": 32,
+    "pos_to": [
+     113.2529,
+     -196.1598,
+     84.9391
+    ],
+    "look_to": [
+     0,
+     0,
+     45
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L59",
+   "lines": [
+    59
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "none",
+    "wreck": true,
+    "fire": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "smoke": 0.3
+   },
+   "camera": {
+    "pos": [
+     -7.4779,
+     -16.7956,
+     23.4269
+    ],
+    "look": [
+     0,
+     0,
+     8.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -4.4478,
+     -17.839,
+     23.4269
+    ],
+    "look_to": [
+     0,
+     0,
+     8.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "red hot",
+     "t": 1.2,
+     "at": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L60",
+   "lines": [
+    60
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "night",
+    "wreck": true,
+    "fire": 1.0,
+    "smoke": 1.0
+   },
+   "camera": {
+    "pos": [
+     -122.8615,
+     -392.5089,
+     163.902
+    ],
+    "look": [
+     20,
+     0,
+     120
+    ],
+    "lens": 30,
+    "pos_to": [
+     -81.0506,
+     -405.2917,
+     163.902
+    ],
+    "look_to": [
+     20,
+     0,
+     120
+    ]
+   },
+   "cards": [
+    {
+     "text": "ABOUT 10 DAYS",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L61a",
+   "lines": [
+    61
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "wreck": true,
+    "fire": 0.6,
+    "smoke": 0.4,
+    "heli": [
+     [
+      0,
+      -60.0
+     ],
+     [
+      1,
+      -30.0
+     ]
+    ],
+    "stack": true
+   },
+   "camera": {
+    "pos": [
+     60.0,
+     -90.0,
+     215.0
+    ],
+    "look": [
+     -40.0,
+     -2.0,
+     200.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     55.0,
+     -84.0,
+     214.0
+    ],
+    "look_to": [
+     -15.0,
+     -2.0,
+     200.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L61b",
+   "lines": [
+    61
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "wreck": true,
+    "fire": 0.6,
+    "smoke": 0.3,
+    "heli": [
+     [
+      0,
+      -1.5
+     ],
+     [
+      1,
+      1.5
+     ]
+    ],
+    "sacks": -3.4,
+    "stack": true
+   },
+   "camera": {
+    "pos": [
+     45.0,
+     -70.0,
+     95.0
+    ],
+    "look": [
+     0.0,
+     -2.0,
+     60.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     40.0,
+     -66.0,
+     92.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "5,000 TONS",
+     "sub": "SAND, CLAY, BORON, LEAD",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L62a",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "map",
+    "view": "map",
+    "line": 0.0
+   },
+   "camera": {
+    "pos": [
+     -2.7878,
+     3.2933,
+     4.5053
+    ],
+    "look": [
+     -2.24,
+     6.4,
+     0
+    ],
+    "lens": 35,
+    "pos_to": [
+     -2.3501,
+     3.2473,
+     4.5053
+    ],
+    "look_to": [
+     -2.24,
+     6.4,
+     0
+    ]
+   },
+   "frac": [
+    0,
+    0.4
+   ],
+   "labels": [
+    {
+     "text": "a nuclear plant in Sweden",
+     "t": 0.3,
+     "at": [
+      -2.24,
+      6.4,
+      0.55
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "text": "TWO DAYS LATER",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L62b",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "map",
+    "view": "monitor",
+    "alarm": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.12,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -1.5,
+     -3.2,
+     1.7
+    ],
+    "look": [
+     0.2,
+     0.3,
+     1.6
+    ],
+    "lens": 26,
+    "pos_to": [
+     -1.2,
+     -2.8,
+     1.7
+    ]
+   },
+   "frac": [
+    0.4,
+    1
+   ],
+   "labels": [
+    {
+     "text": "radiation alarms",
+     "t": 0.5,
+     "at": [
+      0.6,
+      0.0,
+      2.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L63",
+   "lines": [
+    63
+   ],
+   "hero_args": {
+    "set": "map",
+    "view": "map",
+    "line": [
+     [
+      0.1,
+      0.0
+     ],
+     [
+      0.9,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.3042,
+     -4.3624,
+     10.1766
+    ],
+    "look": [
+     1.2,
+     1.9,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     3.165,
+     -4.1478,
+     10.1766
+    ],
+    "look_to": [
+     1.2,
+     1.9,
+     0
+    ]
+   },
+   "labels": [
+    {
+     "text": "Chernobyl",
+     "t": 2.4,
+     "at": [
+      4.76,
+      -2.61,
+      0.55
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "text": "1,100 km",
+     "sub": "",
+     "t": 0.6,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L64",
+   "lines": [
+    64
+   ],
+   "hero_args": {
+    "set": "map",
+    "view": "map",
+    "line": 1.0
+   },
+   "camera": {
+    "pos": [
+     -0.4164,
+     -8.2194,
+     17.9759
+    ],
+    "look": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.5997,
+     -9.9633,
+     21.5711
+    ],
+    "look_to": [
+     0.5,
+     0.5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "L65",
+   "lines": [
+    65
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 0.5,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     0.4927,
+     -0.5451,
+     1.6627
+    ],
+    "look": [
+     0.25,
+     0,
+     1.6
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.3536,
+     -0.5876,
+     1.6627
+    ],
+    "look_to": [
+     0.25,
+     0,
+     1.6
+    ]
+   }
+  },
+  {
+   "id": "L66a",
+   "lines": [
+    66
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.25
+     ]
+    ],
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      1.3
+     ]
+    ],
+    "bias": 1.0
+   },
+   "camera": {
+    "pos": [
+     7.4013,
+     -11.0873,
+     5.2574
+    ],
+    "look": [
+     1.0,
+     0,
+     3.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     5.3787,
+     -12.0304,
+     5.2574
+    ],
+    "look_to": [
+     1.0,
+     0,
+     3.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "1983",
+     "sub": "A NEW REACTOR OF THE SAME TYPE",
+     "t": 0.2,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L66b",
+   "lines": [
+    66
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0.7,
+      0.62
+     ],
+     [
+      1,
+      0.4
+     ]
+    ],
+    "rods_in": 30,
+    "rod_d": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.1118,
+     0.5939,
+     2.1046
+    ],
+    "look": [
+     0.4,
+     2.0,
+     2.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.1402,
+     0.5264,
+     2.1046
+    ],
+    "look_to": [
+     0.4,
+     2.0,
+     2.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "the power rose first",
+     "t": 0.3,
+     "at": [
+      0.4,
+      1.95,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L67",
+   "lines": [
+    67
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.5,
+    "rods_in": 30
+   },
+   "camera": {
+    "pos": [
+     -3.2,
+     -2.8,
+     1.5
+    ],
+    "look": [
+     0.6,
+     1.5,
+     1.1
+    ],
+    "lens": 28,
+    "pos_to": [
+     -2.8,
+     -2.4,
+     1.45
+    ]
+   }
+  },
+  {
+   "id": "L68a",
+   "lines": [
+    68
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0,
+    "rods_in": 211
+   },
+   "camera": {
+    "pos": [
+     2.6,
+     -3.0,
+     1.6
+    ],
+    "look": [
+     0.5,
+     1.5,
+     1.1
+    ],
+    "lens": 28,
+    "pos_to": [
+     2.5,
+     -2.85,
+     1.6
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "L68b",
+   "lines": [
+    68
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "dawn",
+    "wreck": true,
+    "fire": 0.15,
+    "smoke": 0.25
+   },
+   "camera": {
+    "pos": [
+     129.6511,
+     -356.2134,
+     66.5075
+    ],
+    "look": [
+     0,
+     0,
+     40
+    ],
+    "lens": 35,
+    "pos_to": [
+     110.8306,
+     -362.5106,
+     66.5075
+    ],
+    "look_to": [
+     0,
+     0,
+     40
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L69a",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "city",
+    "light": "dawn"
+   },
+   "camera": {
+    "pos": [
+     -20.0,
+     -80.0,
+     25.0
+    ],
+    "look": [
+     20.0,
+     100.0,
+     25.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     -14.0,
+     -74.0,
+     25.0
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "PRIPYAT",
+     "sub": "ABOUT 49,000 PEOPLE",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L69b",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "city",
+    "light": "dawn"
+   },
+   "camera": {
+    "pos": [
+     10.885,
+     63.8262,
+     17.3902
+    ],
+    "look": [
+     -10.0,
+     100.0,
+     13.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     6.9894,
+     61.8413,
+     17.3902
+    ],
+    "look_to": [
+     -10.0,
+     100.0,
+     13.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ]
+  },
+  {
+   "id": "L70",
+   "lines": [
+    70
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": 1.0,
+    "bias": 0.0
+   },
+   "camera": {
+    "pos": [
+     -14.6904,
+     -20.2196,
+     10.6666
+    ],
+    "look": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "lens": 30,
+    "pos_to": [
+     -11.7334,
+     -22.0673,
+     10.6666
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "L71",
+   "lines": [
+    71
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "rod_d": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.7,
+      6.5
+     ]
+    ],
+    "rods_in": 6,
+    "rod_d_in": 6.5,
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     6.1305,
+     -11.5233,
+     7.145
+    ],
+    "look": [
+     1.0,
+     0,
+     4.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     4.0516,
+     -12.2392,
+     7.145
+    ],
+    "look_to": [
+     1.0,
+     0,
+     4.0
+    ]
+   },
+   "cards": [
+    {
+     "text": "18 s → 12 s",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L72",
+   "lines": [
+    72
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": 1.0,
+    "neutrons": false
+   },
+   "camera": {
+    "pos": [
+     0.3254,
+     -0.5217,
+     1.3042
+    ],
+    "look": [
+     0.03,
+     -0.01,
+     1.2
+    ],
+    "lens": 40,
+    "pos_to": [
+     0.2126,
+     -0.572,
+     1.3042
+    ],
+    "look_to": [
+     0.03,
+     -0.01,
+     1.2
+    ]
+   },
+   "labels": [
+    {
+     "text": "the fuel",
+     "t": 0.3,
+     "at": [
+      0.03,
+      -0.01,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L73",
+   "lines": [
+    73
+   ],
+   "hero_args": {
+    "set": "channel",
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.25
+     ]
+    ],
+    "rod_d": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      3.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.6361,
+     -1.9902,
+     2.9062
+    ],
+    "look": [
+     0.25,
+     0,
+     2.6
+    ],
+    "lens": 34,
+    "pos_to": [
+     -0.277,
+     -2.1139,
+     2.9062
+    ],
+    "look_to": [
+     0.25,
+     0,
+     2.6
+    ]
+   },
+   "labels": [
+    {
+     "text": "the rods",
+     "t": 0.3,
+     "at": [
+      0.25,
+      -0.02,
+      4.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L74a",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "wreck": true,
+    "fire": 0.0,
+    "smoke": 0.0,
+    "shelter": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.55
+     ]
+    ],
+    "stack": true
+   },
+   "camera": {
+    "pos": [
+     92.1781,
+     -169.6571,
+     80.9652
+    ],
+    "look": [
+     0,
+     -10,
+     35
+    ],
+    "lens": 32,
+    "pos_to": [
+     74.9844,
+     -178.4178,
+     80.9652
+    ],
+    "look_to": [
+     0,
+     -10,
+     35
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "WITHIN 7 MONTHS",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L74b",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "wreck": true,
+    "fire": 0.0,
+    "smoke": 0.0,
+    "shelter": [
+     [
+      0,
+      0.55
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "stack": true
+   },
+   "camera": {
+    "pos": [
+     -75.1754,
+     -140.2076,
+     89.7232
+    ],
+    "look": [
+     0,
+     -10,
+     35
+    ],
+    "lens": 32,
+    "pos_to": [
+     -56.3224,
+     -149.4029,
+     89.7232
+    ],
+    "look_to": [
+     0,
+     -10,
+     35
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "labels": [
+    {
+     "text": "concrete shell",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -42.0,
+      55.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L75a",
+   "lines": [
+    75
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "wreck": true,
+    "shelter": 1.0,
+    "arch": [
+     [
+      0,
+      0.55
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "stack": false
+   },
+   "camera": {
+    "pos": [
+     238.9692,
+     -411.4958,
+     158.1141
+    ],
+    "look": [
+     -60,
+     0,
+     50
+    ],
+    "lens": 32,
+    "pos_to": [
+     194.3184,
+     -440.4923,
+     158.1141
+    ],
+    "look_to": [
+     -60,
+     0,
+     50
+    ]
+   },
+   "frac": [
+    0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "2016",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L75b",
+   "lines": [
+    75
+   ],
+   "hero_args": {
+    "set": "site",
+    "time": "day",
+    "wreck": true,
+    "shelter": 1.0,
+    "arch": 1.0,
+    "stack": false
+   },
+   "camera": {
+    "pos": [
+     -249.5397,
+     -356.4724,
+     165.7677
+    ],
+    "look": [
+     -60,
+     0,
+     50
+    ],
+    "lens": 32,
+    "pos_to": [
+     -211.2399,
+     -374.3319,
+     165.7677
+    ],
+    "look_to": [
+     -60,
+     0,
+     50
+    ]
+   },
+   "frac": [
+    0.5,
+    1
+   ],
+   "cards": [
+    {
+     "text": "BUILT TO LAST 100 YEARS",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "id": "L76",
+   "lines": [
+    76
+   ],
+   "hero_args": {
+    "set": "panel",
+    "power": 0.0,
+    "rods_in": 211
+   },
+   "camera": {
+    "pos": [
+     1.7165,
+     -0.125,
+     1.17
+    ],
+    "look": [
+     1.5,
+     0.25,
+     0.92
+    ],
+    "lens": 42,
+    "pos_to": [
+     1.6338,
+     -0.1618,
+     1.17
+    ],
+    "look_to": [
+     1.5,
+     0.25,
+     0.92
+    ]
+   }
+  },
+  {
+   "id": "L77",
+   "lines": [
+    77
+   ],
+   "hero_args": {
+    "set": "core",
+    "cut": "half",
+    "power": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      3.0
+     ]
+    ],
+    "bias": 1.0,
+    "steam_low": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.4
+     ]
+    ],
+    "rod_d": [
+     [
+      0,
+      1.25
+     ],
+     [
+      1,
+      2.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     21.0,
+     -40.0,
+     15.5
+    ],
+    "look": [
+     0.0,
+     0.0,
+     8.5
+    ],
+    "lens": 28,
+    "pos_to": [
+     15.5,
+     -33.0,
+     13.0
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     8.5
+    ]
+   }
+  }
+ ]
+}
