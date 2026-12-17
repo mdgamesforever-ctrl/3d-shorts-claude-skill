@@ -290,11 +290,196 @@ def crackle(dur=1.5, seed=28, rate=9.0):
     return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
 
 
+# ------------------------------------------------------------------ machine-room sounds (Chernobyl long video)
+def _tone(n, f, rng, harm=8, tilt=1.0, jitter=0.003):
+    """A harmonic tone whose fundamental f (array or number, Hz) may glide; slight random unsteadiness."""
+    t = np.arange(n) / SR
+    f = np.broadcast_to(np.asarray(f, float), (n,)) * (1 + jitter * np.sin(2 * np.pi * t * 0.37 + rng.uniform(0, 6)))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return sum(np.sin(k * ph + rng.uniform(0, 6)) / k ** tilt for k in range(1, harm + 1)).astype(np.float32)
+
+
+def hum(dur=4.0, seed=31, attack=1.0, release=1.0):
+    """Reactor-hall room tone: transformer/mains hum (50 Hz and its even harmonics, weak), ventilation rumble under
+    200 Hz and a faint air wash.  Steady; meant to sit far under the voice."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    w = rng.standard_normal(n).astype(np.float32)
+    mains = _tone(n, 50.0, rng, 6, 1.4, 0.0005)
+    room = _lp(np.cumsum(w).astype(np.float32) * 0.02, 200)
+    room = _hp(room, 25)
+    out = 0.35 * mains / (np.abs(mains).max() + 1e-9) + room / (np.abs(room).max() + 1e-9) + 0.08 * _bp(w, 300, 1500)
+    out = _fade(out * _wobble(n, rng, 0.3, 0.12), attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def _drone(dur, seed, f_from, f_to, attack, release, k=1.2):
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    # coast-down of a heavy rotor: w = w0 / (1 + k t) mapped onto f_from .. f_to over the event
+    if f_to < f_from:
+        u = t / max(dur, 1e-3)
+        curve = 1.0 / (1.0 + k * 6.0 * u)
+        curve = (curve - curve[-1]) / (curve[0] - curve[-1] + 1e-9)
+        f = f_to + (f_from - f_to) * curve
+    else:
+        f = np.full(n, f_from)
+    blade = _tone(n, f * 6.0, rng, 4, 1.1)                    # blade-pass tone of the impeller (6 vanes)
+    shaft = _tone(n, f, rng, 6, 0.9)
+    w = rng.standard_normal(n).astype(np.float32)
+    water = _bp(w, 120, 1400) * (0.4 + 0.6 * f / max(f_from, 1e-3))
+    out = 0.5 * _lp(blade, 900) / (np.abs(blade).max() + 1e-9) + 0.6 * _lp(shaft, 300) / (np.abs(shaft).max() + 1e-9) + 0.5 * water / (np.abs(water).max() + 1e-9)
+    out = out * (0.35 + 0.65 * (f / max(f_from, 1e-3)) ** 1.5)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def drone(dur=4.0, seed=32, attack=0.8, release=0.8):
+    """The main circulation pumps running: shaft tone at 16.5 Hz (about 1,000 rpm) with its harmonics, the impeller's
+    blade-pass tone and the broadband rush of water through the casing."""
+    return _drone(dur, seed, 16.5, 16.5, attack, release)
+
+
+def drone_down(dur=4.0, seed=33, attack=0.3, release=0.6):
+    """The same pumps coasting down: pitch and level fall along a friction curve as the rotor loses speed."""
+    return _drone(dur, seed, 16.5, 7.0, attack, release)
+
+
+def spin_down(dur=4.0, seed=34, attack=0.3, release=0.8):
+    """Turbine-generator coasting down from 3,000 rpm (50 Hz shaft): steam-blade whine and shaft tone falling slowly."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 50.0 / (1.0 + 0.18 * t)
+    whine = _tone(n, f * 12.0, rng, 3, 1.2)
+    shaft = _tone(n, f, rng, 5, 1.0)
+    w = rng.standard_normal(n).astype(np.float32)
+    air = _bp(w, 200, 2500) * (f / 50.0)
+    out = 0.35 * whine / (np.abs(whine).max() + 1e-9) + 0.7 * _lp(shaft, 400) / (np.abs(shaft).max() + 1e-9) + 0.35 * air / (np.abs(air).max() + 1e-9)
+    out = _fade(out * (0.4 + 0.6 * f / 50.0), attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def clunk(dur=0.9, seed=35):
+    """A big steam stop valve slamming shut: a dull heavy metal knock (body 80-140 Hz), a short ring of the valve body
+    (modes 380-1500 Hz, under 0.2 s) and nothing after."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    knock = _bp(rng.standard_normal(n).astype(np.float32), 300, 3500) * _env(n, 0.0008, 0.01)
+    body = np.sin(2 * np.pi * np.cumsum(85 + 60 * np.exp(-t * 35)) / SR) * _env(n, 0.001, 0.08)
+    ring = np.zeros(n, np.float32)
+    for f, d, a in ((380, 0.18, 0.3), (720, 0.11, 0.25), (1130, 0.07, 0.18), (1500, 0.05, 0.12)):
+        ring += (a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * np.exp(-t / d)).astype(np.float32)
+    out = 0.7 * knock + 1.0 * body + 0.4 * ring * np.minimum(1.0, t / 0.001).astype(np.float32)
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.05 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.9).astype(np.float32)
+
+
+def motor(dur=2.0, seed=36, attack=0.15, release=0.2):
+    """Control-rod drive servos running: an electric motor's tone (~ 150 Hz with harmonics), a gearbox whine near 900 Hz
+    and a light mechanical rattle; many drives at once blur into one steady whir."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    tone = _tone(n, 150.0, rng, 6, 1.0, 0.002)
+    gear = _tone(n, 905.0, rng, 2, 1.0, 0.004)
+    w = rng.standard_normal(n).astype(np.float32)
+    rattle = _bp(w, 1500, 5000) * _wobble(n, rng, 18.0, 0.6)
+    out = 0.6 * _lp(tone, 1200) / (np.abs(tone).max() + 1e-9) + 0.22 * gear / (np.abs(gear).max() + 1e-9) + 0.12 * rattle / (np.abs(rattle).max() + 1e-9)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
+
+
+def buzzer(dur=1.2, seed=37, attack=0.004, release=0.01):
+    """An electromechanical alarm buzzer: a harsh 220 Hz buzz (rich odd harmonics, a vibrating armature), on and off
+    twice a second.  Plain, not a siren."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    ph = 2 * np.pi * 220.0 * t
+    x = np.tanh(3.0 * np.sin(ph)) + 0.15 * np.sin(3 * ph + 0.4)
+    gate = ((t * 2.0) % 1.0 < 0.55).astype(np.float32)
+    g = np.convolve(gate, np.ones(int(0.004 * SR)) / int(0.004 * SR), mode="same")
+    out = _bp(x.astype(np.float32), 180, 3200) * g
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
+
+
+def rumble(dur=3.0, seed=38, attack=0.6, release=0.5):
+    """Deep rumble of the core running away: brown noise under 90 Hz swelling, with a faint low groan of the structure."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n).astype(np.float32)
+    brown = _hp(_lp(np.cumsum(w).astype(np.float32) * 0.02, 90), 22)
+    groan = np.sin(2 * np.pi * np.cumsum(38 + 6 * np.sin(2 * np.pi * t * 0.4)) / SR) * 0.25
+    sw = np.clip(t / max(dur, 1e-3), 0, 1) ** 1.5
+    out = (brown / (np.abs(brown).max() + 1e-9) + groan) * (0.35 + 0.65 * sw)
+    out = _fade(out.astype(np.float32), attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.85).astype(np.float32)
+
+
+def blast(dur=2.4, seed=39):
+    """A steam explosion heard from close by, in air: a hard broadband onset, a heavy low body (30-90 Hz, ~0.5 s) and a
+    short debris rattle (falling concrete and metal, 1-4 kHz) that dies within two seconds.  No long boom tail."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n).astype(np.float32)
+    crack = _lp(_bp(w, 400, 9000), 7000) * _env(n, 0.0015, 0.03)
+    body = np.sin(2 * np.pi * np.cumsum(32 + 70 * np.exp(-t * 9)) / SR) * _env(n, 0.004, 0.35)
+    low = _lp(w, 120) * _env(n, 0.01, 0.5)
+    deb = np.zeros(n, np.float32)
+    m = int(0.012 * SR)
+    for _ in range(rng.poisson(26)):
+        i = int(SR * (0.25 + rng.gamma(1.6, 0.25)))
+        if i + m < n:
+            deb[i:i + m] += _bp(rng.standard_normal(m).astype(np.float32), 900, 4000) * _env(m, 0.0005, 0.003) * rng.uniform(0.1, 0.5)
+    out = 0.8 * crack + 1.0 * body + 0.6 * low / (np.abs(low).max() + 1e-9) + 0.5 * deb
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.2 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.95).astype(np.float32)
+
+
+def fire(dur=4.0, seed=40, attack=1.0, release=1.0):
+    """Burning graphite heard from a distance: a soft low roar of hot air rising (brown noise 40-400 Hz, breathing) and
+    sparse small pops.  No flames are shown or heard roaring."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    w = rng.standard_normal(n).astype(np.float32)
+    roar = _bp(np.cumsum(w).astype(np.float32) * 0.02, 40, 400) * _wobble(n, rng, 1.2, 0.4)
+    pops = np.zeros(n, np.float32)
+    m = int(0.006 * SR)
+    for _ in range(rng.poisson(5.0 * dur)):
+        i = int(rng.uniform(0, n - m))
+        pops[i:i + m] += _bp(rng.standard_normal(m).astype(np.float32), 800, 5000) * _env(m, 0.0003, 0.0015) * rng.uniform(0.2, 0.7)
+    out = roar / (np.abs(roar).max() + 1e-9) + 0.5 * pops
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def rotor(dur=4.0, seed=41, attack=1.0, release=1.0):
+    """A heavy helicopter heard from a few hundred metres: low blade-slap pulses at ~16 Hz (5 blades x 3.2 turns a
+    second) through low-passed noise, and a faint turbine whine.  Distant and soft."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n).astype(np.float32)
+    pulse = (0.5 + 0.5 * np.cos(2 * np.pi * 16.0 * t)) ** 6
+    slap = _lp(w, 500) * pulse
+    whine = np.sin(2 * np.pi * np.cumsum(np.full(n, 1650.0) * (1 + 0.002 * np.sin(2 * np.pi * 0.3 * t))) / SR) * 0.04
+    out = slap / (np.abs(slap).max() + 1e-9) + whine + 0.2 * _lp(w, 200)
+    out = _fade(out * _wobble(n, rng, 0.3, 0.2), attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
 KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop,
          "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click,
          "ocean": ocean, "sea": sea, "engine": engine, "wind": wind, "hullbang": hullbang, "collapse": collapse,
-         "farbang": farbang, "crackle": crackle}
-SUSTAINED = ("flow", "hiss", "gurgle", "ocean", "sea", "engine", "wind", "crackle")
+         "farbang": farbang, "crackle": crackle, "hum": hum, "drone": drone, "drone_down": drone_down, "spin_down": spin_down,
+         "clunk": clunk, "motor": motor, "buzzer": buzzer, "rumble": rumble, "blast": blast, "fire": fire, "rotor": rotor}
+SUSTAINED = ("flow", "hiss", "gurgle", "ocean", "sea", "engine", "wind", "crackle", "hum", "drone", "drone_down", "spin_down",
+             "motor", "buzzer", "rumble", "fire", "rotor")
 
 
 def place(events, total_seconds):

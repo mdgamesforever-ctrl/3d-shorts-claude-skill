@@ -1,0 +1,97 @@
+# The Button That Blew Up Chernobyl
+# One narration line per row, exactly as the user wrote it. "# [CHn ...]" rows mark chapters (title cards + YouTube
+# timestamps); "# voice-group" rows start a new Gemini request ("# voice-group: <note>" adds a delivery note for that
+# request only). say.json maps caption text to spoken text ("AZ-5" is spoken "A Z Five").
+# Wording changed after the fact check, with the user's OK (Dec 15, 2026): line 26 "about nine hours" (was "almost ten");
+# line 54 "more than a thousand tons" (WNA 1,000 t, INSAG-7 2,000 t); line 55 "tilted steeply" (was "almost on its edge");
+# lines 57-58 "glows red hot" / "radioactive smoke poured out" (WNA: the graphite itself most likely did not burn).
+# Lines 7b, 26b, 36b, 58b-e and 67b added by the user after the first read came out at 6:36 (facts checked, brief.md).
+# voice-group
+# [CH0 HOOK]
+This is the moment a nuclear reactor tore itself open.
+And investigators believe it was set off by the one button built to shut it down.
+So how does a safety button blow up a reactor?
+To find out, we have to go inside.
+# [CH1 THE MACHINE]
+Chernobyl, Reactor Number Four. Soviet Ukraine, April 1986.
+The core is a giant stack of graphite blocks, seven meters tall and almost twelve meters wide.
+Through it run more than sixteen hundred metal tubes, each one packed with uranium fuel.
+Inside each tube, the uranium is packed into thousands of small ceramic pellets.
+When a uranium atom splits, it fires out neutrons. If one hits another atom, that atom splits too.
+But fast neutrons mostly miss. The graphite slows them down, so they hit.
+Water is pumped up through every tube. It carries the heat away, boils, and the steam spins the turbines.
+And the water does one more job. It soaks up some of the neutrons.
+Here is the flaw. When that water turns to steam, it soaks up far fewer.
+More steam means more neutrons. More neutrons means more heat. More heat means more steam.
+Engineers call this a positive void coefficient. In this reactor, at low power, it was dangerously strong.
+The brakes are the control rods. Two hundred and eleven of them, filled with boron carbide, which swallows neutrons.
+Push them in, and the reaction slows. Pull them out, and it speeds up.
+But under most rods hangs something strange: a graphite tip, four and a half meters long.
+It was there to save neutrons. When a rod is pulled out, the graphite fills the gap, so water can't, and the reactor makes more power.
+Remember this tip. Everything comes back to it.
+# voice-group
+# [CH2 THE TEST]
+That night, the crew was running a safety test.
+If the plant ever lost power, the huge cooling pumps would stop, and the backup diesel generators needed about a minute to take over.
+A minute without cooling water is a minute too long.
+The idea was simple: let the turbine keep spinning on its own momentum, and use that last bit of electricity to run the pumps until the diesels catch up.
+To test it, the reactor had to run at low power.
+The test was planned for the afternoon of April twenty-fifth, but the grid in Kyiv still needed the electricity.
+So it was pushed back about nine hours, into the night shift.
+Even the emergency core cooling system was switched off, so it couldn't interfere with the test.
+# [CH3 THE DIVE]
+Just after midnight, the power was lowered for the test.
+Then it fell much further than planned, almost to zero.
+And inside the fuel, something else was building up: xenon.
+Xenon is a gas the fuel makes by itself, and it swallows neutrons even better than the rods do.
+At full power, the reaction burns it away as fast as it forms. At low power, it piles up.
+The reactor was choking on its own poison.
+To bring the power back, the operators pulled rods out. Then more. Then more.
+The rules said at least fifteen rods' worth had to stay in the core. That night, there were far fewer.
+The power crawled back to about two hundred megawatts, a fraction of what the test plan called for, and a level where this reactor was unstable.
+Almost every brake was now out. Each graphite tip sat inside the core, and below it, at the very bottom of the tube, there was only water.
+And all eight main pumps were running, pushing so much water through the core that it sat just below boiling.
+# [CH4 THE TEST STARTS]
+One twenty-three in the morning. The test begins.
+The steam to the turbine is shut off. The turbine coasts down, and the pumps it powers begin to slow.
+Less water flows through the core. The water inside gets hotter, and it starts to boil.
+More steam. Fewer neutrons absorbed. More power.
+The loop has started, and almost none of the brakes are in the core to stop it.
+# voice-group: When you reach the line that begins "Two plant workers died", read it and the line after it more slowly, plainly and with quiet respect: they are about people who died and a city that was left. Then return to the calm documentary pace.
+# [CH5 THE BUTTON]
+Thirty-six seconds into the test, someone presses the emergency button: AZ-5.
+All the control rods start moving down at once.
+But they move slowly. About eighteen seconds to go all the way in.
+And the first thing to reach the bottom of the core is not boron. It's the graphite tip.
+The tip pushes the water out of the bottom of each tube.
+The water was absorbing neutrons. The graphite speeds the reaction up.
+For a few seconds, the brakes act like an accelerator.
+Most investigators now believe this was the trigger. A few argue the surge had already begun before the button was pressed.
+Three seconds after the button, the alarms report the power rising too fast.
+In the lower core, the water flashes into steam. More steam, more power.
+In a few more seconds, the reactor is running at many times its full design power.
+The fuel shatters. The tubes burst. The rods jam, only partly in.
+The steam blasts upward and throws the reactor's lid, a steel and concrete disk weighing more than a thousand tons, into the air.
+It falls back, tilted steeply, ripping out every pipe that was attached to it.
+Moments later, a second explosion throws burning graphite and fuel into the night.
+Air rushes into the open core. The graphite glows red hot.
+For about ten days, radioactive smoke poured out of it.
+Helicopters dropped about five thousand tons of sand, clay, boron and lead onto the open core.
+Two days later, a nuclear plant in Sweden, more than a thousand kilometers away, saw its radiation alarms go off.
+The radiation wasn't theirs. It came from Chernobyl.
+That is how the rest of the world found out.
+# [CH6 THE WARNING]
+The worst part? This flaw had been seen before.
+In 1983, at a brand-new reactor of the same type, pushing in the rods made the power rise first instead of drop.
+It was reported. But the rods were never fixed, and the operators were never clearly warned.
+# [CH7 AFTER]
+Two plant workers died that night. Twenty-eight more died from radiation sickness in the months that followed.
+The next day, the nearby city of Pripyat, home to about forty-nine thousand people, was evacuated. No one ever moved back.
+Every reactor of this type was changed.
+The rods were made to go in faster, and more of them had to stay in the core at all times.
+The fuel was changed so that steam would add far less power.
+And the rods were redesigned, so pushing the button could never start a surge again.
+Within seven months, the ruined reactor was sealed inside a concrete shell, built in a hurry and never meant to last forever.
+Today, the wreck sits under a steel arch, slid into place in 2016, built to last a hundred years.
+Inside it is a reactor that was built to be stopped by one button.
+And on that night, the button is what set it off.
