@@ -1,0 +1,103 @@
+# The First Aid Chemical That Sank a Nuclear Submarine (Kursk, 2000)
+# One narration line per row, as the user wrote it. "# [CHn ...]" rows mark chapters (on-screen titles + YouTube
+# timestamps); "# voice-group" rows start a new Gemini request (each at most about 3 minutes of audio, 30 s apart);
+# "# voice-group: <note>" adds a delivery note for that request only. say.json maps caption text to spoken text.
+# Fact-check fixes (brief.md, "Changes"): 21 "about a ton" (was "about one and a half tons"); 27 "in torpedoes";
+# 31 "into the torpedo tube" (was "into the torpedo's casing"); 59 "It seems it was never used" (was "It seems the
+# attempt never worked"); 68 "the fleet did not start a search" (was "nobody raised the alarm"); 72 "within about a day";
+# 75 "More than a year later" (was "A year later").
+# voice-group
+# [CH0 HOOK]
+One of the biggest attack submarines ever built was sunk by the same chemical you put on a cut.
+Hydrogen peroxide. Only this version was strong enough to power a torpedo.
+So how does a first aid chemical sink a nuclear submarine?
+To find out, we have to go inside.
+# [CH1 THE GIANT]
+August twelfth, 2000. The Barents Sea, north of Russia.
+This is the Kursk, a nuclear-powered submarine one hundred and fifty-four meters long.
+That's as long as one and a half football fields.
+It was built to hunt aircraft carriers, and many believed it could not be sunk.
+It has two hulls. A light outer hull shapes it for speed. Inside it, a thick steel pressure hull keeps the ocean out.
+The inside is split into compartments by heavy steel walls, so if one part floods, it can be sealed off from the rest.
+In the middle, two nuclear reactors. At the back, the turbines that drive the propellers.
+And at the very front, the torpedo room.
+That morning, the Kursk was part of the Russian Navy's first major exercise in more than ten years.
+Its crew had just been named the best submarine crew in Russia's Northern Fleet.
+Its task: fire practice torpedoes at a warship on the surface.
+But even for an exercise, it carried a full load of real combat weapons.
+# [CH2 THE TORPEDO]
+The practice torpedo is eleven meters long and sixty-five centimeters wide.
+It carries no warhead. But it still carries its fuel.
+Kerosene in one tank. And in another, high-test peroxide.
+It is hydrogen peroxide, the same chemical as in a first aid bottle, but many times stronger.
+And this torpedo carries about a ton of it.
+The weak kind fizzes on a cut. The strong kind, when it touches certain metals, tears itself apart into steam and pure oxygen, and gets extremely hot.
+Metals like copper and brass act as a trigger, splitting the peroxide apart without being used up.
+Peroxide gives a torpedo its own oxygen, so its engine can burn fuel underwater, where there is no air.
+Inside the torpedo, that reaction is controlled. It feeds hot gas to an engine that spins the propellers.
+As long as the peroxide stays inside its tank.
+Britain stopped using this fuel in torpedoes after a peroxide torpedo blew up aboard one of its own submarines in 1955.
+Russia kept using it.
+# voice-group: When you reach the line that begins "Most of the one hundred and eighteen men", read that one line more slowly, plainly and with quiet respect, then return to the calm documentary pace.
+# [CH3 THE LEAK]
+Eleven twenty-eight in the morning. A practice torpedo is loaded in its tube.
+Investigators believe a faulty weld on its peroxide tank gives way, perhaps weakened by rough handling.
+Peroxide leaks into the torpedo tube and touches the metal around it.
+It breaks down instantly into steam, oxygen and heat, far too fast for anything to hold it.
+In a closed metal tube, there is nowhere for that gas to go.
+The pressure bursts the kerosene tank. Kerosene meets pure oxygen and heat.
+The torpedo explodes with the force of up to two hundred and fifty kilograms of TNT.
+The blast blows off both doors of the torpedo tube, the inner one and the outer one.
+Fire sweeps through the torpedo room. The steel wall behind it is torn apart, and the control room next to it is badly damaged.
+The men in the control room, who could have sent the submarine back to the surface, are killed or knocked out.
+To surface, a submarine blasts compressed air into its ballast tanks, pushing out the water so it floats up. No one is left to do it.
+The sea pours in through the open tube.
+Heavy at the front, the Kursk noses down and sinks toward the seabed, about a hundred meters below.
+At that depth, the water presses on the hull with about a hundred tons on every square meter.
+# [CH4 THE SECOND BLAST]
+The torpedo room holds many more weapons, and these have real warheads.
+And the fire is still burning around them.
+Heat soaks into the torpedoes around it. Experts think it takes about two minutes for that heat to set them off.
+Two minutes and fifteen seconds after the first explosion, several of those warheads explode at once.
+This blast is about two hundred and fifty times bigger than the first, equal to several tons of TNT.
+Seismometers across northern Europe record it. It is picked up as far away as Alaska.
+It rips a huge hole in the front of the submarine. The front compartments are crushed and flooded.
+Most of the one hundred and eighteen men aboard are killed within those two minutes.
+Far behind, the two reactors shut down safely, exactly as designed.
+The Kursk now lies on the seabed, its bow torn open.
+# voice-group: This whole part is about sailors who died. Read all of it a little more slowly than before, plainly, quietly and with deep respect. No drama, no emotion played up; steady and gentle, with calm breaths between lines.
+# [CH5 THE NINTH COMPARTMENT]
+But the steel walls between the compartments did their job. Not everyone was gone.
+At the very back, in the ninth compartment, twenty-three sailors were still alive.
+It is a small space at the end of the ship, packed with machinery.
+They had moved there from the compartments in front of it.
+One of them wrote a note: twenty-three men, in the ninth compartment, none able to reach the surface.
+The last time written on it was a quarter to four in the afternoon. The rest was written in the dark.
+Above them was an escape hatch. A few planned to try it. It seems it was never used.
+The lights were out, the air was cold, and seawater was slowly coming in.
+Every hour, the air got thinner, and the carbon dioxide built up.
+Now they needed oxygen.
+Submarines carry chemical cartridges for this. The compound inside releases oxygen and soaks up the carbon dioxide we breathe out.
+But that compound has a deadly weakness. It reacts violently with water.
+Investigators believe a cartridge fell into the oily seawater on the floor.
+It burst into flames. The fire flashed through the compartment and burned up the last of the oxygen.
+Evidence suggests the twenty-three survived for more than six hours.
+# [CH6 THE RESCUE]
+On the surface, the fleet did not start a search until the Kursk missed a scheduled radio check, more than six hours after the explosions.
+Russian rescue submarines tried again and again to lock onto the rear hatch. They failed.
+Britain and Norway offered divers and a rescue submarine.
+For days, Russia turned down the help.
+When Norwegian divers finally arrived, they opened the rear hatch within about a day.
+The ninth compartment was flooded. There were no survivors.
+It was nine days after the sinking.
+# voice-group
+# [CH7 AFTER]
+More than a year later, a salvage team cut away the shattered bow and lifted the rest of the Kursk from the seabed.
+From the wreckage, investigators traced the first explosion to the middle of the practice torpedo.
+For months, Russian officials had blamed a collision with a foreign submarine.
+The investigation found no sign of one. The final report blamed a peroxide leak.
+It also found the navy had been slow and unprepared to respond.
+Russia's navy took peroxide torpedoes out of service.
+All one hundred and eighteen men aboard were lost.
+One of the biggest attack submarines ever built, a giant made to sink aircraft carriers,
+was sunk from the inside, by a leak of the same chemical you put on a cut.
