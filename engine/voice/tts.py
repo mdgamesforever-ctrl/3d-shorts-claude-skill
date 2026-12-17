@@ -32,8 +32,12 @@ def read_lines(path):
     return read_script(path)[0]
 
 
+GROUP_NOTES = {}                      # first line index of a voice group -> extra delivery note ("# voice-group: <note>")
+
+
 def read_script(path):
-    """-> (lines, group_starts, chapters).  A "# voice-group" comment row starts a new Gemini request at the next line
+    """-> (lines, group_starts, chapters).  "# voice-group: <note>" also stores <note> in GROUP_NOTES (sent with that
+    group's request only, e.g. "read the line about the deaths more slowly").  A "# voice-group" comment row starts a new Gemini request at the next line
     (long scripts: free keys allow ~10 requests a day, and one very long take drifts); "# [CH3 THE JOINT]" rows mark
     chapters -> [(first line index, "CH3", "THE JOINT")].  Without markers there is one group starting at line 0."""
     import re
@@ -42,6 +46,9 @@ def read_script(path):
         ln = ln.strip()
         if ln.lower().startswith("# voice-group"):
             groups.append(len(out))
+            note = ln[len("# voice-group"):].lstrip(" :").strip()
+            if note:
+                GROUP_NOTES[len(out)] = note
             continue
         m = re.match(r"#\s*\[(CH\w*)\s+([^\]]+)\]", ln)
         if m:
@@ -197,6 +204,19 @@ KIND = "short vertical explainer video"
 VOICE = "Charon"                      # Unsealed Lab voice for ALL videos, Shorts and long (CLAUDE.md)
 
 
+def load_say(script_path):
+    """<project>/say.json {"AZ-5": "A Z Five"}: caption text -> what the voice says.  Captions keep the script text;
+    only the text sent to the voice engine (and matched against the take) is replaced."""
+    p = os.path.join(os.path.dirname(os.path.abspath(script_path)), "say.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+def spoken(text, say):
+    for k, v in say.items():
+        text = text.replace(k, v)
+    return text
+
+
 def gemini_prompt(lines, style):
     """One prompt for the whole script (or one voice group): director's notes + the transcript, one script line per line."""
     return ("# DIRECTOR'S NOTES\n"
@@ -264,9 +284,22 @@ def _align(words, lines):
     """-> [(start, end, coverage)] per line: script tokens matched to transcript tokens in order (difflib)."""
     import difflib, re
 
+    nums = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve "
+                                            "thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+
     def norm(t):
         t = re.sub(r"(\d),(\d)", r"\1\2", t.lower()).replace("-", " ")
-        return re.findall(r"[a-z']+|\d+", t)
+        toks = [nums.get(w, w) for w in re.findall(r"[a-z']+|\d+", t)]
+        out, run = [], []                          # spelled letters "a z" -> "az" (Whisper writes "AZ5" for "A Z Five")
+        for w in toks + [""]:
+            if len(w) == 1 and w.isalpha():
+                run.append(w)
+                continue
+            out += ["".join(run)] if len(run) > 1 else run
+            run = []
+            if w:
+                out.append(w)
+        return out
     aw, ai = [], []
     for i, (_, _, w) in enumerate(words):
         for tok in norm(w):
@@ -296,6 +329,8 @@ def asr_line_times(take_path, a, lines):
     at its own words."""
     cache = take_path + ".asr.json"
     model = None
+    if os.path.exists(cache) and os.path.getmtime(cache) < os.path.getmtime(take_path):
+        os.remove(cache)                           # a re-recorded take with the same prompt (same name): stale words
     if os.path.exists(cache):
         words = json.load(open(cache))
     else:
@@ -430,6 +465,38 @@ def split_take(a, lines, frame=0.01, min_gap=0.07, hints=None):
     return segs, rep
 
 
+def snap_to_silence(a, segs, quiet_db=-40.0, run=0.15, reach=1.2):
+    """Move every cut outward to real silence: a line starts after the last >= `run` s of quiet before it and ends at
+    the first >= `run` s of quiet after it (searched up to `reach` s, never into the neighbour line).  The splitter can
+    take a short dip inside a word for a pause ("One twenty-three" lost "One twen-"); this never lets a cut clip a word."""
+    fr = int(0.01 * RATE)
+    n = len(a) // fr
+    db = 20 * np.log10(np.sqrt((a[:n * fr].reshape(n, fr) ** 2).mean(1)) + 1e-9)
+    quiet = db < quiet_db
+    need = int(run / 0.01)
+
+    def quiet_run_ends_at(i):                     # frames i-need .. i-1 all quiet
+        return i - need >= 0 and quiet[i - need:i].all()
+
+    out = []
+    for k, (b, e) in enumerate(segs):
+        lo = out[-1][1] if out else 0.0
+        hi = segs[k + 1][0] if k + 1 < len(segs) else len(a) / RATE
+        i = int(b / 0.01)
+        i0 = max(int(lo / 0.01) + 1, i - int(reach / 0.01))
+        while i > i0 and not quiet_run_ends_at(i):
+            i -= 1
+        j = int(e / 0.01)
+        j1 = min(int(hi / 0.01) - 1, j + int(reach / 0.01), n - need)
+        while j < j1 and not quiet[j:j + need].all():
+            j += 1
+        nb, ne = min(b, i * 0.01), max(e, j * 0.01)
+        if abs(nb - b) > 0.04 or abs(ne - e) > 0.04:
+            print(f"split: line {k} cut moved to silence: start {b:.2f}->{nb:.2f}, end {e:.2f}->{ne:.2f}", flush=True)
+        out.append((nb, ne))
+    return out
+
+
 def gemini_lines(lines, outdir, takes_dir, style, first=0, report="split_report.json"):
     """Whole script (or one voice group starting at script line `first`) -> one cached take -> per-line clips (also
     written to <out>/lines/NN.wav) and natural gaps."""
@@ -457,6 +524,7 @@ def gemini_lines(lines, outdir, takes_dir, style, first=0, report="split_report.
     if junk:
         print(f"gemini: dropped {junk:.2f} s of non-speech junk at the end of the take")
     segs, rep = split_take(a, lines, hints=asr_line_times(p, a, lines))
+    segs = snap_to_silence(a, segs)
     pad_in, pad_out = 0.03, 0.06                       # keep soft onsets / tails
     clips, gaps = [], []
     for k, (b, e) in enumerate(segs):
@@ -551,6 +619,7 @@ def main():
         print("wrote", a.outdir + "/audition_speaker00..11.wav")
         return
     lines, groups, chapters = read_script(a.script)
+    say = load_say(a.script)
     chap_starts = {c[0] for c in chapters if c[0] > 0}
     if not lines:
         sys.exit("script.txt has no lines")
@@ -571,7 +640,8 @@ def main():
         bounds = groups + [len(lines)]
         for gi in range(len(groups)):                  # one request per voice group (cached), split into its lines
             g0, g1 = bounds[gi], bounds[gi + 1]
-            c_, g_, pad_in, pad_out = gemini_lines(lines[g0:g1], a.outdir, takes_dir, style, first=g0,
+            st = style + (" " + GROUP_NOTES[g0] if g0 in GROUP_NOTES else "")
+            c_, g_, pad_in, pad_out = gemini_lines([spoken(x, say) for x in lines[g0:g1]], a.outdir, takes_dir, st, first=g0,
                                                    report="split_report.json" if len(groups) == 1 else f"split_report_g{gi}.json")
             clips += c_
             gaps += g_ + ([a.group_gap] if g1 < len(lines) else [])
@@ -595,7 +665,7 @@ def main():
             chunks.append(np.zeros(int(gap * RATE), np.float32))
             t += gap
     for i, text in enumerate(lines if a.engine != "gemini" else []):
-        w = take(text, a.engine, a.speaker, a.speed, takes_dir)
+        w = take(spoken(text, say), a.engine, a.speaker, a.speed, takes_dir)
         meta.append({"id": i, "text": text, "start": round(t, 3), "end": round(t + len(w) / RATE, 3)})
         chunks.append(w)
         t += len(w) / RATE
