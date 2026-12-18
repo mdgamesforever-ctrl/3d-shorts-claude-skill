@@ -101,10 +101,13 @@ def _coords(nt, scale=(1, 1, 1), kind="Object", x=-900):
     return mp.outputs[0]
 
 
+NOISE_DETAIL_MAX = 2.5       # octaves cost render time on every pixel and sample; beyond ~2.5 nothing shows at 1080p
+
+
 def _noise(nt, vec, scale, detail=4.0, rough=0.55, x=-500, y=0):
     nz = _node(nt, "ShaderNodeTexNoise", x, y)
     nz.inputs["Scale"].default_value = scale
-    nz.inputs["Detail"].default_value = detail
+    nz.inputs["Detail"].default_value = min(detail, NOISE_DETAIL_MAX)
     nz.inputs["Roughness"].default_value = rough
     nt.links.new(vec, nz.inputs["Vector"])
     return nz
@@ -1604,7 +1607,7 @@ def env_seabed(fill=1.0):
     w = world_grad("#173b3c", "#010303", strength=0.2)
     exposure(1.4)
     light("deep_sky", "SUN", (0, 0, 50), (0.1, 0.05, 0), 0.6 * fill, "#9cc9c0", size=20.0)
-    light("deep_side", "SUN", (0, -50, 10), (0.1, 0.05, 0), 0.9 * fill, "#cfe2dc", size=12.0)
+    light("deep_side", "SUN", (0, -50, 10), (0.1, 0.05, 0), 0.9 * fill, "#cfe2dc", size=12.0, shadow=False)
     return w
 
 

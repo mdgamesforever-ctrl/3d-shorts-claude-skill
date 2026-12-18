@@ -1,0 +1,8545 @@
+{
+ "title": "The First Aid Chemical That Sank a Nuclear Submarine",
+ "format": "landscape",
+ "max_length": 600,
+ "hero": {
+  "script": "hero.py"
+ },
+ "render": {
+  "eevee": {
+   "use_raytracing": false,
+   "shadow_ray_count": 1,
+   "shadow_step_count": 4,
+   "shadow_resolution_scale": 0.5
+  }
+ },
+ "keep_frames": true,
+ "caption_snap": true,
+ "title_card": false,
+ "title_card_long": {
+  "line": 3,
+  "kicker": "UNSEALED LAB",
+  "title": "The First Aid Chemical That Sank a Nuclear Submarine",
+  "sub": "K-141 Kursk, August 12, 2000",
+  "hold": 2.2
+ },
+ "voice": {
+  "name": "Charon",
+  "kind": "long documentary video",
+  "chapter_gap": 0.6,
+  "group_gap": 0.5,
+  "gap_max": 0.75
+ },
+ "sound": {
+  "cut_whoosh": false,
+  "reveal_fx": false,
+  "label_ticks": false,
+  "music": "doc",
+  "moods": {
+   "CH0": "hook",
+   "CH1": "design",
+   "CH2": "joint",
+   "CH3": "pressure",
+   "CH4": "dive88",
+   "CH5": "after",
+   "CH6": "winter",
+   "CH7": "learned"
+  },
+  "mood_at": [],
+  "music_under_db": 16,
+  "lead": 0.0,
+  "tail": 0.35,
+  "end_fade": 0.25,
+  "fade_out": 0.0,
+  "events": [
+   {
+    "shot": "flash",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 1.0
+   },
+   {
+    "shot": "L00a",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.056
+   },
+   {
+    "shot": "L00a",
+    "t": 0.0,
+    "kind": "flow",
+    "gain": -36,
+    "dur": 2.056
+   },
+   {
+    "shot": "L00b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.057
+   },
+   {
+    "shot": "L00b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.057
+   },
+   {
+    "shot": "L00c",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.056
+   },
+   {
+    "shot": "L00c",
+    "t": 0.0,
+    "kind": "flow",
+    "gain": -36,
+    "dur": 2.056
+   },
+   {
+    "shot": "L01a",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.7
+   },
+   {
+    "shot": "L02",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 3.73
+   },
+   {
+    "shot": "L02",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 3.73
+   },
+   {
+    "shot": "L03",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.29
+   },
+   {
+    "shot": "L04b",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 2.1
+   },
+   {
+    "shot": "L04b",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 2.1
+   },
+   {
+    "shot": "L05a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.8
+   },
+   {
+    "shot": "L05a",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.8
+   },
+   {
+    "shot": "L05b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.8
+   },
+   {
+    "shot": "L05b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.8
+   },
+   {
+    "shot": "L06",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 2.62
+   },
+   {
+    "shot": "L06",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 2.62
+   },
+   {
+    "shot": "L07a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.37
+   },
+   {
+    "shot": "L07a",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.37
+   },
+   {
+    "shot": "L07b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.37
+   },
+   {
+    "shot": "L07b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.37
+   },
+   {
+    "shot": "L08a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.64
+   },
+   {
+    "shot": "L08b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.641
+   },
+   {
+    "shot": "L08c",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.64
+   },
+   {
+    "shot": "L09a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 3.45
+   },
+   {
+    "shot": "L09b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 3.45
+   },
+   {
+    "shot": "L10a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.52
+   },
+   {
+    "shot": "L10b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.52
+   },
+   {
+    "shot": "L10b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.52
+   },
+   {
+    "shot": "L11",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.05
+   },
+   {
+    "shot": "L12a",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 2.65
+   },
+   {
+    "shot": "L12a",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 2.65
+   },
+   {
+    "shot": "L12b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.65
+   },
+   {
+    "shot": "L12b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.65
+   },
+   {
+    "shot": "L13a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.08
+   },
+   {
+    "shot": "L13b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.08
+   },
+   {
+    "shot": "L13b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.08
+   },
+   {
+    "shot": "L14",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 3.7
+   },
+   {
+    "shot": "L14",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 3.7
+   },
+   {
+    "shot": "L15a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.22
+   },
+   {
+    "shot": "L15b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.22
+   },
+   {
+    "shot": "L19a",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.43
+   },
+   {
+    "shot": "L21a",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.686
+   },
+   {
+    "shot": "L21a",
+    "t": 0.0,
+    "kind": "flow",
+    "gain": -36,
+    "dur": 2.686
+   },
+   {
+    "shot": "L28a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.545
+   },
+   {
+    "shot": "L30",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 3.92
+   },
+   {
+    "shot": "L31b",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.945
+   },
+   {
+    "shot": "L33a",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.295
+   },
+   {
+    "shot": "L33b",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.295
+   },
+   {
+    "shot": "L34a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.34
+   },
+   {
+    "shot": "L34a",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.34
+   },
+   {
+    "shot": "L34b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.34
+   },
+   {
+    "shot": "L35a",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.225
+   },
+   {
+    "shot": "L35b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.225
+   },
+   {
+    "shot": "L36a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.336
+   },
+   {
+    "shot": "L36a",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.336
+   },
+   {
+    "shot": "L36b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.337
+   },
+   {
+    "shot": "L36b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.337
+   },
+   {
+    "shot": "L36c",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.336
+   },
+   {
+    "shot": "L36c",
+    "t": 0.0,
+    "kind": "crackle",
+    "gain": -36,
+    "dur": 2.336
+   },
+   {
+    "shot": "L37a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.645
+   },
+   {
+    "shot": "L37a",
+    "t": 0.0,
+    "kind": "crackle",
+    "gain": -36,
+    "dur": 2.645
+   },
+   {
+    "shot": "L37b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.645
+   },
+   {
+    "shot": "L37b",
+    "t": 0.0,
+    "kind": "crackle",
+    "gain": -36,
+    "dur": 2.645
+   },
+   {
+    "shot": "L38a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.676
+   },
+   {
+    "shot": "L38b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.677
+   },
+   {
+    "shot": "L38c",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.676
+   },
+   {
+    "shot": "L38c",
+    "t": 0.0,
+    "kind": "crackle",
+    "gain": -36,
+    "dur": 2.676
+   },
+   {
+    "shot": "L39",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.32
+   },
+   {
+    "shot": "L39",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.32
+   },
+   {
+    "shot": "L39",
+    "t": 0.0,
+    "kind": "flow",
+    "gain": -22,
+    "dur": 2.32
+   },
+   {
+    "shot": "L40a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.815
+   },
+   {
+    "shot": "L40b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.815
+   },
+   {
+    "shot": "L40b",
+    "t": 0.0,
+    "kind": "crackle",
+    "gain": -36,
+    "dur": 2.815
+   },
+   {
+    "shot": "L41a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.595
+   },
+   {
+    "shot": "L41b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.595
+   },
+   {
+    "shot": "L42",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 4.06
+   },
+   {
+    "shot": "L42",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 4.06
+   },
+   {
+    "shot": "L43",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.17
+   },
+   {
+    "shot": "L43",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.17
+   },
+   {
+    "shot": "L44a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.98
+   },
+   {
+    "shot": "L44a",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.98
+   },
+   {
+    "shot": "L44b",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.98
+   },
+   {
+    "shot": "L44b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.98
+   },
+   {
+    "shot": "L45a",
+    "t": 0.0,
+    "kind": "hum",
+    "gain": -36,
+    "dur": 2.935
+   },
+   {
+    "shot": "L45a",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 2.935
+   },
+   {
+    "shot": "L45b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.935
+   },
+   {
+    "shot": "L46a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.825
+   },
+   {
+    "shot": "L46b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.825
+   },
+   {
+    "shot": "L48a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.345
+   },
+   {
+    "shot": "L48b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.345
+   },
+   {
+    "shot": "L49",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 4.52
+   },
+   {
+    "shot": "L50",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 4.35
+   },
+   {
+    "shot": "L51",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 3.24
+   },
+   {
+    "shot": "L52a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.475
+   },
+   {
+    "shot": "L52b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.475
+   },
+   {
+    "shot": "L53",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 4.65
+   },
+   {
+    "shot": "L54",
+    "t": 0.54,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 3.06
+   },
+   {
+    "shot": "L55",
+    "t": 0.354,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.006
+   },
+   {
+    "shot": "L56a",
+    "t": 0.482,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.733
+   },
+   {
+    "shot": "L56b",
+    "t": 0.482,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.733
+   },
+   {
+    "shot": "L57a",
+    "t": 0.401,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.274
+   },
+   {
+    "shot": "L57b",
+    "t": 0.401,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.274
+   },
+   {
+    "shot": "L58a",
+    "t": 0.404,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.287
+   },
+   {
+    "shot": "L58b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.69
+   },
+   {
+    "shot": "L59a",
+    "t": 0.358,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.027
+   },
+   {
+    "shot": "L59b",
+    "t": 0.358,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.027
+   },
+   {
+    "shot": "L60",
+    "t": 0.592,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 3.357
+   },
+   {
+    "shot": "L61",
+    "t": 0.197,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 1.114
+   },
+   {
+    "shot": "L62a",
+    "t": 0.385,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.181
+   },
+   {
+    "shot": "L62b",
+    "t": 0.385,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.182
+   },
+   {
+    "shot": "L62c",
+    "t": 0.385,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.181
+   },
+   {
+    "shot": "L63a",
+    "t": 0.311,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 1.76
+   },
+   {
+    "shot": "L63b",
+    "t": 0.311,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 1.76
+   },
+   {
+    "shot": "L64",
+    "t": 0.605,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 3.426
+   },
+   {
+    "shot": "L65a",
+    "t": 0.427,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.418
+   },
+   {
+    "shot": "L65b",
+    "t": 0.427,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.418
+   },
+   {
+    "shot": "L66",
+    "t": 0.544,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 3.085
+   },
+   {
+    "shot": "L67a",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 2.49
+   },
+   {
+    "shot": "L67a",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 2.49
+   },
+   {
+    "shot": "L67b",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 2.49
+   },
+   {
+    "shot": "L67b",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 2.49
+   },
+   {
+    "shot": "L67c",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 2.49
+   },
+   {
+    "shot": "L67c",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 2.49
+   },
+   {
+    "shot": "L68a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.435
+   },
+   {
+    "shot": "L68a",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -32,
+    "dur": 2.435
+   },
+   {
+    "shot": "L68b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.435
+   },
+   {
+    "shot": "L68b",
+    "t": 0.0,
+    "kind": "motor",
+    "gain": -32,
+    "dur": 2.435
+   },
+   {
+    "shot": "L71a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.12
+   },
+   {
+    "shot": "L71b",
+    "t": 0.318,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 1.802
+   },
+   {
+    "shot": "L72",
+    "t": 0.497,
+    "kind": "drip",
+    "gain": -32,
+    "dur": 2.814
+   },
+   {
+    "shot": "L73",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 1.82
+   },
+   {
+    "shot": "L74a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.383
+   },
+   {
+    "shot": "L74a",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -32,
+    "dur": 2.383
+   },
+   {
+    "shot": "L74b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.384
+   },
+   {
+    "shot": "L74b",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -32,
+    "dur": 2.384
+   },
+   {
+    "shot": "L74c",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.383
+   },
+   {
+    "shot": "L74c",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -32,
+    "dur": 2.383
+   },
+   {
+    "shot": "L76a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.085
+   },
+   {
+    "shot": "L76b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.085
+   },
+   {
+    "shot": "L77a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.615
+   },
+   {
+    "shot": "L78",
+    "t": 0.0,
+    "kind": "sea",
+    "gain": -30,
+    "dur": 3.67
+   },
+   {
+    "shot": "L78",
+    "t": 0.0,
+    "kind": "wind",
+    "gain": -36,
+    "dur": 3.67
+   },
+   {
+    "shot": "L80",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.93
+   },
+   {
+    "shot": "L81a",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.61
+   },
+   {
+    "shot": "L81a",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.61
+   },
+   {
+    "shot": "L81b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.61
+   },
+   {
+    "shot": "L81b",
+    "t": 0.0,
+    "kind": "engine",
+    "gain": -34,
+    "dur": 2.61
+   },
+   {
+    "shot": "L82a",
+    "t": 0.0,
+    "kind": "fizz",
+    "gain": -30,
+    "dur": 2.25
+   },
+   {
+    "shot": "L82a",
+    "t": 0.0,
+    "kind": "flow",
+    "gain": -36,
+    "dur": 2.25
+   },
+   {
+    "shot": "L82b",
+    "t": 0.0,
+    "kind": "ocean",
+    "gain": -36,
+    "dur": 2.25
+   },
+   {
+    "shot": "L02",
+    "t": 0.3,
+    "kind": "ping",
+    "gain": -28
+   },
+   {
+    "shot": "L05a",
+    "t": 0.4,
+    "kind": "ping",
+    "gain": -30
+   },
+   {
+    "shot": "L14",
+    "t": 0.6,
+    "kind": "ping",
+    "gain": -30
+   },
+   {
+    "shot": "L81a",
+    "t": 0.5,
+    "kind": "ping",
+    "gain": -32
+   },
+   {
+    "shot": "L40a",
+    "t": 0.2,
+    "kind": "creak",
+    "gain": -24
+   },
+   {
+    "shot": "L41a",
+    "t": 0.4,
+    "kind": "creak",
+    "gain": -22
+   },
+   {
+    "shot": "L41b",
+    "t": 0.8,
+    "kind": "creak",
+    "gain": -26
+   },
+   {
+    "shot": "L49",
+    "t": 1.0,
+    "kind": "creak",
+    "gain": -30
+   },
+   {
+    "shot": "L74c",
+    "t": 0.6,
+    "kind": "creak",
+    "gain": -26
+   },
+   {
+    "shot": "L34a",
+    "t": 0.819,
+    "kind": "hullbang",
+    "gain": -14
+   },
+   {
+    "shot": "L34b",
+    "t": 0.15,
+    "kind": "farbang",
+    "gain": -18
+   },
+   {
+    "shot": "L33b",
+    "t": 0.0,
+    "kind": "hiss",
+    "gain": -30,
+    "dur": 2.295
+   },
+   {
+    "shot": "L39",
+    "t": 0.0,
+    "kind": "gurgle",
+    "gain": -28,
+    "dur": 2.32
+   },
+   {
+    "shot": "L40a",
+    "t": 0.0,
+    "kind": "flow",
+    "gain": -30,
+    "dur": 2.815
+   },
+   {
+    "shot": "flash",
+    "t": 0.12,
+    "kind": "blast",
+    "gain": -10
+   },
+   {
+    "shot": "L45b",
+    "t": 0.45,
+    "kind": "blast",
+    "gain": -8
+   },
+   {
+    "shot": "L46a",
+    "t": 0.0,
+    "kind": "rumble",
+    "gain": -24,
+    "dur": 2.825
+   },
+   {
+    "shot": "L68b",
+    "t": 0.609,
+    "kind": "clunk",
+    "gain": -26
+   },
+   {
+    "shot": "L64",
+    "t": 2.821,
+    "kind": "fizz",
+    "gain": -26,
+    "dur": 1.209
+   },
+   {
+    "shot": "L65a",
+    "t": 0.996,
+    "kind": "fire",
+    "gain": -26,
+    "dur": 1.849
+   },
+   {
+    "shot": "L65b",
+    "t": 0.0,
+    "kind": "fire",
+    "gain": -30,
+    "dur": 1.422
+   },
+   {
+    "shot": "L71b",
+    "t": 0.2,
+    "kind": "clunk",
+    "gain": -28
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "flash",
+   "flash": true,
+   "seconds": 1.0,
+   "lines": [],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "blast2_at": 0.12,
+    "freeze": [
+     0.32,
+     0.62
+    ],
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     92.0,
+     -48.0,
+     -97.0
+    ],
+    "look": [
+     40.0,
+     0.0,
+     -101.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     89.0,
+     -45.5,
+     -97.6
+    ],
+    "look_to": [
+     40.0,
+     0.0,
+     -101.0
+    ]
+   }
+  },
+  {
+   "id": "L00a",
+   "lines": [
+    0
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "bottle",
+    "pour": [
+     [
+      0,
+      0.35
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "stream": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.35,
+      1.0
+     ]
+    ],
+    "fizz": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.35
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.1096,
+     -0.3704,
+     0.1898
+    ],
+    "look": [
+     0.04,
+     0.0,
+     0.06
+    ],
+    "lens": 45,
+    "pos_to": [
+     -0.0474,
+     -0.3507,
+     0.1774
+    ],
+    "look_to": [
+     0.04,
+     0.0,
+     0.06
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ]
+  },
+  {
+   "id": "L00b",
+   "lines": [
+    0
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      10.283333333333333
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -60.3193,
+     -83.8033,
+     -24.4981
+    ],
+    "look": [
+     10,
+     0,
+     -13.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -36.6987,
+     -94.7409,
+     -24.4981
+    ],
+    "look_to": [
+     18,
+     0,
+     -13.0
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ]
+  },
+  {
+   "id": "L00c",
+   "lines": [
+    0
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "bottle",
+    "pour": 1.0,
+    "stream": 1.0,
+    "fizz": [
+     [
+      0,
+      0.35
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.0754,
+     -0.2072,
+     0.1578
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.0916,
+     -0.1722,
+     0.1419
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.02
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ]
+  },
+  {
+   "id": "L01a",
+   "lines": [
+    1
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "bottle",
+    "pour": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.25
+     ]
+    ],
+    "fizz": 0.8
+   },
+   "camera": {
+    "pos": [
+     -0.0768,
+     -0.2709,
+     0.159
+    ],
+    "look": [
+     0.12,
+     0.0,
+     0.1
+    ],
+    "lens": 50,
+    "pos_to": [
+     -0.0268,
+     -0.3009,
+     0.159
+    ],
+    "look_to": [
+     0.12,
+     0.0,
+     0.1
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "hydrogen peroxide",
+     "t": 0.2,
+     "at": [
+      0.12,
+      -0.03,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L01b",
+   "lines": [
+    1
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.4,
+       1.0
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     -1.132,
+     -9.0893,
+     1.9752
+    ],
+    "look": [
+     0.8,
+     0.0,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     0.1518,
+     -9.2698,
+     1.9752
+    ],
+    "look_to": [
+     0.8,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "torpedo",
+     "t": 0.3,
+     "at": [
+      -3.5,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "lines": [
+    2
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      18.650000000000013
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     93.8246,
+     -23.2302,
+     -29.9345
+    ],
+    "look": [
+     30,
+     0,
+     -13.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     102.6,
+     -35.9925,
+     -29.9345
+    ],
+    "look_to": [
+     45,
+     0,
+     -13.0
+    ]
+   }
+  },
+  {
+   "id": "L03",
+   "lines": [
+    3
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 1.0
+   },
+   "camera": {
+    "pos": [
+     -16.2717,
+     -111.6328,
+     -15.0506
+    ],
+    "look": [
+     20,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     6.4117,
+     -77.063,
+     -23.3671
+    ],
+    "look_to": [
+     20,
+     0,
+     -40
+    ]
+   }
+  },
+  {
+   "id": "L04a",
+   "lines": [
+    4
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "map"
+   },
+   "camera": {
+    "pos": [
+     2.7,
+     -53.063,
+     62.1063
+    ],
+    "look": [
+     2.7,
+     -20.2,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     2.7,
+     -36.7789,
+     35.6179
+    ],
+    "look_to": [
+     2.7,
+     -18.0,
+     0.3
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "AUGUST 12, 2000",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L04b",
+   "lines": [
+    4
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      10.500000000000007
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -174.021,
+     -146.021,
+     38.9799
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "lens": 32,
+    "pos_to": [
+     -152.0053,
+     -168.819,
+     38.9799
+    ],
+    "look_to": [
+     0,
+     0,
+     3
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "cards": [
+    {
+     "text": "BARENTS SEA",
+     "sub": "",
+     "t": 0.15,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L05a",
+   "lines": [
+    5
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      13.999999999999995
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     5.0,
+     -149.9086,
+     -7.7651
+    ],
+    "look": [
+     5,
+     0,
+     -13.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     30.6697,
+     -149.0874,
+     -7.7651
+    ],
+    "look_to": [
+     15,
+     0,
+     -13.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L05b",
+   "lines": [
+    5
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      15.0
+     ],
+     [
+      1,
+      28.999999999999993
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -82.9117,
+     -59.4161,
+     3.7008
+    ],
+    "look": [
+     20,
+     0,
+     -13.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -61.0307,
+     -76.3838,
+     3.7008
+    ],
+    "look_to": [
+     30,
+     0,
+     -13.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "cards": [
+    {
+     "text": "154 METERS",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "lines": [
+    6
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 8.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      13.099999999999987
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -39.2349,
+     -107.7971,
+     159.8304
+    ],
+    "look": [
+     0,
+     0,
+     -4
+    ],
+    "lens": 32,
+    "pos_to": [
+     -19.9201,
+     -112.9725,
+     159.8304
+    ],
+    "look_to": [
+     0,
+     0,
+     -4
+    ]
+   },
+   "cards": [
+    {
+     "text": "1.5 FOOTBALL FIELDS",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L07a",
+   "lines": [
+    7
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 30.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      11.849999999999987
+     ]
+    ],
+    "warship": {
+     "x": 120.0,
+     "y": 40.0,
+     "heading": 15
+    }
+   },
+   "camera": {
+    "pos": [
+     -90,
+     -60,
+     -40
+    ],
+    "look": [
+     60,
+     20,
+     -8
+    ],
+    "lens": 26,
+    "pos_to": [
+     -80,
+     -56,
+     -38
+    ],
+    "look_to": [
+     70,
+     20,
+     -8
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L07b",
+   "lines": [
+    7
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      8.0
+     ],
+     [
+      1,
+      19.849999999999987
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     123.356,
+     -45.7109,
+     -6.7283
+    ],
+    "look": [
+     85,
+     0,
+     -13.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     121.1582,
+     -53.6322,
+     -6.7283
+    ],
+    "look_to": [
+     95,
+     0,
+     -13.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L08a",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0
+   },
+   "camera": {
+    "pos": [
+     -40.9405,
+     -88.2316,
+     -14.5982
+    ],
+    "look": [
+     10,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     -28.1653,
+     -94.4625,
+     -14.5982
+    ],
+    "look_to": [
+     10,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ]
+  },
+  {
+   "id": "L08b",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "pressure"
+   },
+   "camera": {
+    "pos": [
+     -5.2834,
+     -51.8386,
+     -23.4618
+    ],
+    "look": [
+     20,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     4.1024,
+     -55.4414,
+     -23.4618
+    ],
+    "look_to": [
+     20,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ],
+   "labels": [
+    {
+     "text": "light outer hull",
+     "t": 0.3,
+     "at": [
+      20,
+      -9.0,
+      -35.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L08c",
+   "lines": [
+    8
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half"
+   },
+   "camera": {
+    "pos": [
+     17.2707,
+     -31.0005,
+     -28.3713
+    ],
+    "look": [
+     25,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     21.6604,
+     -31.7745,
+     -28.3713
+    ],
+    "look_to": [
+     25,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "pressure hull",
+     "t": 0.3,
+     "at": [
+      25,
+      -1.0,
+      -44.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L09a",
+   "lines": [
+    9
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 1.0
+   },
+   "camera": {
+    "pos": [
+     -10.3345,
+     -98.3257,
+     8.2208
+    ],
+    "look": [
+     0,
+     0,
+     -40
+    ],
+    "lens": 28,
+    "pos_to": [
+     6.8966,
+     -98.6265,
+     8.2208
+    ],
+    "look_to": [
+     0,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "heavy steel walls",
+     "t": 0.4,
+     "at": [
+      16,
+      0,
+      -36.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L09b",
+   "lines": [
+    9
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 1.0,
+    "flood": {
+     "3": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.7
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     19.3893,
+     -34.6476,
+     -30.807
+    ],
+    "look": [
+     32,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     25.5974,
+     -36.3111,
+     -30.807
+    ],
+    "look_to": [
+     32,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "sealed off",
+     "t": 0.6,
+     "at": [
+      37,
+      0,
+      -36.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L10a",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 1.0
+   },
+   "camera": {
+    "pos": [
+     0.0886,
+     -27.4264,
+     -31.7309
+    ],
+    "look": [
+     9,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     4.9865,
+     -28.5572,
+     -31.7309
+    ],
+    "look_to": [
+     9,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "two nuclear reactors",
+     "t": 0.2,
+     "at": [
+      9,
+      0,
+      -36.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L10b",
+   "lines": [
+    10
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 1.0,
+    "props": 1.6
+   },
+   "camera": {
+    "pos": [
+     -75.2884,
+     -44.9043,
+     -30.4494
+    ],
+    "look": [
+     -45,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     -77.0307,
+     -49.4817,
+     -30.4494
+    ],
+    "look_to": [
+     -55,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "the turbines",
+     "t": 0.2,
+     "at": [
+      -17,
+      0,
+      -37.0
+     ]
+    },
+    {
+     "text": "propellers",
+     "t": 0.9,
+     "at": [
+      -74,
+      -3.4,
+      -40.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "lines": [
+    11
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 1.0
+   },
+   "camera": {
+    "pos": [
+     38.4753,
+     -26.8896,
+     -32.2585
+    ],
+    "look": [
+     54,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     43.3805,
+     -29.177,
+     -32.2585
+    ],
+    "look_to": [
+     54,
+     0,
+     -40
+    ]
+   },
+   "labels": [
+    {
+     "text": "the torpedo room",
+     "t": 0.25,
+     "at": [
+      54,
+      0,
+      -36.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L12a",
+   "lines": [
+    12
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      13.249999999999993
+     ]
+    ],
+    "warship": {
+     "x": -600.0,
+     "y": 1400.0,
+     "heading": 30
+    }
+   },
+   "camera": {
+    "pos": [
+     150,
+     -160,
+     16
+    ],
+    "look": [
+     -300,
+     900,
+     0
+    ],
+    "lens": 38,
+    "pos_to": [
+     140,
+     -150,
+     15
+    ],
+    "look_to": [
+     -320,
+     900,
+     0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L12b",
+   "lines": [
+    12
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 25.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      13.249999999999993
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -6.2708,
+     16.8412,
+     -33.6824
+    ],
+    "look": [
+     40,
+     0,
+     -25
+    ],
+    "lens": 28,
+    "pos_to": [
+     -2.6434,
+     24.6202,
+     -33.6824
+    ],
+    "look_to": [
+     40,
+     0,
+     -25
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L13a",
+   "lines": [
+    13
+   ],
+   "hero_args": {
+    "set": "control",
+    "depth": 20.0
+   },
+   "camera": {
+    "pos": [
+     1.0,
+     -1.2,
+     1.7
+    ],
+    "look": [
+     8.0,
+     1.0,
+     1.5
+    ],
+    "lens": 22,
+    "pos_to": [
+     1.4,
+     -1.1,
+     1.7
+    ],
+    "look_to": [
+     8.0,
+     1.2,
+     1.5
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L13b",
+   "lines": [
+    13
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      10.399999999999991
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -7.119,
+     -34.7027,
+     3.9878
+    ],
+    "look": [
+     22,
+     0,
+     -4.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     7.3494,
+     -39.232,
+     3.9878
+    ],
+    "look_to": [
+     30,
+     0,
+     -4.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L14",
+   "lines": [
+    14
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 20.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      18.500000000000014
+     ]
+    ],
+    "warship": {
+     "x": 420.0,
+     "y": 60.0,
+     "heading": 5
+    }
+   },
+   "camera": {
+    "pos": [
+     -60,
+     -50,
+     -26
+    ],
+    "look": [
+     300,
+     50,
+     -6
+    ],
+    "lens": 30,
+    "pos_to": [
+     -50,
+     -48,
+     -26
+    ],
+    "look_to": [
+     310,
+     50,
+     -6
+    ]
+   },
+   "labels": [
+    {
+     "text": "a warship on the surface",
+     "t": 0.4,
+     "at": [
+      330,
+      60,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L15a",
+   "lines": [
+    15
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room"
+   },
+   "camera": {
+    "pos": [
+     1.2,
+     1.5,
+     2.2
+    ],
+    "look": [
+     9.0,
+     -2.6,
+     1.9
+    ],
+    "lens": 20,
+    "pos_to": [
+     1.6,
+     1.4,
+     2.2
+    ],
+    "look_to": [
+     9.0,
+     -2.4,
+     1.9
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L15b",
+   "lines": [
+    15
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room"
+   },
+   "camera": {
+    "pos": [
+     3.5,
+     -0.6,
+     1.3
+    ],
+    "look": [
+     1.2,
+     -3.2,
+     1.6
+    ],
+    "lens": 26,
+    "pos_to": [
+     3.7,
+     -0.4,
+     1.4
+    ],
+    "look_to": [
+     1.4,
+     -3.2,
+     1.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "real combat weapons",
+     "t": 0.3,
+     "at": [
+      1.0,
+      -3.1,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "lines": [
+    16
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo"
+   },
+   "camera": {
+    "pos": [
+     0.0,
+     -11.8832,
+     1.6701
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "lens": 30,
+    "pos_to": [
+     1.6538,
+     -11.7676,
+     1.6701
+    ],
+    "look_to": [
+     0,
+     0,
+     0
+    ]
+   },
+   "labels": [
+    {
+     "text": "eleven meters long",
+     "t": 0.3,
+     "at": [
+      0.0,
+      0.0,
+      0.9
+     ]
+    },
+    {
+     "text": "sixty-five centimeters wide",
+     "t": 1.6,
+     "at": [
+      5.5,
+      0.0,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "lines": [
+    17
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": [
+      [
+       0.5,
+       0.0
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "kero": [
+      [
+       0.5,
+       0.0
+      ],
+      [
+       1,
+       0.6
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     7.1407,
+     -3.1471,
+     0.8732
+    ],
+    "look": [
+     4.5,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     5.0541,
+     -3.5578,
+     0.8732
+    ],
+    "look_to": [
+     3.0,
+     0,
+     0
+    ]
+   },
+   "labels": [
+    {
+     "text": "no warhead",
+     "t": 0.2,
+     "at": [
+      4.6,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "lines": [
+    18
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "kero": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.12,
+       1.0
+      ],
+      [
+       0.5,
+       1.0
+      ],
+      [
+       0.62,
+       0.2
+      ]
+     ],
+     "htp": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.5,
+       0.0
+      ],
+      [
+       0.65,
+       1.0
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     -2.0266,
+     -4.1942,
+     1.1128
+    ],
+    "look": [
+     -0.5,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.3788,
+     -4.4199,
+     1.1128
+    ],
+    "look_to": [
+     1.0,
+     0,
+     0
+    ]
+   },
+   "labels": [
+    {
+     "text": "kerosene",
+     "t": 0.15,
+     "at": [
+      -1.2,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "text": "high-test peroxide",
+     "t": 1.8,
+     "at": [
+      1.3,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L19a",
+   "lines": [
+    19
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "bottle",
+    "fizz": 0.5
+   },
+   "camera": {
+    "pos": [
+     0.3183,
+     -0.3781,
+     0.2089
+    ],
+    "look": [
+     0.1,
+     0.0,
+     0.1
+    ],
+    "lens": 45,
+    "pos_to": [
+     0.2636,
+     -0.4048,
+     0.2089
+    ],
+    "look_to": [
+     0.1,
+     0.0,
+     0.1
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "a first aid bottle",
+     "t": 0.3,
+     "at": [
+      0.12,
+      -0.03,
+      0.22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L19b",
+   "lines": [
+    19
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": 1.0
+    }
+   },
+   "camera": {
+    "pos": [
+     -0.3771,
+     -2.3083,
+     0.9271
+    ],
+    "look": [
+     1.3,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     0.1395,
+     -2.6065,
+     0.9271
+    ],
+    "look_to": [
+     1.3,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "many times stronger",
+     "t": 0.4,
+     "at": [
+      1.3,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "lines": [
+    20
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": 1.0
+    }
+   },
+   "camera": {
+    "pos": [
+     3.2373,
+     -4.3513,
+     2.75
+    ],
+    "look": [
+     1.3,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     2.6129,
+     -4.5786,
+     2.75
+    ],
+    "look_to": [
+     1.3,
+     0.0,
+     0.0
+    ]
+   },
+   "labels": [
+    {
+     "text": "about a ton",
+     "t": 0.2,
+     "at": [
+      1.3,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L21a",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "bottle",
+    "pour": 1.0,
+    "stream": 1.0,
+    "fizz": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.0399,
+     -0.2263,
+     0.2128
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "lens": 50,
+    "pos_to": [
+     0.0,
+     -0.2298,
+     0.2128
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.02
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ],
+   "labels": [
+    {
+     "text": "the weak kind fizzes",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -0.04,
+      0.06
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L21b",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "molecules",
+    "rate": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "heat": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.5
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.0,
+     -10.049,
+     5.6741
+    ],
+    "look": [
+     0,
+     0,
+     1.2
+    ],
+    "lens": 35,
+    "pos_to": [
+     1.745,
+     -9.8963,
+     5.6741
+    ],
+    "look_to": [
+     0,
+     0,
+     1.2
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ],
+   "labels": [
+    {
+     "text": "steam and pure oxygen",
+     "t": 0.9,
+     "at": [
+      1.5,
+      -1.0,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L21c",
+   "lines": [
+    21
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "molecules",
+    "rate": 1.0,
+    "heat": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -3.3644,
+     -5.8273,
+     2.7295
+    ],
+    "look": [
+     0,
+     0,
+     0.8
+    ],
+    "lens": 35,
+    "pos_to": [
+     -2.3014,
+     -6.323,
+     2.7295
+    ],
+    "look_to": [
+     0,
+     0,
+     0.8
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "extremely hot",
+     "t": 0.4,
+     "at": [
+      0.0,
+      -1.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L22a",
+   "lines": [
+    22
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "molecules",
+    "rate": 0.6,
+    "heat": 0.6
+   },
+   "camera": {
+    "pos": [
+     3.8971,
+     -6.75,
+     5.1
+    ],
+    "look": [
+     0,
+     0,
+     0.6
+    ],
+    "lens": 35,
+    "pos_to": [
+     2.6658,
+     -7.3242,
+     5.1
+    ],
+    "look_to": [
+     0,
+     0,
+     0.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "copper and brass",
+     "t": 0.3,
+     "at": [
+      2.5,
+      -2.0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L22b",
+   "lines": [
+    22
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "molecules",
+    "rate": 1.0,
+    "heat": 0.6
+   },
+   "camera": {
+    "pos": [
+     -1.0317,
+     -5.8513,
+     2.235
+    ],
+    "look": [
+     0,
+     0,
+     1.4
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.0,
+     -5.9416,
+     2.235
+    ],
+    "look_to": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "not used up",
+     "t": 0.5,
+     "at": [
+      0.0,
+      -2.0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L23a",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": 0.6
+    },
+    "flow": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.3,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -1.6084,
+     -5.6488,
+     1.4515
+    ],
+    "look": [
+     -0.2,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -0.6061,
+     -5.8076,
+     1.4515
+    ],
+    "look_to": [
+     -0.2,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "its own oxygen",
+     "t": 0.3,
+     "at": [
+      1.3,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L23b",
+   "lines": [
+    23
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "flow": 1.0,
+    "glow": {
+     "comb": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.4,
+       1.0
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     -1.0479,
+     -2.8905,
+     0.882
+    ],
+    "look": [
+     -2.1,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -1.5659,
+     -3.0293,
+     0.882
+    ],
+    "look_to": [
+     -2.1,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "burn fuel underwater",
+     "t": 0.4,
+     "at": [
+      -2.1,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L24a",
+   "lines": [
+    24
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "flow": 1.0,
+    "glow": {
+     "engine": 1.0,
+     "comb": 1.0
+    },
+    "props": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      6.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -5.1607,
+     -3.0496,
+     0.7485
+    ],
+    "look": [
+     -3.4,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -4.6044,
+     -3.309,
+     0.7485
+    ],
+    "look_to": [
+     -3.4,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "hot gas",
+     "t": 0.2,
+     "at": [
+      -2.1,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "text": "engine",
+     "t": 1.0,
+     "at": [
+      -3.4,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L24b",
+   "lines": [
+    24
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "flow": 1.0,
+    "glow": {
+     "engine": 1.0
+    },
+    "props": 8.0
+   },
+   "camera": {
+    "pos": [
+     -7.9916,
+     -1.0161,
+     0.4175
+    ],
+    "look": [
+     -5.2,
+     0.0,
+     0.0
+    ],
+    "lens": 32,
+    "pos_to": [
+     -7.7194,
+     -1.5743,
+     0.4175
+    ],
+    "look_to": [
+     -5.2,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "propellers",
+     "t": 0.3,
+     "at": [
+      -5.3,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "lines": [
+    25
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": 1.0,
+     "seam": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.5
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     0.4627,
+     -2.1766,
+     1.0991
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.1294,
+     -1.8499,
+     0.9492
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.2
+    ]
+   },
+   "labels": [
+    {
+     "text": "inside its tank",
+     "t": 0.2,
+     "at": [
+      1.0,
+      0.0,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L26a",
+   "lines": [
+    26
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "map"
+   },
+   "camera": {
+    "pos": [
+     -24.1881,
+     -47.1105,
+     39.3102
+    ],
+    "look": [
+     -12.0,
+     -26.0,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     -18.1623,
+     -42.9307,
+     29.1336
+    ],
+    "look_to": [
+     -12.0,
+     -26.0,
+     0.3
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "1955",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L26b",
+   "lines": [
+    26
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "map"
+   },
+   "camera": {
+    "pos": [
+     -17.2352,
+     -36.5824,
+     20.398
+    ],
+    "look": [
+     -19.4,
+     -27.9,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     -18.4647,
+     -36.7992,
+     20.398
+    ],
+    "look_to": [
+     -19.4,
+     -27.9,
+     0.3
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "Britain",
+     "t": 0.2,
+     "at": [
+      -19.4,
+      -27.9,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L27",
+   "lines": [
+    27
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": 0.8
+    }
+   },
+   "camera": {
+    "pos": [
+     3.3186,
+     9.1178,
+     2.4192
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     2.0174,
+     9.4909,
+     2.4192
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "L28a",
+   "lines": [
+    28
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room"
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     -0.6,
+     2.4
+    ],
+    "look": [
+     7.0,
+     -2.15,
+     3.0
+    ],
+    "lens": 24,
+    "pos_to": [
+     2.6,
+     -0.8,
+     2.5
+    ],
+    "look_to": [
+     7.0,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "11:28 AM",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L28b",
+   "lines": [
+    28
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube"
+   },
+   "camera": {
+    "pos": [
+     11.957,
+     -11.3454,
+     5.3983
+    ],
+    "look": [
+     12.6,
+     -2.15,
+     3.1
+    ],
+    "lens": 28,
+    "pos_to": [
+     13.5635,
+     -11.3173,
+     5.3983
+    ],
+    "look_to": [
+     12.6,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "in its tube",
+     "t": 0.4,
+     "at": [
+      14.0,
+      -2.4,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L29a",
+   "lines": [
+    29
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "glow": {
+     "seam": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.5,
+       1.0
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     12.049,
+     -4.5947,
+     3.9606
+    ],
+    "look": [
+     12.75,
+     -2.15,
+     3.42
+    ],
+    "lens": 35,
+    "pos_to": [
+     12.4842,
+     -4.6793,
+     3.9606
+    ],
+    "look_to": [
+     12.75,
+     -2.15,
+     3.42
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "a faulty weld",
+     "t": 0.4,
+     "at": [
+      12.75,
+      -2.15,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L29b",
+   "lines": [
+    29
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "glow": {
+     "seam": 1.0
+    },
+    "leak": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.5
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     13.1903,
+     -3.3597,
+     3.6009
+    ],
+    "look": [
+     12.75,
+     -2.15,
+     3.42
+    ],
+    "lens": 40,
+    "pos_to": [
+     12.9392,
+     -3.2227,
+     3.5731
+    ],
+    "look_to": [
+     12.75,
+     -2.15,
+     3.42
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "peroxide tank",
+     "t": 0.3,
+     "at": [
+      13.6,
+      -2.15,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "lines": [
+    30
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "leak": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "fizz": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     11.7893,
+     -3.6787,
+     2.7014
+    ],
+    "look": [
+     12.9,
+     -2.15,
+     2.9
+    ],
+    "lens": 35,
+    "pos_to": [
+     12.0717,
+     -3.8484,
+     2.7014
+    ],
+    "look_to": [
+     12.9,
+     -2.15,
+     2.9
+    ]
+   },
+   "labels": [
+    {
+     "text": "touches the metal",
+     "t": 0.6,
+     "at": [
+      12.9,
+      -2.15,
+      2.78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L31a",
+   "lines": [
+    31
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "molecules",
+    "rate": 1.0,
+    "heat": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     4.8906,
+     -5.8284,
+     3.4721
+    ],
+    "look": [
+     0,
+     0,
+     1.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     3.8042,
+     -6.5891,
+     3.4721
+    ],
+    "look_to": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "steam, oxygen and heat",
+     "t": 0.3,
+     "at": [
+      0.0,
+      -1.0,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L31b",
+   "lines": [
+    31
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "leak": 1.0,
+    "fizz": 1.0,
+    "gas": [
+     [
+      0,
+      0.1
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     13.1066,
+     -5.59,
+     3.9709
+    ],
+    "look": [
+     12.5,
+     -2.15,
+     3.1
+    ],
+    "lens": 32,
+    "pos_to": [
+     13.5794,
+     -5.4721,
+     3.9709
+    ],
+    "look_to": [
+     12.5,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L32",
+   "lines": [
+    32
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "tank",
+    "pressure": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -0.4066,
+     -3.44,
+     1.1709
+    ],
+    "look": [
+     0.2,
+     0.0,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     0.2,
+     -3.4931,
+     1.1709
+    ],
+    "look_to": [
+     0.2,
+     0.0,
+     0.3
+    ]
+   },
+   "labels": [
+    {
+     "text": "nowhere to go",
+     "t": 0.5,
+     "at": [
+      0.0,
+      0.0,
+      0.85
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L33a",
+   "lines": [
+    33
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "fizz": 1.0,
+    "gas": 1.0,
+    "kero": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.55,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     11.0916,
+     -4.371,
+     3.5168
+    ],
+    "look": [
+     11.9,
+     -2.15,
+     3.1
+    ],
+    "lens": 35,
+    "pos_to": [
+     11.4896,
+     -4.4776,
+     3.5168
+    ],
+    "look_to": [
+     11.9,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "the kerosene tank",
+     "t": 0.2,
+     "at": [
+      11.9,
+      -2.15,
+      3.55
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L33b",
+   "lines": [
+    33
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "fizz": 1.0,
+    "gas": 1.0,
+    "kero": 1.0,
+    "glow": {
+     "kero": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1.0
+      ]
+     ],
+     "comb": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.8
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     12.3504,
+     -3.6886,
+     3.6562
+    ],
+    "look": [
+     11.6,
+     -2.15,
+     3.1
+    ],
+    "lens": 38,
+    "pos_to": [
+     12.5573,
+     -3.5692,
+     3.6562
+    ],
+    "look_to": [
+     11.6,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L34a",
+   "lines": [
+    34
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "blast_at": 0.35,
+    "fire": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.25,
+      0.0
+     ],
+     [
+      0.3,
+      1.0
+     ]
+    ],
+    "doors": "closed"
+   },
+   "camera": {
+    "pos": [
+     1.4,
+     0.8,
+     2.0
+    ],
+    "look": [
+     7.0,
+     -2.0,
+     2.8
+    ],
+    "lens": 22,
+    "pos_to": [
+     1.3,
+     0.9,
+     2.0
+    ],
+    "look_to": [
+     7.0,
+     -2.0,
+     2.8
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "UP TO 250 kg TNT",
+     "sub": "",
+     "t": 0.6,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L34b",
+   "lines": [
+    34
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 25.0,
+    "props": 0.5,
+    "blast1_at": 0.15,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     5.5259,
+     -38.9147,
+     -19.117
+    ],
+    "look": [
+     66,
+     -4,
+     -24
+    ],
+    "lens": 30,
+    "pos_to": [
+     10.9736,
+     -46.9913,
+     -19.117
+    ],
+    "look_to": [
+     66,
+     -4,
+     -24
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L35a",
+   "lines": [
+    35
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.4,
+    "torp_in": false
+   },
+   "camera": {
+    "pos": [
+     4.7211,
+     -4.8659,
+     3.7251
+    ],
+    "look": [
+     7.0,
+     -2.15,
+     3.1
+    ],
+    "lens": 30,
+    "pos_to": [
+     5.2273,
+     -5.2203,
+     3.7251
+    ],
+    "look_to": [
+     7.0,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "the inner one",
+     "t": 0.2,
+     "at": [
+      7.0,
+      -2.15,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L35b",
+   "lines": [
+    35
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "doors": "open",
+    "fire": 0.6,
+    "torp_in": false
+   },
+   "camera": {
+    "pos": [
+     21.389,
+     -5.5951,
+     3.5181
+    ],
+    "look": [
+     19.4,
+     -2.15,
+     3.1
+    ],
+    "lens": 30,
+    "pos_to": [
+     21.9571,
+     -5.1974,
+     3.5181
+    ],
+    "look_to": [
+     19.4,
+     -2.15,
+     3.1
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "the outer one",
+     "t": 0.2,
+     "at": [
+      19.4,
+      -2.15,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L36a",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.5
+   },
+   "camera": {
+    "pos": [
+     1.0,
+     2.6,
+     1.8
+    ],
+    "look": [
+     10.0,
+     -1.0,
+     1.5
+    ],
+    "lens": 20,
+    "pos_to": [
+     1.3,
+     2.4,
+     1.9
+    ],
+    "look_to": [
+     10.0,
+     -1.2,
+     1.5
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ]
+  },
+  {
+   "id": "L36b",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.6,
+    "wall": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.7,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     5.0,
+     2.2,
+     2.4
+    ],
+    "look": [
+     0.0,
+     -0.6,
+     2.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     4.6,
+     2.1,
+     2.4
+    ],
+    "look_to": [
+     0.0,
+     -0.6,
+     2.0
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ],
+   "labels": [
+    {
+     "text": "the steel wall",
+     "t": 0.3,
+     "at": [
+      0.1,
+      0.0,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L36c",
+   "lines": [
+    36
+   ],
+   "hero_args": {
+    "set": "control",
+    "depth": 25.0,
+    "lights": 0.25,
+    "red": 1.0,
+    "smoke": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.8
+     ]
+    ],
+    "wall": 1.0,
+    "flicker": 1
+   },
+   "camera": {
+    "pos": [
+     4.0,
+     1.4,
+     1.8
+    ],
+    "look": [
+     10.0,
+     -0.6,
+     1.8
+    ],
+    "lens": 24,
+    "pos_to": [
+     4.3,
+     1.3,
+     1.8
+    ],
+    "look_to": [
+     10.0,
+     -0.6,
+     1.8
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "the control room",
+     "t": 0.3,
+     "at": [
+      9.6,
+      -1.0,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L37a",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "control",
+    "depth": 25.0,
+    "lights": 0.15,
+    "red": 0.8,
+    "smoke": 0.8,
+    "wall": 1.0,
+    "flicker": 1
+   },
+   "camera": {
+    "pos": [
+     8.6,
+     -1.6,
+     1.6
+    ],
+    "look": [
+     3.0,
+     1.0,
+     0.8
+    ],
+    "lens": 24,
+    "pos_to": [
+     8.4,
+     -1.5,
+     1.6
+    ],
+    "look_to": [
+     3.0,
+     1.0,
+     0.8
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L37b",
+   "lines": [
+    37
+   ],
+   "hero_args": {
+    "set": "control",
+    "depth": 25.0,
+    "lights": 0.1,
+    "red": 0.8,
+    "smoke": 0.8,
+    "wall": 1.0
+   },
+   "camera": {
+    "pos": [
+     6.131,
+     1.4412,
+     1.6871
+    ],
+    "look": [
+     5.6,
+     2.9,
+     1.3
+    ],
+    "lens": 32,
+    "pos_to": [
+     5.8696,
+     1.3711,
+     1.6871
+    ],
+    "look_to": [
+     5.6,
+     2.9,
+     1.3
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L38a",
+   "lines": [
+    38
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "pressure",
+    "ballast": 1.0
+   },
+   "camera": {
+    "pos": [
+     -9.0122,
+     -65.1625,
+     -13.8237
+    ],
+    "look": [
+     20,
+     0,
+     -37
+    ],
+    "lens": 30,
+    "pos_to": [
+     0.339,
+     -68.5661,
+     -13.8237
+    ],
+    "look_to": [
+     20,
+     0,
+     -37
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ],
+   "labels": [
+    {
+     "text": "ballast tanks",
+     "t": 0.3,
+     "at": [
+      55,
+      -6.0,
+      -38.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L38b",
+   "lines": [
+    38
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "pressure",
+    "ballast": 1.0,
+    "blow": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     30.7944,
+     -25.2718,
+     -29.7747
+    ],
+    "look": [
+     52,
+     0,
+     -38
+    ],
+    "lens": 30,
+    "pos_to": [
+     35.505,
+     -28.5702,
+     -29.7747
+    ],
+    "look_to": [
+     52,
+     0,
+     -38
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ],
+   "labels": [
+    {
+     "text": "compressed air",
+     "t": 0.3,
+     "at": [
+      50,
+      0.0,
+      -33.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L38c",
+   "lines": [
+    38
+   ],
+   "hero_args": {
+    "set": "control",
+    "depth": 30.0,
+    "lights": 0.1,
+    "red": 0.6,
+    "smoke": 0.7
+   },
+   "camera": {
+    "pos": [
+     5.2295,
+     1.882,
+     1.541
+    ],
+    "look": [
+     5.6,
+     2.9,
+     1.35
+    ],
+    "lens": 38,
+    "pos_to": [
+     5.3748,
+     1.8404,
+     1.541
+    ],
+    "look_to": [
+     5.6,
+     2.9,
+     1.35
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "no one is left to do it",
+     "t": 0.3,
+     "at": [
+      5.6,
+      2.9,
+      1.75
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "lines": [
+    39
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 0.4,
+    "smoke": 0.6,
+    "inflow": 1.0,
+    "flood": [
+     [
+      0,
+      0.05
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     1.8,
+     1.6
+    ],
+    "look": [
+     7.0,
+     -2.15,
+     2.6
+    ],
+    "lens": 22,
+    "pos_to": [
+     2.2,
+     1.6,
+     1.5
+    ],
+    "look_to": [
+     7.0,
+     -2.15,
+     2.4
+    ]
+   }
+  },
+  {
+   "id": "L40a",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": [
+     [
+      0,
+      25.0
+     ],
+     [
+      1,
+      46.0
+     ]
+    ],
+    "pitch": [
+     [
+      0,
+      -2.0
+     ],
+     [
+      1,
+      -9.0
+     ]
+    ],
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -121.2365,
+     -47.7662,
+     -43.7659
+    ],
+    "look": [
+     10,
+     0,
+     -34
+    ],
+    "lens": 28,
+    "pos_to": [
+     -113.3115,
+     -65.5659,
+     -49.7659
+    ],
+    "look_to": [
+     10,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L40b",
+   "lines": [
+    40
+   ],
+   "hero_args": {
+    "set": "control",
+    "depth": [
+     [
+      0,
+      46.0
+     ],
+     [
+      1,
+      98.0
+     ]
+    ],
+    "lights": 0.1,
+    "red": 0.7,
+    "smoke": 0.6
+   },
+   "camera": {
+    "pos": [
+     7.475,
+     1.7309,
+     1.8128
+    ],
+    "look": [
+     7.6,
+     2.62,
+     1.75
+    ],
+    "lens": 40,
+    "pos_to": [
+     7.6,
+     1.8718,
+     1.8023
+    ],
+    "look_to": [
+     7.6,
+     2.62,
+     1.75
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "cards": [
+    {
+     "text": "",
+     "sub": "DEPTH",
+     "t": 0.0,
+     "pos": "tr",
+     "count": [
+      46,
+      98,
+      0.1,
+      1.0
+     ],
+     "fmt": "{} m"
+    }
+   ]
+  },
+  {
+   "id": "L41a",
+   "lines": [
+    41
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": [
+     [
+      0,
+      92.0
+     ],
+     [
+      1,
+      101.6
+     ]
+    ],
+    "pitch": [
+     [
+      0,
+      -6.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -49.8538,
+     -103.6699,
+     -91.6292
+    ],
+    "look": [
+     10,
+     0,
+     -100
+    ],
+    "lens": 28,
+    "pos_to": [
+     -34.8433,
+     -110.991,
+     -91.6292
+    ],
+    "look_to": [
+     10,
+     0,
+     -100
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "~100 m",
+     "sub": "DEPTH",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L41b",
+   "lines": [
+    41
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     14.8697,
+     -35.0954,
+     -94.3906
+    ],
+    "look": [
+     20,
+     -6,
+     -99.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     20.0,
+     -35.5442,
+     -94.3906
+    ],
+    "look_to": [
+     20,
+     -6,
+     -99.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "cards": [
+    {
+     "text": "~100 t per m²",
+     "sub": "PRESSURE",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L42",
+   "lines": [
+    42
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 0.7,
+    "smoke": 0.6,
+    "flood": 0.3
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     1.6,
+     1.4
+    ],
+    "look": [
+     1.0,
+     -3.2,
+     1.7
+    ],
+    "lens": 22,
+    "pos_to": [
+     2.2,
+     1.2,
+     1.4
+    ],
+    "look_to": [
+     1.6,
+     -3.2,
+     1.8
+    ]
+   },
+   "labels": [
+    {
+     "text": "real warheads",
+     "t": 0.4,
+     "at": [
+      1.2,
+      -3.1,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L43",
+   "lines": [
+    43
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.7,
+    "flood": 0.3
+   },
+   "camera": {
+    "pos": [
+     6.0,
+     2.4,
+     2.6
+    ],
+    "look": [
+     3.0,
+     -2.4,
+     1.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     5.8,
+     2.5,
+     2.5
+    ],
+    "look_to": [
+     3.2,
+     -2.4,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "L44a",
+   "lines": [
+    44
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.6,
+    "flood": 0.3,
+    "heat": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.5
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     3.0,
+     -0.4,
+     1.0
+    ],
+    "look": [
+     1.0,
+     -3.2,
+     1.9
+    ],
+    "lens": 26,
+    "pos_to": [
+     3.2,
+     -0.5,
+     1.1
+    ],
+    "look_to": [
+     1.0,
+     -3.2,
+     1.9
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "heat soaks in",
+     "t": 0.4,
+     "at": [
+      2.0,
+      -3.1,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L44b",
+   "lines": [
+    44
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.6,
+    "flood": 0.3,
+    "heat": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     4.5,
+     2.0,
+     2.4
+    ],
+    "look": [
+     2.0,
+     -3.0,
+     1.2
+    ],
+    "lens": 24,
+    "pos_to": [
+     4.3,
+     2.0,
+     2.4
+    ],
+    "look_to": [
+     2.0,
+     -3.0,
+     1.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "cards": [
+    {
+     "text": "~2 MINUTES",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L45a",
+   "lines": [
+    45
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "room",
+    "doors": "open",
+    "fire": 1.0,
+    "smoke": 0.7,
+    "flood": 0.3,
+    "heat": 1.0
+   },
+   "camera": {
+    "pos": [
+     8.5,
+     1.4,
+     2.8
+    ],
+    "look": [
+     2.0,
+     -2.6,
+     1.4
+    ],
+    "lens": 22,
+    "pos_to": [
+     8.3,
+     1.2,
+     2.7
+    ],
+    "look_to": [
+     2.0,
+     -2.6,
+     1.4
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "2 MIN 15 S",
+     "sub": "AFTER THE FIRST EXPLOSION",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L45b",
+   "lines": [
+    45
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "tube_open": true,
+    "blast2_at": 0.45
+   },
+   "camera": {
+    "pos": [
+     -16.2321,
+     -59.6357,
+     -89.0744
+    ],
+    "look": [
+     50,
+     0,
+     -101.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     -11.9108,
+     -64.1105,
+     -89.0744
+    ],
+    "look_to": [
+     50,
+     0,
+     -101.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L46a",
+   "lines": [
+    46
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "tube_open": true,
+    "blast2_at": -0.25
+   },
+   "camera": {
+    "pos": [
+     133.4489,
+     -89.9165,
+     -72.6506
+    ],
+    "look": [
+     58,
+     0,
+     -97.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     123.6368,
+     -97.3105,
+     -72.6506
+    ],
+    "look_to": [
+     58,
+     0,
+     -97.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "~250×",
+     "sub": "THE FIRST BLAST",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L46b",
+   "lines": [
+    46
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "tube_open": true,
+    "blast2_at": -1.0
+   },
+   "camera": {
+    "pos": [
+     18.8352,
+     -99.362,
+     -51.2799
+    ],
+    "look": [
+     55,
+     0,
+     -81.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     29.4195,
+     -102.5979,
+     -41.2799
+    ],
+    "look_to": [
+     55,
+     0,
+     -71.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "several tons of TNT",
+     "t": 0.3,
+     "at": [
+      58,
+      0,
+      -71.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L47a",
+   "lines": [
+    47
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "seismo",
+    "events": [
+     [
+      -200.0,
+      0.0
+     ],
+     [
+      0.25,
+      1.0
+     ]
+    ],
+    "drum_speed": 0.3
+   },
+   "camera": {
+    "pos": [
+     -0.2193,
+     -0.5427,
+     0.563
+    ],
+    "look": [
+     0.0,
+     -0.05,
+     0.3
+    ],
+    "lens": 40,
+    "pos_to": [
+     -0.1305,
+     -0.5733,
+     0.563
+    ],
+    "look_to": [
+     0.0,
+     -0.05,
+     0.3
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "NORSAR, NORWAY",
+     "sub": "SEISMIC STATION",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L47b",
+   "lines": [
+    47
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "map",
+    "ring": [
+     [
+      0,
+      0.15
+     ],
+     [
+      1,
+      0.75
+     ]
+    ],
+    "line": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     0.0,
+     -32.4919,
+     89.5708
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     4.522,
+     -32.1757,
+     89.5708
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.3
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "Alaska",
+     "t": 1.2,
+     "at": [
+      -1.0,
+      25.2,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L48a",
+   "lines": [
+    48
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     40.8504,
+     -33.9722,
+     -92.2835
+    ],
+    "look": [
+     66,
+     -4,
+     -100.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     46.437,
+     -37.884,
+     -92.2835
+    ],
+    "look_to": [
+     66,
+     -4,
+     -100.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "a huge hole",
+     "t": 0.3,
+     "at": [
+      60,
+      -9.0,
+      -98.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L48b",
+   "lines": [
+    48
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -1.1965,
+     -9.909,
+     -83.059
+    ],
+    "look": [
+     55,
+     0,
+     -101.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     0.7295,
+     -17.6336,
+     -83.059
+    ],
+    "look_to": [
+     55,
+     0,
+     -101.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L49",
+   "lines": [
+    49
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -9.8233,
+     -109.4136,
+     -72.5694
+    ],
+    "look": [
+     30,
+     0,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     1.8733,
+     -104.9702,
+     -74.5047
+    ],
+    "look_to": [
+     30,
+     0,
+     -101.6
+    ]
+   }
+  },
+  {
+   "id": "L50",
+   "lines": [
+    50
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "lights": 0.0,
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -4.4183,
+     -30.1379,
+     -31.7747
+    ],
+    "look": [
+     9,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     -0.0933,
+     -31.7121,
+     -31.7747
+    ],
+    "look_to": [
+     9,
+     0,
+     -40
+    ]
+   },
+   "labels": [
+    {
+     "text": "the two reactors shut down",
+     "t": 0.3,
+     "at": [
+      9,
+      0,
+      -36.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L51",
+   "lines": [
+    51
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     61.937,
+     -74.0088,
+     -48.4767
+    ],
+    "look": [
+     35,
+     0,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     69.5255,
+     -70.7877,
+     -48.4767
+    ],
+    "look_to": [
+     35,
+     0,
+     -101.6
+    ]
+   }
+  },
+  {
+   "id": "L52a",
+   "lines": [
+    52
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "wreck": 1.0,
+    "tube_open": true,
+    "flood": {
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    }
+   },
+   "camera": {
+    "pos": [
+     0.4627,
+     -91.9158,
+     -5.798
+    ],
+    "look": [
+     20,
+     0,
+     -40
+    ],
+    "lens": 28,
+    "pos_to": [
+     10.1775,
+     -93.4545,
+     -5.798
+    ],
+    "look_to": [
+     20,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "the steel walls",
+     "t": 0.3,
+     "at": [
+      37,
+      0,
+      -36.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L52b",
+   "lines": [
+    52
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "wreck": 1.0,
+    "tube_open": true,
+    "flood": {
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "lights": 0.2
+   },
+   "camera": {
+    "pos": [
+     -46.047,
+     -55.9625,
+     -25.4847
+    ],
+    "look": [
+     -30,
+     0,
+     -40
+    ],
+    "lens": 28,
+    "pos_to": [
+     -40.1094,
+     -57.3333,
+     -25.4847
+    ],
+    "look_to": [
+     -30,
+     0,
+     -40
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L53",
+   "lines": [
+    53
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "void",
+    "depth": 40.0,
+    "cut": "half",
+    "wreck": 1.0,
+    "tube_open": true,
+    "lights": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -54.0364,
+     -27.5747,
+     -33.7626
+    ],
+    "look": [
+     -44,
+     0,
+     -40
+    ],
+    "lens": 30,
+    "pos_to": [
+     -50.101,
+     -28.7032,
+     -33.7626
+    ],
+    "look_to": [
+     -44,
+     0,
+     -40
+    ]
+   },
+   "labels": [
+    {
+     "text": "the ninth compartment",
+     "t": 0.3,
+     "at": [
+      -44,
+      0,
+      -36.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L54",
+   "lines": [
+    54
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.8,
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     1.0,
+     0.8,
+     2.0
+    ],
+    "look": [
+     10.0,
+     -0.4,
+     1.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     1.4,
+     0.7,
+     2.0
+    ],
+    "look_to": [
+     10.0,
+     -0.4,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "L55",
+   "lines": [
+    55
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.8,
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     8.0,
+     1.2,
+     1.6
+    ],
+    "look": [
+     12.0,
+     0.0,
+     1.2
+    ],
+    "lens": 26,
+    "pos_to": [
+     8.3,
+     1.1,
+     1.6
+    ],
+    "look_to": [
+     12.0,
+     0.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "L56a",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.8,
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     10.9429,
+     -1.351,
+     1.73
+    ],
+    "look": [
+     11.54,
+     -0.85,
+     1.28
+    ],
+    "lens": 38,
+    "pos_to": [
+     11.039,
+     -1.4471,
+     1.73
+    ],
+    "look_to": [
+     11.54,
+     -0.85,
+     1.28
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L56b",
+   "lines": [
+    56
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.8,
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     11.4784,
+     -1.0191,
+     1.5918
+    ],
+    "look": [
+     11.54,
+     -0.85,
+     1.28
+    ],
+    "lens": 45,
+    "pos_to": [
+     11.5026,
+     -1.0261,
+     1.5918
+    ],
+    "look_to": [
+     11.54,
+     -0.85,
+     1.28
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "twenty-three men",
+     "t": 0.4,
+     "at": [
+      11.54,
+      -0.82,
+      1.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L57a",
+   "lines": [
+    57
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.8,
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     11.0063,
+     -2.3071,
+     2.4628
+    ],
+    "look": [
+     11.85,
+     -2.0,
+     2.4
+    ],
+    "lens": 40,
+    "pos_to": [
+     11.0573,
+     -2.4215,
+     2.4628
+    ],
+    "look_to": [
+     11.85,
+     -2.0,
+     2.4
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "cards": [
+    {
+     "text": "15:45",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L57b",
+   "lines": [
+    57
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.4
+     ]
+    ],
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     11.7698,
+     -1.248,
+     1.6657
+    ],
+    "look": [
+     11.54,
+     -0.85,
+     1.28
+    ],
+    "lens": 40,
+    "pos_to": [
+     11.6972,
+     -1.2819,
+     1.6657
+    ],
+    "look_to": [
+     11.54,
+     -0.85,
+     1.28
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L58a",
+   "lines": [
+    58
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.8,
+    "water": 0.35
+   },
+   "camera": {
+    "pos": [
+     6.6,
+     -0.9,
+     1.3
+    ],
+    "look": [
+     6.0,
+     0.0,
+     5.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     6.5,
+     -0.8,
+     1.3
+    ],
+    "look_to": [
+     6.0,
+     0.0,
+     5.2
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "an escape hatch",
+     "t": 0.4,
+     "at": [
+      6.0,
+      0.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L58b",
+   "lines": [
+    58
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -54.8867,
+     -17.1243,
+     -84.7558
+    ],
+    "look": [
+     -45,
+     0,
+     -94.4
+    ],
+    "lens": 30,
+    "pos_to": [
+     -52.4073,
+     -18.3336,
+     -84.7558
+    ],
+    "look_to": [
+     -45,
+     0,
+     -94.4
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L59a",
+   "lines": [
+    59
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "water": [
+     [
+      0,
+      0.35
+     ],
+     [
+      1,
+      0.5
+     ]
+    ],
+    "frost": 0.4
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     -1.2,
+     1.5
+    ],
+    "look": [
+     9.0,
+     0.6,
+     0.6
+    ],
+    "lens": 22,
+    "pos_to": [
+     2.3,
+     -1.2,
+     1.5
+    ],
+    "look_to": [
+     9.0,
+     0.6,
+     0.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L59b",
+   "lines": [
+    59
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.6,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     3.4858,
+     -3.2128,
+     0.7472
+    ],
+    "look": [
+     4.0,
+     -1.8,
+     0.2
+    ],
+    "lens": 35,
+    "pos_to": [
+     3.6874,
+     -3.2707,
+     0.7472
+    ],
+    "look_to": [
+     4.0,
+     -1.8,
+     0.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "seawater",
+     "t": 0.3,
+     "at": [
+      4.0,
+      -1.8,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L60",
+   "lines": [
+    60
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": [
+     [
+      0,
+      0.6
+     ],
+     [
+      1,
+      0.45
+     ]
+    ],
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     10.6,
+     1.5,
+     2.2
+    ],
+    "look": [
+     1.0,
+     -0.6,
+     1.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     10.4,
+     1.4,
+     2.2
+    ],
+    "look_to": [
+     1.0,
+     -0.6,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "L61",
+   "lines": [
+    61
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     11.0557,
+     -1.6391,
+     1.6205
+    ],
+    "look": [
+     11.55,
+     -1.05,
+     1.4
+    ],
+    "lens": 40,
+    "pos_to": [
+     11.1655,
+     -1.716,
+     1.6205
+    ],
+    "look_to": [
+     11.55,
+     -1.05,
+     1.4
+    ]
+   }
+  },
+  {
+   "id": "L62a",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     11.6441,
+     -1.5834,
+     1.4955
+    ],
+    "look": [
+     11.55,
+     -1.05,
+     1.4
+    ],
+    "lens": 45,
+    "pos_to": [
+     11.55,
+     -1.5916,
+     1.4955
+    ],
+    "look_to": [
+     11.55,
+     -1.05,
+     1.4
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ],
+   "labels": [
+    {
+     "text": "chemical cartridges",
+     "t": 0.3,
+     "at": [
+      11.55,
+      -1.05,
+      1.55
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L62b",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     11.2125,
+     -1.2449,
+     1.675
+    ],
+    "look": [
+     11.55,
+     -1.05,
+     1.45
+    ],
+    "lens": 45,
+    "pos_to": [
+     11.2515,
+     -1.3005,
+     1.675
+    ],
+    "look_to": [
+     11.55,
+     -1.05,
+     1.45
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ],
+   "labels": [
+    {
+     "text": "releases oxygen",
+     "t": 0.3,
+     "at": [
+      11.55,
+      -1.05,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L62c",
+   "lines": [
+    62
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     12.0539,
+     -1.4728,
+     1.6894
+    ],
+    "look": [
+     11.55,
+     -1.05,
+     1.45
+    ],
+    "lens": 40,
+    "pos_to": [
+     11.9728,
+     -1.5539,
+     1.6894
+    ],
+    "look_to": [
+     11.55,
+     -1.05,
+     1.45
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "soaks up the carbon dioxide",
+     "t": 0.3,
+     "at": [
+      11.55,
+      -1.05,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L63a",
+   "lines": [
+    63
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     11.7986,
+     -1.4806,
+     1.4723
+    ],
+    "look": [
+     11.55,
+     -1.05,
+     1.42
+    ],
+    "lens": 45,
+    "pos_to": [
+     11.7201,
+     -1.5173,
+     1.4723
+    ],
+    "look_to": [
+     11.55,
+     -1.05,
+     1.42
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L63b",
+   "lines": [
+    63
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5
+   },
+   "camera": {
+    "pos": [
+     10.3062,
+     -2.2785,
+     1.0288
+    ],
+    "look": [
+     10.9,
+     -1.25,
+     0.5
+    ],
+    "lens": 38,
+    "pos_to": [
+     10.4938,
+     -2.366,
+     1.0288
+    ],
+    "look_to": [
+     10.9,
+     -1.25,
+     0.5
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "water",
+     "t": 0.4,
+     "at": [
+      10.9,
+      -1.25,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L64",
+   "lines": [
+    64
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "frost": 0.5,
+    "cartridge": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "react": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.7,
+      0.0
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     9.8513,
+     -2.3317,
+     1.1742
+    ],
+    "look": [
+     11.2,
+     -1.2,
+     0.8
+    ],
+    "lens": 35,
+    "pos_to": [
+     9.9769,
+     -2.4665,
+     1.1742
+    ],
+    "look_to": [
+     11.2,
+     -1.2,
+     0.8
+    ]
+   },
+   "labels": [
+    {
+     "text": "the oily seawater",
+     "t": 0.3,
+     "at": [
+      10.6,
+      -1.6,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L65a",
+   "lines": [
+    65
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.45,
+    "water": 0.5,
+    "cartridge": 1.0,
+    "react": 1.0,
+    "flash": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.35,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     0.6,
+     1.6
+    ],
+    "look": [
+     10.5,
+     -1.0,
+     0.6
+    ],
+    "lens": 22,
+    "pos_to": [
+     2.1,
+     0.6,
+     1.6
+    ],
+    "look_to": [
+     10.5,
+     -1.0,
+     0.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L65b",
+   "lines": [
+    65
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": [
+     [
+      0,
+      0.45
+     ],
+     [
+      0.6,
+      0.0
+     ]
+    ],
+    "water": 0.5,
+    "cartridge": 1.0,
+    "flash": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.6,
+      0.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     10.0,
+     1.4,
+     2.0
+    ],
+    "look": [
+     1.0,
+     -0.4,
+     1.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     9.8,
+     1.4,
+     2.0
+    ],
+    "look_to": [
+     1.0,
+     -0.4,
+     1.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L66",
+   "lines": [
+    66
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.0,
+    "water": 0.5,
+    "cartridge": 1.0,
+    "frost": 0.6
+   },
+   "camera": {
+    "pos": [
+     10.8108,
+     -2.6,
+     2.4
+    ],
+    "look": [
+     11.85,
+     -2.0,
+     2.4
+    ],
+    "lens": 38,
+    "pos_to": [
+     10.8792,
+     -2.7053,
+     2.4
+    ],
+    "look_to": [
+     11.85,
+     -2.0,
+     2.4
+    ]
+   },
+   "cards": [
+    {
+     "text": "MORE THAN 6 HOURS",
+     "sub": "",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L67a",
+   "lines": [
+    67
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 101.6,
+    "seabed": false,
+    "warship": {
+     "x": 0.0,
+     "y": 300.0,
+     "heading": 70
+    }
+   },
+   "camera": {
+    "pos": [
+     -257.4697,
+     -145.9506,
+     78.37
+    ],
+    "look": [
+     0.0,
+     300.0,
+     6.0
+    ],
+    "lens": 35,
+    "pos_to": [
+     -209.4447,
+     -170.4205,
+     78.37
+    ],
+    "look_to": [
+     0.0,
+     300.0,
+     6.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ]
+  },
+  {
+   "id": "L67b",
+   "lines": [
+    67
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 101.6,
+    "seabed": false
+   },
+   "camera": {
+    "pos": [
+     187.1082,
+     -222.9869,
+     72.5766
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     222.9869,
+     -187.1082,
+     72.5766
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ]
+  },
+  {
+   "id": "L67c",
+   "lines": [
+    67
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 101.6,
+    "seabed": false,
+    "warship": {
+     "x": 900.0,
+     "y": 600.0,
+     "heading": 200
+    }
+   },
+   "camera": {
+    "pos": [
+     0,
+     -150,
+     20
+    ],
+    "look": [
+     900,
+     600,
+     8
+    ],
+    "lens": 50,
+    "pos_to": [
+     0,
+     -140,
+     20
+    ],
+    "look_to": [
+     900,
+     600,
+     8
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ],
+   "cards": [
+    {
+     "text": "MORE THAN 6 HOURS",
+     "sub": "AFTER THE EXPLOSIONS",
+     "t": 0.3,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L68a",
+   "lines": [
+    68
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true,
+    "rescue": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.55
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -67.4791,
+     -18.8622,
+     -88.3626
+    ],
+    "look": [
+     -45,
+     0,
+     -94.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     -63.8622,
+     -22.4791,
+     -88.3626
+    ],
+    "look_to": [
+     -45,
+     0,
+     -94.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "the rear hatch",
+     "t": 0.4,
+     "at": [
+      -45,
+      0,
+      -94.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L68b",
+   "lines": [
+    68
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true,
+    "rescue": [
+     [
+      0,
+      0.55
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -30.3281,
+     -17.4852,
+     -87.1836
+    ],
+    "look": [
+     -45,
+     0,
+     -94.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     -33.5873,
+     -19.7673,
+     -87.1836
+    ],
+    "look_to": [
+     -45,
+     0,
+     -94.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "they failed",
+     "t": 0.6,
+     "at": [
+      -45,
+      -4,
+      -89.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L69",
+   "lines": [
+    69
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "map",
+    "help": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "hold": 1.0
+   },
+   "camera": {
+    "pos": [
+     -11.473,
+     -43.6962,
+     34.941
+    ],
+    "look": [
+     -8.0,
+     -24.0,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     -8.0,
+     -44.0,
+     34.941
+    ],
+    "look_to": [
+     -8.0,
+     -24.0,
+     0.3
+    ]
+   },
+   "labels": [
+    {
+     "text": "Britain",
+     "t": 0.2,
+     "at": [
+      -19.4,
+      -27.9,
+      0.3
+     ]
+    },
+    {
+     "text": "Norway",
+     "t": 0.6,
+     "at": [
+      -8.9,
+      -25.1,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L70",
+   "lines": [
+    70
+   ],
+   "hero_args": {
+    "set": "data",
+    "mode": "map",
+    "help": 1.0,
+    "hold": 1.0
+   },
+   "camera": {
+    "pos": [
+     5.3562,
+     -36.4734,
+     20.2172
+    ],
+    "look": [
+     -3.0,
+     -22.0,
+     0.3
+    ],
+    "lens": 35,
+    "pos_to": [
+     3.2606,
+     -37.4955,
+     20.2172
+    ],
+    "look_to": [
+     -3.0,
+     -22.0,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "L71a",
+   "lines": [
+    71
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -34.2723,
+     12.7848,
+     -87.8571
+    ],
+    "look": [
+     -45,
+     0,
+     -94.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     -36.6553,
+     14.4534,
+     -87.8571
+    ],
+    "look_to": [
+     -45,
+     0,
+     -94.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L71b",
+   "lines": [
+    71
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.0,
+    "flooded": 1.0,
+    "hatch": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     6.8,
+     -1.2,
+     1.4
+    ],
+    "look": [
+     6.0,
+     0.0,
+     5.0
+    ],
+    "lens": 22,
+    "pos_to": [
+     6.7,
+     -1.1,
+     1.4
+    ],
+    "look_to": [
+     6.0,
+     0.0,
+     5.2
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L72",
+   "lines": [
+    72
+   ],
+   "hero_args": {
+    "set": "ninth",
+    "lights": 0.0,
+    "lamp": 0.0,
+    "flooded": 1.0,
+    "hatch": 1.0
+   },
+   "camera": {
+    "pos": [
+     2.0,
+     0.8,
+     2.0
+    ],
+    "look": [
+     9.0,
+     -0.4,
+     1.2
+    ],
+    "lens": 22,
+    "pos_to": [
+     2.2,
+     0.7,
+     2.0
+    ],
+    "look_to": [
+     9.0,
+     -0.4,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "L73",
+   "lines": [
+    73
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     24.4764,
+     -138.8125,
+     -50.297
+    ],
+    "look": [
+     0,
+     0,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     34.0998,
+     -136.767,
+     -50.297
+    ],
+    "look_to": [
+     0,
+     0,
+     -101.6
+    ]
+   },
+   "cards": [
+    {
+     "text": "9 DAYS",
+     "sub": "AFTER THE SINKING",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L74a",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true,
+    "saw": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     11.4336,
+     -36.4276,
+     -86.1492
+    ],
+    "look": [
+     42,
+     0,
+     -101.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     18.2236,
+     -41.182,
+     -86.1492
+    ],
+    "look_to": [
+     42,
+     0,
+     -101.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.3333
+   ],
+   "cards": [
+    {
+     "text": "OCTOBER 2001",
+     "sub": "",
+     "t": 0.2,
+     "pos": "tr"
+    }
+   ]
+  },
+  {
+   "id": "L74b",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 101.6,
+    "wreck": 1.0,
+    "tube_open": true,
+    "barge": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.35
+     ]
+    ],
+    "seabed": true
+   },
+   "camera": {
+    "pos": [
+     -74.5891,
+     -129.1922,
+     -85.9207
+    ],
+    "look": [
+     0,
+     0,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     -60.6763,
+     -136.2811,
+     -64.3207
+    ],
+    "look_to": [
+     0,
+     0,
+     -80
+    ]
+   },
+   "frac": [
+    0.3333,
+    0.6667
+   ],
+   "labels": [
+    {
+     "text": "the shattered bow",
+     "t": 0.3,
+     "at": [
+      60,
+      0,
+      -95.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L74c",
+   "lines": [
+    74
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 101.6,
+    "wreck": 1.0,
+    "tube_open": true,
+    "barge": [
+     [
+      0,
+      0.35
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "seabed": true
+   },
+   "camera": {
+    "pos": [
+     -146.8657,
+     -84.7929,
+     -41.8586
+    ],
+    "look": [
+     0.0,
+     0.0,
+     -30.0
+    ],
+    "lens": 26,
+    "pos_to": [
+     -133.6355,
+     -104.4075,
+     -29.8586
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     -18.0
+    ]
+   },
+   "frac": [
+    0.6667,
+    1.0
+   ]
+  },
+  {
+   "id": "L75a",
+   "lines": [
+    75
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo",
+    "glow": {
+     "htp": 0.6,
+     "seam": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.5,
+       1.0
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "pos": [
+     -1.9517,
+     -5.3622,
+     1.8541
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -0.9909,
+     -5.6196,
+     1.8541
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L75b",
+   "lines": [
+    75
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "glow": {
+     "seam": 1.0
+    }
+   },
+   "camera": {
+    "pos": [
+     13.8074,
+     -3.9814,
+     4.0264
+    ],
+    "look": [
+     12.75,
+     -2.15,
+     3.42
+    ],
+    "lens": 35,
+    "pos_to": [
+     13.4733,
+     -4.1372,
+     4.0264
+    ],
+    "look_to": [
+     12.75,
+     -2.15,
+     3.42
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "the middle of the practice torpedo",
+     "t": 0.3,
+     "at": [
+      12.75,
+      -2.15,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L76a",
+   "lines": [
+    76
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true,
+    "ghost": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -90.4554,
+     -92.6831,
+     -60.2544
+    ],
+    "look": [
+     20,
+     0,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     -80.1623,
+     -103.7211,
+     -60.2544
+    ],
+    "look_to": [
+     20,
+     0,
+     -101.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "a foreign submarine",
+     "t": 0.6,
+     "at": [
+      -20,
+      -60,
+      -91.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L76b",
+   "lines": [
+    76
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true,
+    "ghost": 0.8
+   },
+   "camera": {
+    "pos": [
+     99.7008,
+     -64.4683,
+     -85.4446
+    ],
+    "look": [
+     40,
+     -30,
+     -97.6
+    ],
+    "lens": 30,
+    "pos_to": [
+     94.3227,
+     -72.4416,
+     -85.4446
+    ],
+    "look_to": [
+     40,
+     -30,
+     -97.6
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "L77a",
+   "lines": [
+    77
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true,
+    "ghost": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.0
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -21.225,
+     -133.2648,
+     -52.9011
+    ],
+    "look": [
+     20,
+     -20,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     -9.1598,
+     -136.9535,
+     -52.9011
+    ],
+    "look_to": [
+     20,
+     -20,
+     -101.6
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "no sign of one",
+     "t": 0.3,
+     "at": [
+      -20,
+      -60,
+      -91.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L77b",
+   "lines": [
+    77
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "tube",
+    "leak": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "glow": {
+     "seam": 1.0
+    }
+   },
+   "camera": {
+    "pos": [
+     11.9622,
+     -3.5146,
+     3.6978
+    ],
+    "look": [
+     12.75,
+     -2.15,
+     3.42
+    ],
+    "lens": 38,
+    "pos_to": [
+     12.2111,
+     -3.6307,
+     3.6978
+    ],
+    "look_to": [
+     12.75,
+     -2.15,
+     3.42
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "a peroxide leak",
+     "t": 0.3,
+     "at": [
+      12.75,
+      -2.15,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L78",
+   "lines": [
+    78
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "surface",
+    "depth": 101.6,
+    "seabed": false,
+    "warship": {
+     "x": -400.0,
+     "y": 500.0,
+     "heading": 120
+    }
+   },
+   "camera": {
+    "pos": [
+     -50.8526,
+     -104.7411,
+     56.8295
+    ],
+    "look": [
+     -400.0,
+     500.0,
+     8.0
+    ],
+    "lens": 40,
+    "pos_to": [
+     10.4474,
+     -64.9324,
+     56.8295
+    ],
+    "look_to": [
+     -400.0,
+     500.0,
+     8.0
+    ]
+   }
+  },
+  {
+   "id": "L79",
+   "lines": [
+    79
+   ],
+   "hero_args": {
+    "set": "torpedo",
+    "view": "torpedo"
+   },
+   "camera": {
+    "pos": [
+     -3.7588,
+     6.5104,
+     2.7362
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     -3.5353,
+     9.7132,
+     3.7622
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "L80",
+   "lines": [
+    80
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "wreck": 1.0,
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     -3.014,
+     63.2303,
+     -82.3054
+    ],
+    "look": [
+     20,
+     0,
+     -101.6
+    ],
+    "lens": 28,
+    "pos_to": [
+     -9.4973,
+     60.4783,
+     -82.3054
+    ],
+    "look_to": [
+     20,
+     0,
+     -101.6
+    ]
+   }
+  },
+  {
+   "id": "L81a",
+   "lines": [
+    81
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      13.050000000000068
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     -157.4733,
+     27.7668,
+     -18.5839
+    ],
+    "look": [
+     0,
+     0,
+     -13.0
+    ],
+    "lens": 28,
+    "pos_to": [
+     -149.8051,
+     5.5805,
+     -18.5839
+    ],
+    "look_to": [
+     10,
+     0,
+     -13.0
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "L81b",
+   "lines": [
+    81
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "under",
+    "depth": 13.0,
+    "props": 1.6,
+    "x": [
+     [
+      0,
+      10.0
+     ],
+     [
+      1,
+      23.050000000000068
+     ]
+    ]
+   },
+   "camera": {
+    "pos": [
+     122.1068,
+     -35.3318,
+     -11.0805
+    ],
+    "look": [
+     80,
+     0,
+     -13.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     124.3085,
+     -44.4688,
+     -11.0805
+    ],
+    "look_to": [
+     92,
+     0,
+     -13.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ],
+   "labels": [
+    {
+     "text": "made to sink aircraft carriers",
+     "t": 0.3,
+     "at": [
+      90,
+      0,
+      -5.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L82a",
+   "lines": [
+    82
+   ],
+   "hero_args": {
+    "set": "chem",
+    "mode": "bottle",
+    "pour": 1.0,
+    "stream": 1.0,
+    "fizz": 0.9
+   },
+   "camera": {
+    "pos": [
+     -0.1781,
+     -0.2123,
+     0.18
+    ],
+    "look": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "lens": 45,
+    "pos_to": [
+     -0.1386,
+     -0.24,
+     0.18
+    ],
+    "look_to": [
+     0.0,
+     0.0,
+     0.02
+    ]
+   },
+   "frac": [
+    0.0,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "the same chemical you put on a cut",
+     "t": 0.4,
+     "at": [
+      0.0,
+      -0.05,
+      0.08
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L82b",
+   "lines": [
+    82
+   ],
+   "hero_args": {
+    "set": "sea",
+    "env": "deep",
+    "depth": "rest",
+    "tube_open": true
+   },
+   "camera": {
+    "pos": [
+     112.0,
+     -66.0,
+     -94.0
+    ],
+    "look": [
+     40.0,
+     0.0,
+     -101.0
+    ],
+    "lens": 30,
+    "pos_to": [
+     92.0,
+     -48.0,
+     -97.0
+    ],
+    "look_to": [
+     40.0,
+     0.0,
+     -101.0
+    ]
+   },
+   "frac": [
+    0.5,
+    1.0
+   ]
+  }
+ ]
+}

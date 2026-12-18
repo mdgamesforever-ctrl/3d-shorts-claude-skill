@@ -52,7 +52,7 @@ def build(mode="seismo", events=None, drum_speed=0.25, ring=0.0, line=0.0, help=
     plane = L.text_tex_plane("polar_map", (0, 0, 0), 2 * R, 2 * R, png, rot=(0, 0, 0), rough=0.8)
     parts["map"] = [plane]
     ground.append("map")
-    base = L.box("map_table", (0, 0, -0.6), (2 * R + 2, 2 * R + 2, 1.2), L.paint("table", "#16191b", 0.7, 0.05, 2.0))
+    base = L.box("map_table", (0, 0, -0.65), (2 * R + 2, 2 * R + 2, 1.2), L.paint("table", "#16191b", 0.7, 0.05, 2.0))
     parts["table"] = [base]
     ground.append("table")
     embed["map"] = "printed on the table top"
@@ -63,12 +63,17 @@ def build(mode="seismo", events=None, drum_speed=0.25, ring=0.0, line=0.0, help=
     anchors["site"] = (sx, sy, 0.3)
     embed["site"] = "a marker on the map"
     ring_m = L.emit("ring_glow", "#ffb27a", 3.0)
-    bm = bmesh.new()
-    bmesh.ops.create_circle(bm, cap_ends=False, segments=128, radius=1.0)
-    rg = L.from_bm("pulse_ring", bm, [ring_m])
-    sol = rg.modifiers.new("w", "WIREFRAME")
-    sol.thickness = 0.03
+    rg = L.mesh("pulse_ring", [(0, 0, 0)] * 3, [(0, 1, 2)], ring_m)
     rg.location = (sx, sy, 0.05)
+
+    def set_ring(r, w=0.35, n=160):
+        a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+        vin = np.stack([(r - w) * np.cos(a), (r - w) * np.sin(a), np.zeros(n)], 1)
+        vout = np.stack([r * np.cos(a), r * np.sin(a), np.zeros(n)], 1)
+        fs = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        rg.data.clear_geometry()
+        rg.data.from_pydata(np.concatenate([vin, vout]).tolist(), [], fs)
+        rg.data.update()
     parts["ring"] = [rg]
     embed["ring"] = "a mark drawn on the map"
     free["ring"] = "a mark drawn on the map"
@@ -122,7 +127,7 @@ def build(mode="seismo", events=None, drum_speed=0.25, ring=0.0, line=0.0, help=
 
     def _anim(s, t):
         r = TR(s) * 75.0
-        rg.scale = (max(0.01, r), max(0.01, r), 1.0)
+        set_ring(max(0.4, r))
         rg.hide_render = TR(s) <= 0.001 or TR(s) >= 0.999
         for nm, (m, d) in st_m.items():
             e = [n for n in m.node_tree.nodes if n.type == "EMISSION"][0]

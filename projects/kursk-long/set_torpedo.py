@@ -366,6 +366,7 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
             lo = bpy.data.objects.new(f"room_light_{k}", lt)
             L.link(lo)
             lo.location = (xx, 0.0, AX_Z + R_HULL - 0.35)
+            lt.use_shadow = k == 1
             room_lights.append(lt)
         # ------------------------------------------------------------ flood water and the jet through tube 4
         fw = L.mesh("room_flood", [(0, 0, 0)] * 3, [(0, 1, 2)], M["sea"])
@@ -489,6 +490,8 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
     firel = bpy.data.lights.new("room_fire_light", "POINT")
     firel.color = (1.0, 0.55, 0.22)
     firel.shadow_soft_size = 2.0
+    firel.use_shadow = False
+    flash.use_shadow = False
     fll = bpy.data.objects.new("room_fire_light", firel)
     L.link(fll)
     fll.location = (5.0, 0.5, 1.2)

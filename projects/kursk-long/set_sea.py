@@ -201,6 +201,7 @@ def build(env="under", depth=13.0, x=0.0, pitch=0.0, roll=0.0, cut="none", inter
         lt = bpy.data.lights.new(f"{key}_flash", "POINT")
         lt.color = (1.0, 0.82, 0.6)
         lt.shadow_soft_size = 2.0
+        lt.use_shadow = False
         lo = bpy.data.objects.new(f"{key}_flash", lt)
         L.link(lo)
         cloud, cloud_fn = L.bubble_stream(f"{key}_cloud", [tuple(pose(0.0) @ src)], 700 if key == "b2" else 260, 0.0,
@@ -279,6 +280,7 @@ def build(env="under", depth=13.0, x=0.0, pitch=0.0, roll=0.0, cut="none", inter
             lt = bpy.data.lights.new(f"fire_light_{ci}", "POINT")
             lt.color = (1.0, 0.55, 0.22)
             lt.shadow_soft_size = 1.5
+            lt.use_shadow = False
             lo = bpy.data.objects.new(f"fire_light_{ci}", lt)
             L.link(lo)
             x0, x1 = K.COMP_X[ci - 1]
@@ -400,6 +402,7 @@ def build(env="under", depth=13.0, x=0.0, pitch=0.0, roll=0.0, cut="none", inter
             lt.spot_blend = 0.8
             lt.color = (0.92, 0.97, 1.0)
             lt.shadow_soft_size = 0.6
+            lt.use_shadow = k_ == 0
             lo = bpy.data.objects.new(f"flood_{k_}", lt)
             L.link(lo)
             fl.append((lo, lt, off))

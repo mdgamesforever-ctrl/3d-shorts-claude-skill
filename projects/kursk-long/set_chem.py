@@ -28,7 +28,7 @@ def build(mode="bottle", pour=0.0, fizz=0.0, stream=0.0, rate=0.0, heat=0.0, pre
 # ------------------------------------------------------------------------------------------------ bottle
 def _bottle(TP, TF, TS):
     parts, anchors, free, embed, sg = {}, {}, {}, {}, {}
-    counter = L.box("counter", (0.0, 0.05, -0.02), (1.6, 0.9, 0.04), L.paint("counter_top", "#c9c6bd", 0.35, 0.08, 6.0))
+    counter = L.box("counter", (0.0, 0.05, -0.02), (1.6, 0.9, 0.04), L.paint("counter_top", "#8f8b82", 0.35, 0.08, 6.0))
     parts["counter"] = [counter]
     # glass dish (petri style, 15 cm across, 2.2 cm deep)
     glass = L.glass("dish_glass", "#eef6f4", 0.12, 0.02)
@@ -93,8 +93,8 @@ def _bottle(TP, TF, TS):
     free["stream"] = "a stream of liquid falling"
     embed["stream"] = "the stream runs from the bottle into the dish"
     # foam: many small white bubbles growing on the potato and the liquid
-    foam_m = L.principled("foam", "#fbfbf8", 0.0, 0.25, Specular_IOR_Level=0.7)[0]
-    NB = 900
+    foam_m = L.principled("foam", "#f7f7f3", 0.0, 0.22, Specular_IOR_Level=0.8, Subsurface_Weight=0.3)[0]
+    NB = 2600
     foam, fbase = L.particle_mesh("foam", NB, foam_m, size=1.0, kind="ico")
     rng = np.random.default_rng(4)
     fpos = []
@@ -104,7 +104,7 @@ def _bottle(TP, TF, TS):
         a, r = rng.uniform(0, 6.28), 0.024 * math.sqrt(rng.random())
         fpos.append((cx + r * math.cos(a) * 1.1, cy + r * math.sin(a) * 0.85, 0.0115 + rng.random() * 0.004))
     fpos = np.array(fpos)
-    frad = rng.uniform(0.0006, 0.0022, NB)
+    frad = np.exp(rng.uniform(math.log(0.0003), math.log(0.0014), NB))
     fbirth = rng.random(NB)
     fpop = rng.uniform(0.7, 1.6, NB)
     parts["foam"] = [foam]
@@ -115,9 +115,10 @@ def _bottle(TP, TF, TS):
 
     def _anim(s, t):
         u = TP(s)
-        ang = math.radians(118.0) * u
-        # tip about the far base edge (y axis), lift a little so the mouth sits over the dish rim
-        Mb = Matrix.Translation(pivot + Vector((0, 0, 0.11 * u))) @ Matrix.Rotation(-ang, 4, "Y") @ Matrix.Translation((0.0, 0.0, 0.0))
+        ang = math.radians(105.0) * u
+        # upright beside the dish -> tipped over it, mouth ~5 cm above the dish (it moves on its own: no hands)
+        base = Vector((0.17, 0.0, 0.0)).lerp(Vector((0.2, 0.0, 0.115)), u)
+        Mb = Matrix.Translation(base) @ Matrix.Rotation(-ang, 4, "Y")
         broot.matrix_world = Mb
         mouth = Mb @ mouth_local
         f = TS(s)
@@ -151,7 +152,7 @@ def _bottle(TP, TF, TS):
             stream.hide_render = False
         else:
             stream.hide_render = True
-        lvl = 0.0036 + 0.008 * min(1.0, max(0.0, (u - 0.5) * 2.0))
+        lvl = 0.0036 + 0.0035 * min(1.0, max(0.0, (u - 0.5) * 2.0))
         liq.scale = (1, 1, 1)
         liq.location = (0, 0, lvl - 0.0036)
         inside.hide_render = u > 0.95
@@ -166,8 +167,8 @@ def _bottle(TP, TF, TS):
     def _env():
         L.hide_studio()
         L.world_grad("#d9dcd8", "#6d706c", strength=0.6)
-        L.light("window", "AREA", (-0.6, -0.5, 0.7), (0.0, 0.0, 0.0), 60.0, "#fff4e6", size=0.8)
-        L.light("rim", "AREA", (0.5, 0.6, 0.4), (0.0, 0.0, 0.05), 25.0, "#dfeaff", size=0.5)
+        L.light("window", "AREA", (-0.6, -0.5, 0.7), (0.0, 0.0, 0.0), 22.0, "#fff4e6", size=0.8)
+        L.light("rim", "AREA", (0.5, 0.6, 0.4), (0.0, 0.0, 0.05), 10.0, "#dfeaff", size=0.5)
         L.exposure(0.0)
     return L.finish(parts, anchors, {}, [_anim], after=[_env], free=free, ground=["counter"], embed_ok=embed, self_group=sg,
                     clip=(0.005, 20.0))
@@ -182,14 +183,14 @@ def _molecules(TR, TH):
     bb = L._node(cu.node_tree, "ShaderNodeBlackbody", -600, -900)
     bb.inputs[0].default_value = 1100.0
     cu.node_tree.links.new(bb.outputs[0], cup.inputs["Emission Color"])
-    cu.node_tree.links.new(L._math(cu.node_tree, "MULTIPLY", hv, 1.6, -400, -900), cup.inputs["Emission Strength"])
+    cu.node_tree.links.new(L._math(cu.node_tree, "MULTIPLY", hv, 0.5, -400, -900), cup.inputs["Emission Strength"])
     plate = L.box("copper", (0, 0, -0.15), (9.0, 6.0, 0.3), cu, bevel=0.02)
     parts["copper"] = [plate]
     O_m = L.principled("oxygen_atom", "#d8392b", 0.0, 0.3)[0]
     H_m = L.principled("hydrogen_atom", "#f2f2ee", 0.0, 0.3)[0]
     B_m = L.principled("bond", "#c9ccd0", 0.2, 0.35)[0]
-    flash_m = L.emit("heat_flash", "#ffb35c", 0.0)
-    NP = 7                                                 # pairs of molecules
+    flash_m = L.emit("heat_flash", "#ff8a3a", 0.0)
+    NP = 5                                                 # pairs of molecules
     rng = np.random.default_rng(8)
     atoms, bonds, flashes = [], [], []
     for p in range(NP):
@@ -209,7 +210,7 @@ def _molecules(TR, TH):
     free.update({"atoms": "molecules in the liquid (a diagram)", "bonds": "chemical bonds (a diagram)", "flashes": "heat released into the copper"})
     embed.update({"atoms": "atoms of one molecule overlap", "bonds": "bonds join atoms", "flashes": "glow on the copper's surface"})
     sg.update({"atoms": "molecules", "bonds": "molecules"})
-    pair_xy = [(rng.uniform(-3.2, 3.2), rng.uniform(-1.8, 1.8)) for _ in range(NP)]
+    pair_xy = [(-3.0, -1.2), (0.2, 1.6), (3.1, -0.9), (-1.2, 2.2), (1.6, -2.0)]
     phase = rng.random(NP)
     spin = rng.uniform(-1, 1, (NP, 3))
     steam_m = L.puff_mat("mol_steam", "#f4f6f7", 0.5, "#ffc890", 0.0)
@@ -288,10 +289,14 @@ def _molecules(TR, TH):
                 if not active:
                     B[j].hide_render = True
             fx = flashes[p]
-            fx.matrix_world = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Diagonal((0.4 + 1.6 * (1 - fl), 0.4 + 1.6 * (1 - fl), 1, 1))
-            fx.hide_render = fl < 0.02
+            fx.matrix_world = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Diagonal((0.3 + 0.9 * (1 - fl), 0.3 + 0.9 * (1 - fl), 1, 1))
+            fx.hide_render = fl < 0.12
             em = [n for n in flash_m.node_tree.nodes if n.type == "EMISSION"][0]
-            em.inputs["Strength"].default_value = 30.0 * max(fl, 0.0)
+            em.inputs["Strength"].default_value = 12.0 * max(fl, 0.0)
+        S_["steam"] = (steam_pos, steam_sz, steam_f)
+
+    def _steam_post(s, t):
+        steam_pos, steam_sz, steam_f = S_.get("steam", ([], [], []))
         n = len(steam_pos)
         P = np.zeros((NS, 3))
         Sz = np.zeros(NS)
@@ -309,7 +314,7 @@ def _molecules(TR, TH):
         L.light("key", "AREA", (-4.0, -7.0, 8.0), (0.0, 0.0, 1.0), 4500.0, "#fff2e2", size=5.0)
         L.light("rim", "AREA", (6.0, 6.0, 4.0), (0.0, 0.0, 1.0), 1800.0, "#bfe0ff", size=4.0)
         L.exposure(0.0)
-    return L.finish(parts, anchors, {}, [_anim], post_camera=(), after=[_env], free=free, ground=["copper"], embed_ok=embed,
+    return L.finish(parts, anchors, {}, [_anim], post_camera=[_steam_post], after=[_env], free=free, ground=["copper"], embed_ok=embed,
                     self_group=sg, clip=(0.05, 200.0))
 
 
@@ -369,6 +374,10 @@ def _tank(TPr):
         tank.scale = (1.0, sc, sc)
         P = np.stack([X0 + 0.3 + (X1 - X0 - 0.6) * bs[:, 0], bs[:, 1] * 0.5, -0.5 + ((t * (0.3 + 0.4 * bs[:, 2]) + bs[:, 3]) % 1.0) * 0.6], 1)
         L.set_particles(bub, bbase, P, np.where(bs[:, 2] < p + 0.1, 0.004 + 0.01 * bs[:, 2], 0.0))
+
+
+    def _gas_post(s, t):
+        p = TPr(s)
         gp = np.stack([X0 + 0.4 + (X1 - X0 - 0.8) * gs[:, 0], 0.1 + gs[:, 1] * 0.35, 0.15 + gs[:, 2] * 0.38], 1)
         L.set_sprites(gas, gp, 0.3 + 0.3 * gs[:, 3], np.full(NG, 0.55 * p), spin=gs[:, 3] * 6.28 + 0.3 * t)
     anchors.update({"gauge": (0.4, -0.06, R + 0.45), "tank": (0.0, 0.0, 0.0)})
@@ -379,5 +388,5 @@ def _tank(TPr):
         L.light("key", "AREA", (-2.0, -4.0, 3.0), (0.0, 0.0, 0.0), 700.0, "#fff2e2", size=2.5)
         L.light("rim", "AREA", (3.0, 3.0, 2.0), (0.0, 0.0, 0.0), 300.0, "#bfe0ff", size=2.0)
         L.exposure(0.0)
-    return L.finish(parts, anchors, {}, [_anim], after=[_env], free=free, ground=["floor"], embed_ok=embed, self_group=sg,
-                    clip=(0.02, 100.0))
+    return L.finish(parts, anchors, {}, [_anim], post_camera=[_gas_post], after=[_env], free=free, ground=["floor"], embed_ok=embed,
+                    self_group=sg, clip=(0.02, 100.0))

@@ -473,13 +473,91 @@ def rotor(dur=4.0, seed=41, attack=1.0, release=1.0):
     return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
 
 
+# ------------------------------------------------------------------ submarine sounds (Kursk long video)
+def ping(dur=3.0, seed=42):
+    """An active sonar ping heard through the hull: a 0.35 s steady tone near 3.1 kHz with soft edges, then its echoes
+    off the water (a few delayed, low-passed, quieter copies) dying away.  No sweep, no synth shimmer."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    m = int(0.35 * SR)
+    tone = np.zeros(n, np.float32)
+    tt = np.arange(m) / SR
+    burst = np.sin(2 * np.pi * 3100 * tt) + 0.15 * np.sin(2 * np.pi * 6200 * tt + 0.4)
+    burst *= np.minimum(1.0, tt / 0.012) * np.minimum(1.0, (0.35 - tt) / 0.06)
+    tone[:m] = burst
+    out = tone.copy()
+    for k, (dly, g) in enumerate(((0.21, 0.35), (0.47, 0.22), (0.83, 0.13), (1.3, 0.07))):
+        i = int(dly * SR)
+        out[i:] += _lp(tone[: n - i], 2600 - 400 * k) * g * rng.uniform(0.85, 1.0)
+    out = _lp(out, 4500) * np.exp(-t / 1.4)
+    out *= np.minimum(1.0, (n - np.arange(n)) / (0.2 * SR)).astype(np.float32)
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def creak(dur=1.6, seed=43):
+    """Steel hull creaking under load: stick-slip - a train of small impulses whose rate wanders 25 -> 70 Hz, through
+    the hull's low resonances (90-600 Hz); a slow swell and fade.  Quiet and low."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rate = 25 + 45 * (0.5 - 0.5 * np.cos(2 * np.pi * t / dur)) + 6 * np.sin(2 * np.pi * 3.1 * t)
+    ph = np.cumsum(rate) / SR
+    imp = np.zeros(n, np.float32)
+    idx = np.nonzero(np.diff(np.floor(ph)) > 0)[0]
+    imp[idx] = rng.uniform(0.5, 1.0, len(idx))
+    body = _bp(imp, 90, 600) + 0.4 * _bp(imp, 600, 1400)
+    for f, d in ((140, 0.08), (233, 0.05), (410, 0.03)):
+        k = np.exp(-np.arange(int(0.3 * SR)) / SR / d) * np.sin(2 * np.pi * f * np.arange(int(0.3 * SR)) / SR)
+        body = body + 0.02 * np.convolve(imp, k)[:n]
+    out = body * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.5
+    return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
+
+
+def drip(dur=4.0, seed=44, rate=1.3, attack=0.0, release=0.0):
+    """Water dripping into a shallow pool: each drop a tiny bubble resonance (a sine rising ~700 -> 1500 Hz over
+    15-30 ms, decaying fast) on a soft tick of the impact; drops at irregular intervals."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    out = np.zeros(n, np.float32)
+    m = int(0.09 * SR)
+    tt = np.arange(m) / SR
+    tcur = rng.uniform(0.1, 0.6)
+    while tcur < dur - 0.1:
+        f0 = rng.uniform(600, 900)
+        f = f0 * (1 + rng.uniform(0.8, 1.3) * np.minimum(1.0, tt / rng.uniform(0.015, 0.03)))
+        d = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / rng.uniform(0.012, 0.025))
+        d *= np.minimum(1.0, tt / 0.0015)
+        i = int(tcur * SR)
+        j = min(n, i + m)
+        out[i:j] += (d[: j - i] * rng.uniform(0.5, 1.0)).astype(np.float32)
+        tcur += rng.exponential(1.0 / rate) + 0.25
+    return (out / (np.abs(out).max() + 1e-9) * 0.7).astype(np.float32)
+
+
+def fizz(dur=2.0, seed=45, attack=0.25, release=0.3):
+    """Fizzing (peroxide foaming): many tiny bubbles bursting - a dense random train of very short high clicks
+    (4-14 kHz, 0.2 ms) over a faint airy hiss.  Soft fade in and out."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    out = np.zeros(n, np.float32)
+    m = int(0.003 * SR)
+    for _ in range(rng.poisson(180 * dur)):
+        i = int(rng.uniform(0, n - m))
+        out[i:i + m] += _bp(rng.standard_normal(m).astype(np.float32), 4000, 14000) * _env(m, 0.0001, 0.0005) * rng.uniform(0.1, 1.0)
+    out += 0.08 * _bp(rng.standard_normal(n).astype(np.float32), 3000, 10000)
+    out = _fade(out, attack, release)
+    return (out / (np.abs(out).max() + 1e-9) * 0.6).astype(np.float32)
+
+
 KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop,
          "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click,
          "ocean": ocean, "sea": sea, "engine": engine, "wind": wind, "hullbang": hullbang, "collapse": collapse,
          "farbang": farbang, "crackle": crackle, "hum": hum, "drone": drone, "drone_down": drone_down, "spin_down": spin_down,
-         "clunk": clunk, "motor": motor, "buzzer": buzzer, "rumble": rumble, "blast": blast, "fire": fire, "rotor": rotor}
+         "clunk": clunk, "motor": motor, "buzzer": buzzer, "rumble": rumble, "blast": blast, "fire": fire, "rotor": rotor,
+         "ping": ping, "creak": creak, "drip": drip, "fizz": fizz}
 SUSTAINED = ("flow", "hiss", "gurgle", "ocean", "sea", "engine", "wind", "crackle", "hum", "drone", "drone_down", "spin_down",
-             "motor", "buzzer", "rumble", "fire", "rotor")
+             "motor", "buzzer", "rumble", "fire", "rotor", "drip", "fizz")
 
 
 def place(events, total_seconds):
