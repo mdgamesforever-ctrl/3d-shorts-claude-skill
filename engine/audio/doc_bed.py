@@ -23,6 +23,7 @@ MOODS = {
     "winter":   dict(root=82.41, chord=(0, 7, 14, 19), bpm=0, pluck=0.3, scale=(0, 2, 7, 14), lp=3600, air=0.8, pad=0.55),
     "dive88":   dict(root=55.00, chord=(0, 1, 7, 13), bpm=52, pluck=0.0, scale=(0,), lp=1100, air=0.6, pad=0.8),
     "after":    dict(root=55.00, chord=(0, 7, 12),    bpm=0,  pluck=0.1, scale=(0, 7), lp=900, air=0.7, pad=0.6),
+    "respect":  dict(root=55.00, chord=(0, 7),       bpm=0,  pluck=0.0, scale=(0,), lp=700, air=0.8, pad=0.5, gain=0.45),
     "learned":  dict(root=65.41, chord=(0, 7, 15, 19), bpm=0, pluck=0.35, scale=(0, 3, 7, 10, 14), lp=2400, air=0.4, pad=0.7),
 }
 
@@ -94,8 +95,11 @@ def make_doc_bed(duration, sections, fade_out=1.6, xfade=2.5):
         b = min(duration, t1 + xfade / 2)
         if b <= a:
             continue
+        if mood == "silent":                                    # no music at all here (the neighbours fade out / in)
+            continue
         tr = _mood_track(MOODS.get(mood, MOODS["design"]), b - a, seed=100 + k)
         tr /= np.sqrt(np.mean(tr ** 2)) + 1e-9                  # every mood at the same loudness
+        tr *= MOODS.get(mood, {}).get("gain", 1.0)              # except the deliberately quiet ones
         tr *= _rc_env(len(tr), xfade if k else 1.0, xfade if k + 1 < len(secs) else 0.0)
         i = int(a * SR)
         out[i:i + len(tr)] += tr[: n - i]

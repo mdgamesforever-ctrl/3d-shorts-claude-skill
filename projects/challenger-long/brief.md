@@ -1,7 +1,7 @@
 # The Rubber Ring That Destroyed Challenger (1986)
 
-**Format:** Unsealed Lab long video. Landscape 1920x1080, 30 fps, 7 chapters (CH0-CH6), 79 narrated lines (1,083 spoken
-words), target 7:00-10:00 (the calm Charon read sets the length; reserve lines R1-R3 only if the read comes out under 7:00).
+**Format:** Unsealed Lab long video. Landscape 1920x1080, 30 fps, 7 chapters (CH0-CH6), 82 narrated lines (the
+user's 79 plus reserve lines R1-R3), target 7:00-10:00 (the calm Charon read sets the length).
 **Promise:** how one cold rubber O-ring in a booster field joint destroyed Space Shuttle Challenger, shown with objects only,
 from inside the joint. No people, faces, hands or bodies; the crew only through objects; never the crew cabin's fall or impact.
 **Stages:** Hook (flame jet at the right booster's aft joint licking the tank -> one O-ring and a pencil on black) -> The
@@ -78,9 +78,9 @@ of the STS-51-L mission" and "Space Shuttle Challenger disaster" were used only 
 | 76 | Third O-ring, extra lip, heaters | OK - "A capture latch provides a positive metal-to-metal interference ... A third O-ring ... External heaters ... maintain the field joint seal temperatures at or above 75°F" | Rogers vol. 6 ch. 1; House rept. |
 | 77 | Almost three years grounded | OK - STS-26, 29 Sep 1988 (2 years 8 months) | Wikipedia (secondary); Rogers vol. 6 |
 | 78 | Flew to 2011, never failed like this again | OK - no field-joint burn-through on any later flight; last flight STS-135, July 2011 | NASA |
-| R1 | Three field joints per booster, six in all; one failed | OK - "four casting segments"; "the six 51-L field joints" | Rogers ch. I, IV |
-| R2 | Puffs about three times a second, in time with the shaking | DETAIL if used - Rogers: "about four times per second, approximating the frequency of the structural load dynamics"; would read "about four times a second" | Rogers ch. III |
-| R3 | Joint pieces recovered with a burned hole | OK - "sections of the right Solid Rocket Motor case containing holes burned through in the area of the aft field joint were recovered" | Rogers ch. IV |
+| R1 | Three field joints per booster, six in all; one failed (ADDED after line 16) | OK - "four casting segments"; "the six 51-L field joints" | Rogers ch. I, IV |
+| **R2** | **Puffs about three times a second, in time with the shaking (ADDED after line 51)** | **DETAIL - Rogers: "about four times per second, approximating the frequency of the structural load dynamics". Fixed: "The puffs came about four times a second, ..."** | Rogers ch. III |
+| R3 | Joint pieces recovered with a burned hole (ADDED after line 71) | OK - "sections of the right Solid Rocket Motor case containing holes burned through in the area of the aft field joint were recovered" | Rogers ch. IV |
 
 ## Detail fixes (logged; the user asked for the closest true wording, no stop)
 
@@ -93,6 +93,16 @@ of the STS-51-L mission" and "Space Shuttle Challenger disaster" were used only 
 | 59 | At fifty-two seconds, mission control makes a routine call: Challenger, go at throttle up. | At fifty-two seconds, the main engines throttle back up to full power. A routine step. | the call came at ~65-68 s, after the flame |
 | 62 | Seconds later, ... | A second later, ... | 58.788 s -> 60.004 s |
 | 65 | ... the top of the orange tank. | ... the upper part of the orange tank. | it hit the intertank and lower LOX tank |
+| R2 | ... about three times a second ... | ... about four times a second ... | Rogers: "about four times per second" |
+
+## Length report and voice
+The first read of the 79 lines came out under 7:00, so the reserve lines were added in order (R1, R2, R3), as
+asked; only the voice groups whose lines changed are re-recorded. With all three the timeline is 7:00.7 (provisional; the
+final figure comes from the re-recorded takes). Nothing was padded, slowed down or sped up. Voice: Gemini TTS, voice
+Charon, calm serious documentary style (`voice_style.txt`), lines 66-71 slower and respectful, 4 requests by chapter group
+(`# voice-group`), at least 30 s apart, every take cached. Every take is transcribed (faster-whisper) and compared with the
+script (`engine/voice/check_script.py`); a take with a dropped or changed word is re-recorded (group 0: "power" heard as
+"powder"). The free tier allows about 6 TTS requests per day per model, so re-recordings wait for the daily reset.
 
 ## Temperatures (captions and labels show °F and °C; the voice says Fahrenheit, as written)
 53 °F = 12 °C; 36 °F = 2 °C; 15 °F difference = 8 °C; 28 °F = -2 °C; 3,000 °C = 5,400 °F; 75 °F = 24 °C.

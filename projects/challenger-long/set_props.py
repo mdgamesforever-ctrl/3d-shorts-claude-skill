@@ -647,6 +647,8 @@ def build_tv(M, screen=None, glow=1.0, **_):
         cart.append(L.cyl(f"cart_post{k}", (1.6 + dx, 2.2 + dy, 0.06), (1.6 + dx, 2.2 + dy, 1.435), 0.012, M["chrome"], n=8))
         cart.append(L.cyl(f"wheel{k}", (1.6 + dx - 0.02, 2.2 + dy, 0.035), (1.6 + dx + 0.02, 2.2 + dy, 0.035), 0.035, M["dark_plastic"], n=12))
     tv = L.box("tv_body", (1.6, 2.25, 1.73), (0.62, 0.48, 0.52), L.principled("tv_wood", "#3c2a1c", 0.0, 0.5)[0], bevel=0.01)
+    if screen and not os.path.isabs(screen):
+        screen = os.path.join(HERE, "..", "..", screen)
     png = screen if screen and os.path.exists(screen) else L.texture("tv_test", {"kind": "label", "text": "LIVE", "size": [640, 480],
                                                                                  "bg": [40, 70, 120], "fg": [240, 240, 240]})
     scr = L.text_tex_plane("tv_screen", (1.6, 2.005, 1.75), 0.48, 0.36, png, rot=(math.pi / 2, 0, 0), emit_strength=2.0 * glow, rough=0.15)

@@ -879,6 +879,18 @@ def track(v, default=0.0):
     return f
 
 
+def track_lin(v, default=0.0):
+    """Like track(), but straight lines between keys (clocks and times that must run at a steady rate)."""
+    if v is None:
+        v = default
+    if isinstance(v, (int, float)):
+        c = float(v)
+        return lambda s: c
+    keys = sorted((float(a), float(b)) for a, b in v)
+    xs, ys = [k[0] for k in keys], [k[1] for k in keys]
+    return lambda s: float(np.interp(s, xs, ys))
+
+
 def swap_mesh(ob, new):
     """Give ob the mesh of the temporary object new (same materials), then delete new."""
     old = ob.data

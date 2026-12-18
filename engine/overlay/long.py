@@ -3,7 +3,8 @@
   chapter_card(ov, layer, t)        "CHAPTER 3 / THE JOINT" card at every [CHn TITLE] marker of script.txt (snaps in and out);
                                     the CH0 (hook) card shows the video title at shots.json "title_card_long": {"line": 3, ...}
   cards(ov, layer, shot, t)         shot "cards": [{"text": "JULY 15, 2022", "sub": "DIVE 80", "t": 0.2, "until": 3.0,
-                                    "pos": "tr" | "tl" | "bl" | "br" | [x, y]}] - date stamps, depth readouts
+                                    "pos": "tr" | "tl" | "bl" | "br" | [x, y]}] - date stamps, depth readouts;
+                                    "count": [a, b, t0, t1] eased integer counter, "clock": [a, b, t0, t1] linear clock
   panels(ov, layer, shot, t)        shot "panel": {"type": ..., "rect": [x0, y0, x1, y1] (fractions), ...} - data graphs:
       strain_single   one gauge: strain vs depth; "history" grey dives, a live dot traces the current dive down and back up
       strain_grid     the 8 gauges as small multiples; "shift": [gauge indexes] change after "shift_at" (shot fraction),
@@ -91,6 +92,10 @@ def cards(ov, layer, shot, t, below=None):
             k = min(1.0, max(0.0, (t - c0) / max(1e-3, c1 - c0)))
             k = k * k * (3 - 2 * k)
             text = cd.get("fmt", "{}").format(int(round(a + (b - a) * k)))
+        if "clock" in cd:                                     # running clock, real time: {"clock": [v0, v1, t0, t1], "fmt": "T+{:.1f} s"}
+            a, b, c0, c1 = cd["clock"]
+            k = min(1.0, max(0.0, (t - c0) / max(1e-3, c1 - c0)))
+            text = cd.get("fmt", "{:.1f}").format(a + (b - a) * k)
         w = max(d.textlength(text, font=ft), d.textlength(sub, font=fs) if sub else 0)
         h = ft.size * 1.15 + (fs.size * 1.35 if sub else 0)
         pad = int(22 * s)

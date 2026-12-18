@@ -165,7 +165,7 @@ def env(time):
         L.light("sun", "SUN", (120, -170, 160), (0, 0, 0), 4.2, "#fff4e6", size=0.6)
 
 
-def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None, smoke_rate=1.0, tower=True, **_):
+def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None, smoke_rate=1.0, tower=True, rings=None, bad=0.0, **_):
     """met: None = stack at rest; else [[s, MET seconds], ...] (eased) - the launch: main engines from -6.6 s, booster
     ignition at 0, first motion at 0.25 s.  puffs: draw the 0.678 s grey puff and the eight black puffs at the right
     booster's aft field joint.  steam: override the steam/smoke amount (0..1)."""
@@ -182,7 +182,7 @@ def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None
         sp, anchors = ST.build(M)
         parts.update(sp)
         root = ST.stack_group(sp)
-        metf = L.track(met, -60.0) if met is not None else None
+        metf = L.track_lin(met, -60.0) if met is not None else None
         # ---------------- exhaust: booster plumes (white-hot aluminium flame), main-engine plumes (faint blue)
         fl_srb = L.plume_mat("srb_flame", z0=0.3, z1=-58.0, strength=55.0)
         fl_ssme = L.plume_mat("ssme_flame", "#dfe9ff", "#7fa6ff", z0=ST.Z_ORB0 - 2.8, z1=ST.Z_ORB0 - 22.0, strength=8.0, alpha=0.35)
@@ -285,6 +285,29 @@ def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None
 
         animate.append(anim)
         post.append(post_cam)
+        if rings is not None:
+            # the six field joints marked by thin glowing bands (counted one by one; then all but the failed one dim)
+            rf, bf = L.track(rings), L.track(bad)
+            ring_m = [L.emit(f"joint_mark{k}", "#ffd36b", 0.0) for k in range(6)]
+            order = [(-ST.XS, z) for z in ST.FIELD_JOINTS] + [(ST.XS, z) for z in ST.FIELD_JOINTS]
+            marks = []
+            for k, (x, z) in enumerate(order):
+                mk = L.lathe(f"joint_mark{k}", [(ST.R_SRB + 0.03, z - 0.25), (ST.R_SRB + 0.06, z - 0.25), (ST.R_SRB + 0.06, z + 0.25),
+                                                 (ST.R_SRB + 0.03, z + 0.25)], ring_m[k], n=48, center=(x, 0, 0))
+                mk.parent = root
+                marks.append(mk)
+            parts["joint_marks"] = marks
+            embed_marks = True
+
+            def mark_anim(s, t):
+                n_, b_ = rf(s), bf(s)
+                for k, m_ in enumerate(ring_m):
+                    on = L.clamp01(n_ - k)
+                    failed = k == 0
+                    col = (1.0, 0.25, 0.12, 1) if failed and b_ > 0 else (1.0, 0.82, 0.42, 1)
+                    m_.node_tree.nodes["Emission"].inputs["Color"].default_value = col
+                    m_.node_tree.nodes["Emission"].inputs["Strength"].default_value = 6.0 * on * (1.0 if failed else 1 - 0.85 * b_)
+            animate.append(mark_anim)
         for k in ("srb_r_p12", "srb_r_p11", "srb_r_p10", "srb_l_p12", "srb_l_p11", "srb_l_p10", "srb_r_fwd", "srb_l_fwd", "orb_attach"):
             pass
     ground = ["pad_surface", "land", "ocean"]
@@ -298,6 +321,6 @@ def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None
                 "et_lo2": "welded tank sections", "ssme": "engines in the orbiter's aft fuselage", "mlp_holes": "openings in the deck",
                 "flame_trench": "trench in the pad", "mlp": "pedestals under the deck", "pad_surface": "trench in the pad",
                 "land": "the pad mound", "tower": "welded frame", "tower_arm": "bolted to the tower", "plumes": "flame (gas)",
-                "orbiter": "orbiter assembly"}
+                "orbiter": "orbiter assembly", "joint_marks": "marker band painted on the joint"}
     return L.finish(parts, anchors=anchors, animate=animate, post_camera=post, free=free, ground=ground, floor_z=Z_PAD,
                     embed_ok=embed_ok, clip=(0.5, 9000.0), after=[lambda: env(time)])

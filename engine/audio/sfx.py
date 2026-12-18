@@ -473,13 +473,43 @@ def rotor(dur=4.0, seed=41, attack=1.0, release=1.0):
     return (out / (np.abs(out).max() + 1e-9) * 0.8).astype(np.float32)
 
 
+def creak(dur=1.4, seed=42):
+    """Cold steel structure groaning as it contracts: a slow stick-slip of a few hundred tiny grips (a low, rough
+    resonance sweeping 90 -> 60 Hz with a 700-1400 Hz rasp), soft and distant."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rate = 35 + 25 * np.sin(np.pi * t / dur)
+    ph = np.cumsum(rate) / SR
+    grips = (np.sin(2 * np.pi * ph) > 0.92).astype(np.float32) * rng.uniform(0.4, 1.0, n).astype(np.float32)
+    body = _bp(grips, 55, 160) * 3.0 + 0.4 * _bp(grips * rng.standard_normal(n).astype(np.float32), 700, 1400)
+    out = body * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.5
+    out = _fade(out.astype(np.float32), 0.05, 0.2)
+    return (out / (np.abs(out).max() + 1e-9) * 0.6).astype(np.float32)
+
+
+def roar(dur=3.0, seed=43, attack=0.15, release=1.6):
+    """A huge burning cloud heard from many kilometres: a deep, muffled roar (all energy under 150 Hz) arriving soft,
+    swelling for a second and rolling away.  No crack, no boom."""
+    rng = _rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n).astype(np.float32)
+    brown = _hp(_lp(np.cumsum(w).astype(np.float32) * 0.02, 150), 20)
+    env = np.minimum(1.0, t / max(attack, 1e-3)) * np.exp(-np.maximum(0.0, t - 1.0) / max(release, 1e-3))
+    out = brown / (np.abs(brown).max() + 1e-9) * env * _wobble(n, rng, 2.0, 0.3)
+    out = _fade(out.astype(np.float32), 0.05, 0.4)
+    return (out / (np.abs(out).max() + 1e-9) * 0.85).astype(np.float32)
+
+
 KINDS = {"whoosh": whoosh, "hit": hit, "tick": tick, "rise": rise, "pop": pop,
          "flow": flow, "hiss": hiss, "gurgle": gurgle, "click": click,
          "ocean": ocean, "sea": sea, "engine": engine, "wind": wind, "hullbang": hullbang, "collapse": collapse,
          "farbang": farbang, "crackle": crackle, "hum": hum, "drone": drone, "drone_down": drone_down, "spin_down": spin_down,
-         "clunk": clunk, "motor": motor, "buzzer": buzzer, "rumble": rumble, "blast": blast, "fire": fire, "rotor": rotor}
+         "clunk": clunk, "motor": motor, "buzzer": buzzer, "rumble": rumble, "blast": blast, "fire": fire, "rotor": rotor,
+         "creak": creak, "roar": roar}
 SUSTAINED = ("flow", "hiss", "gurgle", "ocean", "sea", "engine", "wind", "crackle", "hum", "drone", "drone_down", "spin_down",
-             "motor", "buzzer", "rumble", "fire", "rotor")
+             "motor", "buzzer", "rumble", "fire", "rotor", "creak", "roar")
 
 
 def place(events, total_seconds):
