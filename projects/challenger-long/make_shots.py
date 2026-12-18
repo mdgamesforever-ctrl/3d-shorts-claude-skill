@@ -5,7 +5,7 @@ under ~3 s, other shots under ~5 s).  Timing comes from the voice (out/challenge
 (met) always run in real time: a part that shows the same moment again from another angle restarts the clock, it never
 slows it.  Coordinates are metres in each set (see hero.py and set_*.py):
   pad      launcher deck z = 0; stack: tank on the z axis, right booster x = -6.55, left x = +6.55, orbiter on +Y;
-           aft field joints z = 12.05 (the leak on the right booster's tank side at about (-4.8, 0.6, 12.05)); tower +Y
+           aft field joints z = 12.05 (the leak on the right booster's tank side at about (-4.84, -0.8, 12.05)); tower +Y
   flight   the same stack held at the origin, the air streaming down past it; far=True: air-fixed frame, cloud at 0
   joint    10x macro: the joint at the origin, cut face y = 0 seen from -Y; primary ring (0.11, 0, -0.22),
            secondary (0.11, 0, -0.42), pin (0.2, 0, -0.7), putty (-0.2, 0, 0.02); outside of the case toward +X
@@ -83,13 +83,20 @@ def met_run(m0, d):
     return [[0, round(m0, 3)], [1, round(m0 + d, 3)]]
 
 
+def j3(u, z, ang=-43.0):
+    """booster joint3d: the point u mm outside the case's inner radius, z mm above the clevis top, on the cut face."""
+    a, r = math.radians(ang), (1842.0 + u) / 1000.0
+    return (round(r * math.cos(a), 4), round(r * math.sin(a), 4), round(z / 1000.0, 4))
+
+
 def part(i, f0, f1):
     return dur(i) * (f1 - f0)
 
 
 # ---------------------------------------------------------------- recurring poses
-LEAK = (-4.8, 0.6, 12.05)
-RING0 = dict(pos=[0.09, -0.16, 0.07], look=[0.0, 0.0, 0.0], lens=50)            # the O-ring and the pencil: line 1 start
+LEAK = (-4.84, -0.8, 12.05)
+RING0 = dict(pos=[-0.21, -0.14, 0.085], look=[0.32, 0.21, 0.0], lens=30)        # the O-ring curving away, the pencil beside it
+J3 = (1.31, -1.31, 0.0)                                                         # booster joint3d: the cut face at -45 degrees
 JFULL = (-0.02, 0.0, -0.42)
 JRING = (0.11, 0.0, -0.3)
 STACK = (0.0, 0.0, 26.0)
@@ -99,8 +106,8 @@ FAR = (0.0, 0.0, -200.0)
 d0 = 1.0
 S.append({"id": "flash", "flash": True, "seconds": 1.0, "lines": [],
           "hero_args": fl(met=[[0.0, 61.4], [0.7, 62.1], [1.0, 62.1]], freeze=0.7, trail=False),
-          "camera": orb((-3.4, 0.3, 9.5), 15, -60, -12, 32, d1=14.6)})
-shot("L00", [0], pr(prop="oring"), dict(RING0, pos_to=[0.075, -0.15, 0.055], look_to=[-0.004, 0.0, 0.0]))
+          "camera": orb((-3.8, -1.2, 9.5), 15, -60, -12, 32, d1=14.6)})
+shot("L00", [0], pr(prop="oring"), dict(RING0, pos_to=[-0.19, -0.125, 0.078], look_to=[0.34, 0.22, 0.0]))
 shot("L01", [1], pad(time="morning", ice=1.0), orb((0, 6, 30), 150, -28, 6, 32, az1=-22, d1=140))
 shot("L02", [2], pr(prop="phone", talk=1.0, charts=1.0), orb((0.15, 0.0, 0.0), 1.1, 18, 34, 35, az1=30, d1=0.95),
      cards=[card("THE NIGHT BEFORE", "JANUARY 27, 1986", 0.3)])
@@ -124,42 +131,43 @@ shot("L08b", [8], pr(prop="tv", screen=os.path.join("out", "challenger-long", "t
      d1=1.5), frac=[0.5, 1])
 shot("L09a", [9], pad(time="morning"), orb((0, 0, 24), 62, -70, 8, 30, az1=-80), frac=[0, 0.36],
      labels=[lab("solid rocket boosters", (-8.5, -2.0, 30.0), 0.2)])
-shot("L09b", [9], bo(mode="cut"), orb((0, 0, 22), 52, -14, 4, 32, az1=-4), frac=[0.36, 0.68], cards=[card("45 m", "TALL", 0.15)])
-shot("L09c", [9], bo(mode="cut"), orb((0.6, 0, 18), 9, -24, 10, 32, az1=-10, d1=7), frac=[0.68, 1],
-     labels=[lab("solid fuel", (1.2, -0.05, 18.5), 0.2)])
+shot("L09b", [9], bo(mode="cut"), orb((0, 0, 8), 30, -45, 4, 28, az1=-38, tgt1=(0, 0, 38)), frac=[0.36, 0.68],
+     cards=[card("45 m", "TALL", 0.15)])
+shot("L09c", [9], bo(mode="cut"), orb((-0.4, -0.4, 18), 9, -55, 10, 32, az1=-38, d1=7), frac=[0.68, 1],
+     labels=[lab("solid fuel", (-1.2, -0.02, 18.5), 0.2)])
 shot("L10a", [10], bo(mode="fuel", press=[[0, 0], [0.5, 1], [1, 0.2]]), orb((0, 0, -0.03), 0.3, -30, 24, 45, az1=-20), frac=[0, 0.5],
      labels=[lab("rubbery mix", (0.02, -0.05, -0.02), 0.25)])
 shot("L10b", [10], bo(mode="fuel", press=[[0, 0.2], [0.4, 1], [1, 0.0]]), orb((0.02, -0.05, -0.04), 0.09, 20, 8, 50, az1=30),
      frac=[0.5, 1], labels=[lab("oxidizer", (0.03, -0.05, -0.045), 0.15), lab("aluminum powder", (0.0, -0.05, -0.065), 0.5)])
-shot("L11", [11], pad(time="morning", met=met_run(-0.4, dur(11)), steam=None), orb((0, 0, 8), 70, -30, 2, 30, az1=-26),
+shot("L11", [11], pad(time="morning", met=met_run(-0.4, dur(11)), steam=None, follow=0.5), orb((0, 0, 8), 70, -30, 2, 30, az1=-26),
      cards=[clock(-0.4, -0.4 + dur(11), dur(11))])
-shot("L12", [12], bo(mode="cut", burn=1.0), orb((0, 0, 24), 14, -8, 6, 32, az1=4, d1=12))
-shot("L13", [13], bo(mode="segments", stack=[[0, 0.0], [1, 0.6]]), orb((0, 0, 20), 75, -32, 8, 30, az1=-26))
-shot("L14a", [14], bo(mode="segments", stack=[[0, 0.6], [1, 2.3]]), orb((0, 0, 22), 68, 28, 6, 30, az1=20), frac=[0, 0.5])
-shot("L14b", [14], bo(mode="segments", stack=[[0, 2.3], [1, 5.0]]), orb((0, 0, 24), 72, -10, 14, 30, az1=-2), frac=[0.5, 1])
-shot("L15", [15], bo(mode="segments", stack=5.0), orb((0, 0, 21.5), 14, -36, 4, 32, az1=-26, d1=11),
-     labels=[lab("field joint", (1.95, -0.3, 21.5), 0.3)])
+shot("L12", [12], bo(mode="cut", burn=1.0), orb((0, 0, 24), 16, -60, 6, 32, az1=-46, d1=13))
+shot("L13", [13], bo(mode="segments", stack=[[0, 0.0], [1, 0.6]]), orb((0, 0, 16), 52, -32, 8, 30, az1=-26))
+shot("L14a", [14], bo(mode="segments", stack=[[0, 0.6], [1, 2.3]]), orb((0, 0, 20), 56, 28, 6, 30, az1=20), frac=[0, 0.5])
+shot("L14b", [14], bo(mode="segments", stack=[[0, 2.3], [1, 3.85]]), orb((0, 0, 24), 60, -10, 14, 30, az1=-2), frac=[0.5, 1])
+shot("L15", [15], bo(mode="segments", stack=[[0, 3.85], [0.6, 4.0], [1, 4.0]]), orb((0, 0, 30.9), 13, -36, 4, 32, az1=-26, d1=11),
+     labels=[lab("field joint", (1.25, -1.45, 30.9), 0.65)])
 shot("L16", [16], pad(time="morning", rings=[[0, 0], [0.55, 6.0], [1, 6.0]], bad=[[0, 0], [0.7, 0], [0.9, 1]]),
      orb((0, 0, 22), 70, -6, 6, 30, az1=4), labels=[lab("only one failed", (-8.6, -1.0, 12.05), 0.78)])
-shot("L17a", [17], bo(mode="joint3d", mate=[[0, 0.0], [1, 0.5]], pins=0.0), orb((0.6, -1.4, 0.05), 2.0, -10, 22, 35, az1=0), frac=[0, 0.5],
-     labels=[lab("tang", (0.55, -1.72, 0.25), 0.3)])
-shot("L17b", [17], bo(mode="joint3d", mate=[[0, 0.5], [1, 1.0]], pins=0.0), orb((0.6, -1.4, -0.05), 1.2, 22, 12, 35, az1=30), frac=[0.5, 1],
-     labels=[lab("clevis", (0.66, -1.62, -0.12), 0.25)])
-shot("L18", [18], bo(mode="joint3d", mate=1.0, pins=[[0, 0], [1, 1]]), orb((0, -0.4, -0.05), 4.8, -24, 24, 35, az1=-12, d1=4.2),
+shot("L17a", [17], bo(mode="joint3d", mate=[[0, 0.0], [1, 0.5]], pins=0.0), orb((J3[0], J3[1], 0.15), 2.2, -30, 18, 35, az1=-40),
+     frac=[0, 0.5], labels=[lab("tang", j3(20, 330), 0.3)])
+shot("L17b", [17], bo(mode="joint3d", mate=[[0, 0.5], [1, 1.0]], pins=0.0), orb((J3[0], J3[1], -0.05), 1.1, -60, 10, 35, az1=-50),
+     frac=[0.5, 1], labels=[lab("clevis", j3(33, -110), 0.3)])
+shot("L18", [18], bo(mode="joint3d", mate=1.0, pins=[[0, 0], [1, 1]]), orb((J3[0], J3[1], -0.07), 1.4, -8, 12, 35, az1=4, d1=1.2),
      cards=[card("177", "STEEL PINS", 0.2)])
 shot("L19a", [19], jt(pressure=[[0, 0], [1, 1]]), orb(JFULL, 2.6, -4, 4, 35, az1=4), frac=[0, 0.5])
 shot("L19b", [19], jt(pressure=1.0), orb(JRING, 0.95, 8, 8, 40, az1=-4, d1=0.8), frac=[0.5, 1],
      labels=[lab("O-rings", (0.11, -0.02, -0.32), 0.15)])
-shot("L20a", [20], bo(mode="joint3d", mate=1.0, pins=1.0), orb((0.45, -1.78, -0.022), 0.16, -30, 12, 45, az1=-20), frac=[0, 0.45],
-     cards=[card("7 mm", "THICK", 0.3)])
-shot("L20b", [20], bo(mode="joint3d", mate=1.0, pins=1.0), orb((0, 0.2, -0.05), 2.4, -10, 30, 35, d1=7.5, el1=40), frac=[0.45, 1],
+shot("L20a", [20], jt(pressure=0.0), orb((0.11, 0, -0.22), 0.34, -12, 4, 45, az1=-4, d1=0.3), frac=[0, 0.45],
+     cards=[card("7 mm", "THICK", 0.3)], labels=[lab("O-ring", (0.11, -0.02, -0.22), 0.2)])
+shot("L20b", [20], pr(prop="oring"), orb((0.0, 1.86, 0.0), 1.2, -20, 50, 28, d1=4.6, el1=62), frac=[0.45, 1],
      cards=[card("ALMOST 12 m", "AROUND", 0.2)])
 shot("L21", [21], jt(pressure=1.0), orb((0.11, 0, -0.32), 0.7, -14, 4, 40, az1=-2),
      labels=[lab("first ring", (0.11, -0.02, -0.22), 0.05), lab("backup", (0.11, -0.02, -0.42), 0.6)])
 
 # ================================================================ CH2 THE FLAW
-shot("L22", [22], bo(mode="cut", burn=[[0, 0], [0.25, 0], [0.4, 1], [1, 1]]), orb((0, 0, 20), 30, -20, 10, 32, az1=-10, d1=27))
-shot("L23a", [23], bo(mode="cut", burn=1.0, bulge=[[0, 0], [1, 1]]), orb((0, 0, 21), 34, 12, 6, 32, az1=4), frac=[0, 0.5],
+shot("L22", [22], bo(mode="cut", burn=[[0, 0], [0.25, 0], [0.4, 1], [1, 1]]), orb((0, 0, 20), 30, -28, 10, 32, az1=-42, d1=27))
+shot("L23a", [23], bo(mode="cut", burn=1.0, bulge=[[0, 0], [1, 1]]), orb((0, 0, 21), 34, -62, 6, 32, az1=-54), frac=[0, 0.5],
      cards=[card("EXAGGERATED", "", 0.1, pos="tr")])
 shot("L23b", [23], jt(pressure=1.0, gap=[[0, 0], [0.8, 1.0], [1, 1.0]], exag=6.0, follow=1.0), orb(JFULL, 2.3, 10, 6, 35, az1=0),
      frac=[0.5, 1], labels=[lab("joint rotation", (0.2, -0.02, -0.05), 0.4)], cards=[card("EXAGGERATED", "", 0.1, pos="tr")])
@@ -169,7 +177,7 @@ shot("L25", [25], jt(pressure=1.0, gap=[[0, 0], [0.7, 1.0], [1, 1.0]], exag=1.0,
      cards=[card("TRUE SCALE", "", 0.1, pos="tr")], labels=[lab("gap", (0.145, -0.02, -0.12), 0.5)])
 shot("L26", [26], jt(pressure=1.0, gap=1.0, exag=3.0, follow=[[0, 0], [0.5, 0], [0.62, 1], [1, 1]]),
      orb((0.12, 0, -0.22), 0.36, -10, 6, 45, az1=0), cards=[card("EXAGGERATED", "", 0.1, pos="tr")])
-shot("L27a", [27], pr(prop="compare", press=1.0, release=[[0, 0], [0.25, 0], [0.4, 1], [1, 1]]), orb((0, 0, 0.006), 0.26, -14, 12, 50, az1=-6),
+shot("L27a", [27], pr(prop="compare", press=1.0, release=[[0, 0], [0.25, 0], [0.4, 1], [1, 1]]), orb((0, 0, 0.004), 0.3, -14, 24, 50, az1=-6),
      frac=[0, 0.5], labels=[lab("warm rubber", (-0.07, 0.0, 0.03), 0.3), lab("cold rubber", (0.07, 0.0, 0.03), 0.65)])
 shot("L27b", [27], pr(prop="compare", press=1.0, release=[[0, 1], [1, 1]]), orb((0.07, -0.03, 0.004), 0.1, 18, 10, 50, az1=26),
      frac=[0.5, 1], labels=[lab("cold rubber", (0.07, 0.0, 0.016), 0.1)])
@@ -185,13 +193,14 @@ shot("L31", [31], jt(erode=0.7, soot=1.0), orb((0.11, 0, -0.27), 0.42, -16, -4, 
 shot("L32a", [32], pr(prop="memo", hl=0.0), orb((0, 0, 0), 0.55, -16, 52, 35, az1=-8, d1=0.48), frac=[0, 0.33],
      cards=[card("JULY 1985", "", 0.15)])
 shot("L32b", [32], pr(prop="memo", hl=[[0, 0], [0.9, 1]]), orb((-0.01, 0.0, 0.0), 0.3, 6, 58, 40, az1=10), frac=[0.33, 0.66])
-shot("L32c", [32], pr(prop="memo", hl=1.0), orb((-0.02, -0.06, 0.0), 0.16, 0, 62, 45, d1=0.14), frac=[0.66, 1])
+shot("L32c", [32], pr(prop="memo", hl=1.0), orb((-0.01, 0.016, 0.0), 0.2, 0, 62, 45, d1=0.17), frac=[0.66, 1])
 shot("L33", [33], fl(met=met_run(20.0, dur(33))), orb(STACK, 120, -60, -8, 32, az1=-54))
 
 # ================================================================ CH3 THE NIGHT BEFORE
 shot("L34a", [34], pad(time="night", ice=0.6), orb((0, 6, 30), 140, 30, 4, 30, az1=24), frac=[0, 0.5])
 shot("L34b", [34], pr(prop="thermo", temp=[[0, 40], [1, 28]]), orb((0, -0.03, 0.0), 0.8, 14, 6, 45, az1=6), frac=[0.5, 1])
-shot("L35", [35], pad(time="night", ice=1.0), orb((-4.0, 13.5, 40), 12, -40, -10, 32, az1=-32), labels=[lab("ice", (-8.5, 13.5, 38.0), 0.2)])
+shot("L35", [35], pad(time="dawn", ice=1.0), orb((-10.0, 17.0, 36.0), 7.5, -116, 6, 35, az1=-104, d1=6.5),
+     labels=[lab("ice", (-10.0, 15.0, 35.6), 0.2)])
 shot("L36", [36], pr(prop="thermo", temp=[[0, 53], [1, 36]]), orb((0, -0.03, 0.0), 0.62, -18, -4, 45, az1=-8),
      cards=[card("FORECAST", "COLDER THAN ANY LAUNCH", 0.15)])
 shot("L37", [37], pr(prop="phone", talk=1.0, charts=0.0), orb((0, 0.05, 0.03), 0.75, -26, 30, 40, az1=-16))
@@ -216,21 +225,21 @@ shot("L44b", [44], pad(time="morning", ice=1.0), orb((-4.0, 0.2, 13.0), 8.5, 4, 
      labels=[lab("super-cold fuel tank", (-0.5, -4.5, 16.0), 0.2)])
 shot("L45", [45], pad(time="morning", met=met_run(-0.3, dur(45))), orb((-6.5, 0, 2.0), 22, -24, -4, 30, az1=-20),
      cards=[clock(-0.3, -0.3 + dur(45), dur(45))])
-shot("L46a", [46], bo(mode="cut", burn=[[0, 0], [0.35, 1], [1, 1]]), orb((0, 0, 20), 26, 16, 10, 32, az1=8), frac=[0, 0.5],
+shot("L46a", [46], bo(mode="cut", burn=[[0, 0], [0.35, 1], [1, 1]]), orb((0, 0, 20), 26, -20, 10, 32, az1=-30), frac=[0, 0.5],
      cards=[card("≈ 60 ×", "SEA-LEVEL AIR PRESSURE", 0.4)])
 shot("L46b", [46], jt(pressure=[[0, 0.3], [1, 1]]), orb(JFULL, 2.9, 14, 10, 35, az1=6), frac=[0.5, 1])
-shot("L47", [47], bo(mode="cut", burn=1.0), orb((0.2, 0, 30), 6.5, -28, 6, 35, az1=-18), cards=[card("OVER 3,000 °C", "5,400 °F", 0.2)])
+shot("L47", [47], bo(mode="cut", burn=1.0), orb((-0.3, -0.3, 30), 6.5, -52, 6, 35, az1=-40), cards=[card("OVER 3,000 °C", "5,400 °F", 0.2)])
 shot("L48a", [48], jt(pressure=1.0, gap=[[0, 0], [0.5, 1.0], [1, 1.0]], exag=6.0, follow=0.0), orb(JFULL, 2.2, -12, 2, 35, az1=-2), frac=[0, 0.5],
      cards=[card("EXAGGERATED", "", 0.1, pos="tr")])
 shot("L48b", [48], jt(pressure=1.0, gap=1.0, exag=6.0, follow=0.0), orb((0.13, 0, -0.22), 0.42, 10, 4, 45, az1=2), frac=[0.5, 1],
      labels=[lab("frozen O-ring", (0.11, -0.02, -0.22), 0.2)])
 shot("L49", [49], jt(pressure=1.0, gap=1.0, exag=3.0, follow=0.0, gas=[[0, 0.2], [1, 1.0]]), orb((0.12, 0, -0.3), 0.8, -6, 2, 40, az1=4))
 P0 = dur(50)
-shot("L50", [50], pad(time="morning", met=met_run(0.0, P0), puffs=True), orb(LEAK, 14, -20, 6, 35, az1=-12),
+shot("L50", [50], pad(time="morning", met=met_run(0.0, P0), puffs=True, follow=0.6), orb(LEAK, 14, -20, 6, 35, az1=-12),
      cards=[clock(0.0, P0, P0)])
-shot("L51", [51], pad(time="morning", met=met_run(0.8, dur(51)), puffs=True), orb((-3.5, 0.6, 13.0), 9, 30, 12, 35, az1=22),
+shot("L51", [51], pad(time="morning", met=met_run(0.8, dur(51)), puffs=True, follow=0.85), orb((-3.9, -1.2, 13.0), 9, -20, 12, 35, az1=-28),
      cards=[clock(0.8, 0.8 + dur(51), dur(51))])
-shot("L52", [52], pad(time="morning", met=met_run(0.5, dur(52)), puffs=True), orb((-4.0, 0.4, 14.0), 22, -50, -6, 32, az1=-44),
+shot("L52", [52], pad(time="morning", met=met_run(0.5, dur(52)), puffs=True, follow=0.7), orb((-4.2, -1.0, 14.0), 22, -50, -6, 32, az1=-44),
      cards=[clock(0.5, 0.5 + dur(52), dur(52))])
 shot("L53", [53], jt(pressure=1.0, gap=1.0, exag=3.0, follow=0.0, gas=1.0, erode=[[0, 0.2], [1, 0.9]], soot=[[0, 0.2], [1, 1]]),
      orb((0.0, 0, -0.1), 1.0, 18, 8, 40, az1=10), labels=[lab("putty", (-0.2, -0.02, 0.02), 0.2)])
@@ -240,7 +249,7 @@ shot("L55a", [55], jt(pressure=1.0, gap=0.5, exag=3.0, follow=0.0, gas=[[0, 1.0]
      orb((0.06, 0, -0.04), 0.5, 8, 10, 45, az1=0), frac=[0, 0.5], labels=[lab("aluminum oxide", (0.07, -0.02, -0.04), 0.3)])
 shot("L55b", [55], jt(pressure=1.0, gap=0.4, exag=3.0, follow=0.0, gas=[[0, 0.55], [0.6, 0.0], [1, 0.0]], erode=0.9, soot=1.0,
                       slag=[[0, 0.7], [1, 1.0]]), orb((0.02, 0, -0.1), 1.1, -10, 6, 40, az1=-2), frac=[0.5, 1])
-shot("L56", [56], pad(time="morning", met=met_run(4.5, dur(56))), orb((0, 0, 40), 120, -40, 8, 30, az1=-36),
+shot("L56", [56], pad(time="morning", met=met_run(4.5, dur(56)), follow=0.9), orb((0, 0, 40), 120, -40, 8, 30, az1=-36),
      cards=[clock(4.5, 4.5 + dur(56), dur(56))])
 
 # ================================================================ CH5 THE BREACH
@@ -254,9 +263,9 @@ shot("L59", [59], jt(pressure=1.0, gap=[[0, 0.4], [0.3, 1.0], [1, 1.0]], exag=3.
      labels=[lab("plug", (0.07, -0.02, -0.03), 0.1)])
 shot("L60", [60], fl(met=met_run(51.5, dur(60)), throttle=[[0, 0], [0.12, 0], [0.4, 1], [1, 1]]), orb((0, 7.0, 6.0), 34, 160, -16, 32, az1=150),
      cards=[clock(51.5, 51.5 + dur(60), dur(60))], labels=[lab("main engines", (0.0, 9.0, 3.0), 0.2)])
-shot("L61", [61], fl(met=met_run(58.5, dur(61))), orb((-4.8, 0.6, 11.0), 13, -40, 6, 32, az1=-32), cards=[clock(58.5, 58.5 + dur(61), dur(61))])
+shot("L61", [61], fl(met=met_run(58.5, dur(61))), orb((-4.6, -1.2, 10.0), 13, -40, 6, 32, az1=-32), cards=[clock(58.5, 58.5 + dur(61), dur(61))])
 h = dur(62) / 2
-shot("L62a", [62], fl(met=met_run(60.0, h)), orb((-3.4, 0.3, 9.5), 15, -60, -12, 32, az1=-52), frac=[0, 0.5], cards=[clock(60.0, 60.0 + h, h)],
+shot("L62a", [62], fl(met=met_run(60.0, h)), orb((-3.8, -1.2, 9.5), 15, -60, -12, 32, az1=-52), frac=[0, 0.5], cards=[clock(60.0, 60.0 + h, h)],
      labels=[lab("strut", (-2.5, -0.3, 10.2), 0.3)])
 shot("L62b", [62], fl(met=met_run(60.0 + h, h)), orb((-3.0, 0.4, 9.0), 22, 30, 4, 32, az1=36), frac=[0.5, 1],
      cards=[clock(60.0 + h, 60.0 + 2 * h, h)])
@@ -288,8 +297,8 @@ shot("L71b", [71], fl(far=True, met=met_run(109.6, h)), orb((0, 0, 1200), 12000,
      cards=[clock(109.6, 109.6 + h, h)])
 shot("L72", [72], fl(far=True, met=met_run(118.0, dur(72))), orb((0, 0, 400), 9000, -6, 4, 40, d1=9600))
 h = dur(73) / 2
-shot("L73a", [73], sea(mode="seabed", lift=0.0), orb((0.1, 0, 0.2), 6.0, -30, 24, 32, az1=-20, d1=5.0), frac=[0, 0.5],
-     labels=[lab("burned hole", (0.05, 0.0, 0.35), 0.4)])
+shot("L73a", [73], sea(mode="seabed", lift=0.0), orb((0.0, 0.0, 0.1), 4.6, -28, 44, 32, az1=-16, d1=3.8), frac=[0, 0.5],
+     labels=[lab("burned hole", (0.05, 0.0, 0.1), 0.4)])
 shot("L73b", [73], sea(mode="seabed", lift=[[0, 0], [1, 0.6]]), orb((0, 0, 0.8), 7.0, 20, 6, 32, az1=28), frac=[0.5, 1])
 
 # ================================================================ CH6 AFTER
@@ -300,8 +309,8 @@ shot("L74b", [74], pr(prop="clamp", phase="drop", dip=1.0), orb((0.0, 0, 0.06), 
 shot("L75", [75], pr(prop="clamp", phase="out", open=[[0, 0], [0.5, 1], [1, 1]]), orb((0.12, 0, 0.03), 0.25, -24, 30, 45, az1=-16),
      labels=[lab("stayed squashed", (0.12, -0.02, 0.03), 0.6)])
 shot("L76", [76], pr(prop="compare", press=1.0, release=1.0), orb((0.07, 0, 0.005), 0.14, -30, 14, 50, az1=-20))
-shot("L77", [77], pr(prop="report", open=[[0, 0], [0.6, 1], [1, 1]]), orb((0.05, 0, 0.0), 0.75, -10, 50, 35, az1=0, d1=0.6),
-     labels=[lab("design flawed", (0.12, 0.03, 0.03), 0.6)])
+shot("L77", [77], pr(prop="report", open=[[0, 0], [0.6, 1], [1, 1]]), orb((0.0, 0.0, 0.02), 0.75, -10, 50, 35, az1=0, d1=0.34, el1=62, tgt1=(-0.005, 0.06, 0.02)),
+     labels=[lab("design flawed", (0.07, 0.035, 0.03), 0.7)])
 t3 = 1 / 3
 shot("L78a", [78], jt(design="new", pressure=1.0), orb((0.0, 0, -0.2), 0.9, -10, 4, 40, az1=-2), frac=[0, t3],
      labels=[lab("third O-ring", (-0.03, -0.02, -0.2), 0.3)])
@@ -316,7 +325,7 @@ shot("L80a", [80], pad(time="dawn"), orb((0, 0, 26), 120, 40, 4, 30, az1=34), fr
 shot("L80b", [80], fl(met=met_run(30.0, h)), orb(STACK, 140, 60, -10, 30, az1=54), frac=[0.5, 1])
 # the last shot ends exactly on the opening O-ring pose (the loop): it glides back to RING0
 shot("L81", [81], pr(prop="oring", frost=[[0, 0], [0.6, 1.0], [1, 1.0]]),
-     dict(pos=[0.11, -0.19, 0.09], look=[0.01, 0.0, 0.0], lens=50, pos_to=RING0["pos"], look_to=RING0["look"]))
+     dict(pos=[-0.26, -0.18, 0.11], look=[0.3, 0.2, 0.0], lens=30, pos_to=RING0["pos"], look_to=RING0["look"]))
 
 # ---------------------------------------------------------------- sound: real sounds, timed to the action
 events = []

@@ -165,7 +165,8 @@ def env(time):
         L.light("sun", "SUN", (120, -170, 160), (0, 0, 0), 4.2, "#fff4e6", size=0.6)
 
 
-def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None, smoke_rate=1.0, tower=True, rings=None, bad=0.0, **_):
+def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None, smoke_rate=1.0, tower=True, rings=None, bad=0.0,
+          follow=0.0, **_):
     """met: None = stack at rest; else [[s, MET seconds], ...] (eased) - the launch: main engines from -6.6 s, booster
     ignition at 0, first motion at 0.25 s.  puffs: draw the 0.678 s grey puff and the eight black puffs at the right
     booster's aft field joint.  steam: override the steam/smoke amount (0..1)."""
@@ -244,6 +245,8 @@ def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None
 
         def post_cam(s, t):
             m_ = state.get("m", -60.0)
+            if follow:                       # the camera rides up with the vehicle (a tracking camera), keeping its aim
+                bpy.context.scene.camera.location.z += follow * z_of(m_)
             # trench steam: from main-engine start, out both ends of the flame trench (+-Y), billowing up and out
             amt = (L.clamp01((m_ + 6.6) / 3.0) * 0.5 + L.clamp01(m_ / 1.5) * 0.5) if steam is None else steam
             if amt > 0 and m_ > -6.6:
@@ -269,7 +272,7 @@ def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None
                             P.append((0, 0, -50)); Sz.append(0.0); Fd.append(0.0)
                             continue
                         # spurts out toward the tank side, then hangs in the air where it was left; the stack climbs on
-                        out = np.array([1.0, 0.25, 0.15]) * (1.4 * (1 - math.exp(-age * 3.0)))
+                        out = np.array([0.35, -0.94, 0.15]) * (1.4 * (1 - math.exp(-age * 3.0)))
                         p0 = leak + np.array([0, 0, z_of(tp)])
                         pos = p0 + out + jit * 0.35 * (0.4 + age) + np.array([0, 0, 0.5 * age])
                         P.append(tuple(pos)); Sz.append((0.7 + 1.6 * min(age, 1.5)) * (0.8 + 0.3 * j / 6))

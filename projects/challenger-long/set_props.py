@@ -210,6 +210,8 @@ def build_oring(M, frost=0.0, **_):
 
     def env():
         dark_env(key=(0.25, -0.18, 0.32), target=(0, 0, 0), energy=9.0, size=0.25)
+        # a broad soft light over the whole ring, so it reads as a ring curving away into the dark
+        L.light("ring_top", "AREA", (0.0, RING_BIG, 2.2), (0.0, RING_BIG, 0.0), 260.0, "#eef2f8", size=4.5)
 
     anchors = {"oring": (0.02, 0.0, 0.004), "pencil": (0.0, -0.016, 0.004)}
     return parts, anchors, [], [post], [env], {"frost": "frost glints on the rubber (crystals)"}, ["void_floor"]

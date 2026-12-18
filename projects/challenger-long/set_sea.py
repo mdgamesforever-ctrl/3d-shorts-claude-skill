@@ -115,10 +115,13 @@ def case_piece(M, name="fragment"):
     """A curved piece of booster case (about 60 degrees of arc, 3.5 m tall) with the aft field joint band across it and
     the burned-through hole at the joint; its edges are torn."""
     R = ST.R_SRB
-    n_a, n_z = 48, 40
+    n_a, n_z = 140, 160
     a0, a1 = math.radians(-30), math.radians(30)
     rng = np.random.default_rng(5)
-    jitter_a = rng.uniform(-0.04, 0.04, n_z + 1)
+    # torn edges: a ragged but continuous line (smoothed random steps, a few small notches)
+    raw = rng.uniform(-1, 1, n_z + 1)
+    sm = np.convolve(raw, np.ones(9) / 9.0, mode="same")
+    jitter_a = 0.05 * sm / max(1e-6, np.abs(sm).max()) + 0.008 * raw
     V, F = [], []
     zs = np.linspace(-1.6, 1.9, n_z + 1)
     for j, z in enumerate(zs):
@@ -206,8 +209,8 @@ def build_seabed(M, lift=0.0, **_):
 
     def anim(s, t):
         z = 1.8 * L.smooth(lf(s))
-        grp.location = (0, 0, z - 0.08)
-        rig.location = (0, 0, z - 0.08)
+        grp.location = (0, 0, z + 0.05)            # resting on the ripples, only slightly sunk in
+        rig.location = (0, 0, z + 0.05)
 
     def post(s, t):
         l_ = lf(s)

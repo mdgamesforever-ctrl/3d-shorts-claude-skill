@@ -76,17 +76,20 @@ def build(met=60.0, far=False, trail=True, shake=None, freeze=None, throttle=Non
     p12 = parts["srb_r_p12"][0]
     # sprite systems
     smoke_m = L.puff_mat("trail_smoke", "#eeeeea", 0.75, "#ffb060", 0.0, soft=1.5)
-    fire_m = L.puff_mat("joint_jet", "#ffd890", 1.0, "#ffa030", 40.0, soft=0.7)
+    fire_m = L.puff_mat("joint_jet", "#ffb050", 0.7, "#ffa63a", 2.6, soft=1.0)
     h2_m = L.puff_mat("h2_fire", "#fff4d8", 0.55, "#ffc070", 9.0, soft=1.3)
     cloud_m = L.puff_mat("tank_cloud", "#f4f1ea", 0.9, "#ff9440", 0.0, soft=1.4)
     core_m = L.puff_mat("tank_fire", "#ffd9a0", 0.9, "#ff7a20", 25.0, soft=1.0)
     NT, NF, NH, NC, NK = 220, 140, 50, 160, 60
     trail_ob = L.sprite_mesh("trail", NT, smoke_m)
     jet_ob = L.sprite_mesh("jet", NF, fire_m)
+    jcore_m = L.puff_mat("jet_core", "#ffe6b0", 1.0, "#ffd27a", 9.0, soft=0.7)
+    NJ = 60
+    jcore_ob = L.sprite_mesh("jet_core", NJ, jcore_m)
     h2_ob = L.sprite_mesh("h2", NH, h2_m)
     cloud_ob = L.sprite_mesh("cloud", NC, cloud_m)
     core_ob = L.sprite_mesh("cloud_fire", NK, core_m)
-    parts["gas"] = [trail_ob, jet_ob, h2_ob, cloud_ob, core_ob]
+    parts["gas"] = [trail_ob, jet_ob, jcore_ob, h2_ob, cloud_ob, core_ob]
     free["gas"] = "smoke, flame and vapour (gas)"
     # orbiter fragments (far views only): a wing, the tail fin, the engine section - never the crew cabin
     frag_src = [o for o in parts["orbiter"] if o.name in ("orbiter_wing_l", "orbiter_wing_r", "orbiter_fin")] + parts["ssme"]
@@ -168,17 +171,25 @@ def build(met=60.0, far=False, trail=True, shake=None, freeze=None, throttle=Non
             lk = g_r.matrix_world @ (leak - pivot_r)            # the leak rides on the (swinging) booster
             u = (jd[:, 0] + t * 3.0) % 1.0
             length = 1.5 + 16.0 * jf + 6.0 * L.clamp01((m_ - T_H2) / 3.0)
-            out = Vector((1.0, 0.18, 0.0))
+            out = Vector((0.35, -0.94, 0.0))       # out of the gap between booster and tank, then bent down by the air
             pos = []
             for i in range(NF):
                 w = u[i]
-                p = Vector(lk) + out * (2.2 * min(1.0, w * 3.0)) * (0.3 + 0.7 * jf) + Vector((0, 0, -length * w * w))
+                p = Vector(lk) + out * (1.6 * min(1.0, w * 3.0)) * (0.3 + 0.7 * jf) + Vector((0, 0, -length * w * w))
+                p += Vector((1.4 * w * jf, 0.0, 0.0))     # the airflow presses it against the tank's side
                 p += Vector(((jd[i, 1] - 0.5) * 0.8 * w, (jd[i, 2] - 0.5) * 0.8 * w, 0))
                 pos.append(tuple(p))
             size = (0.6 + 2.6 * u) * (0.45 + 0.55 * jf)
             L.set_sprites(jet_ob, np.array(pos), size, (1 - u ** 1.5) * min(1.0, (m_ - T_FLAME) * 4 + 0.2), spin=jd[:, 3] * 6)
+            # the white-hot core where the jet leaves the joint
+            uc = ((jd[:NJ, 1] + t * 4.0) % 1.0) * 0.35
+            pc = [tuple(Vector(lk) + out * (1.6 * min(1.0, w * 3.0)) * (0.3 + 0.7 * jf) + Vector((1.4 * w * jf, 0.0, -length * w * w)))
+                  for w in uc]
+            L.set_sprites(jcore_ob, np.array(pc), (0.7 + 2.4 * uc) * (0.5 + 0.5 * jf), (1 - uc * 2.0) * min(1.0, (m_ - T_FLAME) * 4 + 0.2),
+                          spin=jd[:NJ, 2] * 6)
         else:
             L.set_sprites(jet_ob, np.zeros((NF, 3)), np.zeros(NF), np.zeros(NF))
+            L.set_sprites(jcore_ob, np.zeros((NJ, 3)), np.zeros(NJ), np.zeros(NJ))
         # ---- hydrogen pouring out of the tank's lower part and burning
         hf = L.clamp01((m_ - T_H2) / 2.5)
         if hf > 0 and m_ < T_FAIL + 0.4:
@@ -333,7 +344,7 @@ def build(met=60.0, far=False, trail=True, shake=None, freeze=None, throttle=Non
         anim_list = [held(anim_list)]
         post_list = [held(post_list)]
 
-    anchors.update({"jet": tuple(leak + Vector((1.5, 0.3, -3.0))), "strut": (-ST.XS + ST.R_SRB + 1.0, 0.0, ST.Z_RING - 0.6),
+    anchors.update({"jet": tuple(leak + Vector((0.5, -1.4, -3.0))), "strut": (-ST.XS + ST.R_SRB + 1.0, 0.0, ST.Z_RING - 0.6),
                     "tank_low": (-ST.R_ET, 0.0, 12.0), "nose_r": (-ST.XS + 0.8, 0.0, 43.5), "cloud": (0.0, 0.0, 30.0),
                     "stack": (0.0, 0.0, 28.0)})
     embed.update({"et_lines": "lines on the tank", "et_intertank": "welded tank sections", "et_lo2": "welded tank sections",

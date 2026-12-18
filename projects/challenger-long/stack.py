@@ -258,9 +258,10 @@ def build(M=None):
     parts.update(build_struts(M, -XS, "srb_r"))
     parts.update(build_struts(M, XS, "srb_l"))
     parts.update(build_orbiter(M))
-    # the leak point: on the right booster's aft field joint, on the side facing the tank, a little toward the orbiter
-    lx = -XS + (R_SRB + 0.03) * math.cos(math.radians(20))
-    ly = (R_SRB + 0.03) * math.sin(math.radians(20))
+    # the leak point: on the right booster's aft field joint, on the side facing the tank (Rogers: about the 305-degree
+    # position), on the open side of the gap away from the orbiter, where the flame was filmed
+    lx = -XS + (R_SRB + 0.03) * math.cos(math.radians(-25))
+    ly = (R_SRB + 0.03) * math.sin(math.radians(-25))
     anchors = {"leak": (lx, ly, FIELD_JOINTS[0]), "srb_r_joint": (-XS, 0, FIELD_JOINTS[0]), "et": (0, 0, 30.0),
                "orbiter": (0, OY, 32.0), "srb_r": (-XS, 0, 25.0), "srb_l": (XS, 0, 25.0), "et_lo2": (0, 0, 50.0),
                "et_lh2": (0, 0, 24.0), "intertank": (0, 0, 41.5), "p12": (-XS + R_SRB + 1.0, 0, Z_RING - 0.5),
