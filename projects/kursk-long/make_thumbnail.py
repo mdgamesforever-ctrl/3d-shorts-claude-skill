@@ -1,6 +1,7 @@
 """Thumbnail for the Kursk long video: 1280x720, a rendered frame plus at most 4 big words.
+(Named make_* on purpose: every other .py in the project folder counts as hero code and would change the render signatures.)
 
-    .venv/bin/python projects/kursk-long/thumbnail.py <frame.png> [out.jpg]
+    .venv/bin/python projects/kursk-long/make_thumbnail.py <frame.png> [out.jpg]
 
 Used: out/kursk-long/final_1920x1080_dn/frames/flash/f_00022.png
 
