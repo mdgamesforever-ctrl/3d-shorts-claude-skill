@@ -160,7 +160,7 @@ shot("L19b", [19], jt(pressure=1.0), orb(JRING, 0.95, 8, 8, 40, az1=-4, d1=0.8),
      labels=[lab("O-rings", (0.11, -0.02, -0.32), 0.15)])
 shot("L20a", [20], jt(pressure=0.0), orb((0.11, 0, -0.22), 0.34, -12, 4, 45, az1=-4, d1=0.3), frac=[0, 0.45],
      cards=[card("7 mm", "THICK", 0.3)], labels=[lab("O-ring", (0.11, -0.02, -0.22), 0.2)])
-shot("L20b", [20], pr(prop="oring"), orb((0.0, 1.86, 0.0), 1.2, -20, 50, 28, d1=4.6, el1=62), frac=[0.45, 1],
+shot("L20b", [20], pr(prop="oring", wide=True), orb((0.0, 1.86, 0.0), 1.2, -20, 50, 28, d1=4.6, el1=62), frac=[0.45, 1],
      cards=[card("ALMOST 12 m", "AROUND", 0.2)])
 shot("L21", [21], jt(pressure=1.0), orb((0.11, 0, -0.32), 0.7, -14, 4, 40, az1=-2),
      labels=[lab("first ring", (0.11, -0.02, -0.22), 0.05), lab("backup", (0.11, -0.02, -0.42), 0.6)])
