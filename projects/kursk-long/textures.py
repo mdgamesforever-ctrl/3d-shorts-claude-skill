@@ -242,6 +242,123 @@ def _read_shp(path):
     return out
 
 
+def polar(sp):
+    """North-polar map (azimuthal equidistant, centre the pole, out to latitude sp["lat_min"]): sea, land, coasts, a faint
+    graticule.  Rotated so longitude sp["lon_down"] points straight down.  Natural Earth 1:110m (public domain)."""
+    S_ = sp.get("size", 2400)
+    lat_min, lon_down = sp.get("lat_min", 40.0), sp.get("lon_down", 30.0)
+    SS = 2
+    W = S_ * SS
+    im = Image.new("RGB", (W, W), tuple(sp.get("sea", (22, 40, 52))))
+    d = ImageDraw.Draw(im)
+
+    def xy(lon, lat):
+        r = (90.0 - lat) / (90.0 - lat_min) * W / 2
+        a = math.radians(lon - lon_down)
+        return (W / 2 + r * math.sin(a), W / 2 + r * math.cos(a))
+    polys = _read_shp(sp["shp"])
+    for rings in polys:
+        for ring in rings:
+            if max(b for a, b in ring) < lat_min - 8:
+                continue
+            pts = [xy(a, max(b, lat_min - 12)) for a, b in ring]
+            d.polygon(pts, fill=tuple(sp.get("land", (84, 92, 80))))
+    for rings in polys:
+        for ring in rings:
+            if max(b for a, b in ring) < lat_min - 8:
+                continue
+            pts = [xy(a, max(b, lat_min - 12)) for a, b in ring]
+            d.line(pts + [pts[0]], fill=tuple(sp.get("border", (140, 150, 134))), width=2 * SS)
+    for lat in range(50, 90, 10):
+        r = (90.0 - lat) / (90.0 - lat_min) * W / 2
+        d.ellipse([W / 2 - r, W / 2 - r, W / 2 + r, W / 2 + r], outline=(46, 66, 80), width=SS)
+    for lon in range(0, 360, 30):
+        d.line([xy(lon, 88), xy(lon, lat_min)], fill=(46, 66, 80), width=SS)
+    return im.resize((S_, S_), Image.LANCZOS)
+
+
+def note(sp):
+    """A page of lined notebook paper, water-stained and smudged; the handwriting is illegible pencil scribble except
+    one number (sp["num"]).  Drawn without any real words."""
+    import random
+    rnd = random.Random(sp.get("seed", 3))
+    W, H = 1024, 1400
+    im = Image.new("RGB", (W, H), (226, 220, 200))
+    d = ImageDraw.Draw(im)
+    for y in range(160, H - 60, 62):
+        d.line([(40, y), (W - 40, y)], fill=(160, 178, 196), width=3)
+    d.line([(130, 0), (130, H)], fill=(196, 130, 130), width=3)
+    # scribble lines: pencil strokes that look like hurried writing but spell nothing
+    for li, y in enumerate(range(150, H - 120, 62)):
+        if li > 16:
+            break
+        x = 150 + rnd.randint(0, 30)
+        end = W - 60 - rnd.randint(0, 260)
+        while x < end:
+            wlen = rnd.randint(40, 140)
+            pts = []
+            for k in range(wlen // 6):
+                pts.append((x + k * 6, y - 8 - rnd.randint(0, 26) * (0.5 + 0.5 * math.sin(k * 1.7 + li))))
+            if len(pts) > 1:
+                d.line(pts, fill=(70, 70, 76), width=4)
+            x += wlen + rnd.randint(18, 40)
+    # the one readable number, in the same pencil hand: drawn as strokes
+    def digits(dd, x0, y0, h, col, wdt):
+        def arc(cx, cy, r, a0, a1, n=24):
+            return [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in np.linspace(a0, a1, n)]
+        two = arc(x0 + h * 0.28, y0 + h * 0.27, h * 0.26, 200, 380) + [(x0 + h * 0.04, y0 + h * 0.98), (x0 + h * 0.6, y0 + h * 0.95)]
+        three = arc(x0 + h * 0.98, y0 + h * 0.25, h * 0.24, 200, 450) + arc(x0 + h * 0.98, y0 + h * 0.72, h * 0.27, 270, 520)
+        for st in (two, three):
+            dd.line([(a + rnd.uniform(-2, 2), b + rnd.uniform(-2, 2)) for a, b in st], fill=col, width=wdt, joint="curve")
+    import numpy as np
+    NX, NY = 150, 160
+    d.rectangle([NX - 10, NY - 6, NX + 300, NY + 120], fill=(226, 220, 200))
+    for y in (212,):
+        d.line([(NX - 10, y), (NX + 300, y)], fill=(160, 178, 196), width=3)
+    digits(d, NX, NY - 40, 130, (52, 52, 60), 11)
+    # water stains: blotches that darken and smear
+    st = Image.new("L", (W, H), 0)
+    ds = ImageDraw.Draw(st)
+    for k in range(14):
+        cx, cy, r = rnd.randint(0, W), rnd.randint(0, H), rnd.randint(80, 320)
+        ds.ellipse([cx - r, cy - r * 0.8, cx + r, cy + r * 0.8], fill=rnd.randint(40, 110))
+    from PIL import ImageFilter
+    st = st.filter(ImageFilter.GaussianBlur(40))
+    dark = Image.new("RGB", (W, H), (176, 164, 132))
+    im = Image.composite(dark, im, st)
+    # keep the number readable: re-draw it slightly faded over the stain
+    # the stain lies over the number too, but pencil (graphite) survives water: darken it back slightly
+    d = ImageDraw.Draw(im)
+    digits(d, NX, NY - 40, 130, (58, 58, 66), 9)
+    return im
+
+
+def drum_paper(sp):
+    """Seismograph drum paper: off-white with a fine time grid (the trace itself is drawn in 3D by the pen)."""
+    W, H = 2048, 1024
+    im = Image.new("RGB", (W, H), (232, 228, 214))
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 32):
+        d.line([(x, 0), (x, H)], fill=(200, 196, 184) if x % 160 else (170, 166, 154), width=2)
+    for y in range(0, H, 64):
+        d.line([(0, y), (W, y)], fill=(214, 210, 198), width=2)
+    return im
+
+
+def bottle_label(sp):
+    """A plain pharmacy label: HYDROGEN PEROXIDE 3% / TOPICAL SOLUTION (no brand)."""
+    W, H = 1600, 640
+    im = Image.new("RGB", (W, H), (240, 238, 232))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 70], fill=(36, 70, 130))
+    d.rectangle([0, H - 70, W, H], fill=(36, 70, 130))
+    for i, (t, px) in enumerate(((sp.get("l1", "HYDROGEN PEROXIDE"), 120), (sp.get("l2", "3% TOPICAL SOLUTION"), 82), (sp.get("l3", "FIRST AID ANTISEPTIC"), 64))):
+        f = font(px)
+        tw = d.textlength(t, font=f)
+        d.text(((W - tw) / 2, 120 + i * 150), t, font=f, fill=(30, 40, 60))
+    return im
+
+
 if __name__ == "__main__":
     out, sp = sys.argv[1], json.loads(sys.argv[2])
     globals()[sp["kind"]](sp).save(out)

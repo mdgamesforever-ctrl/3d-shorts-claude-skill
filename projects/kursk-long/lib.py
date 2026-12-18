@@ -1403,7 +1403,7 @@ def caustics(nt, strength_sock, scale=0.35, speed=0.6, x=-900, y=600):
         nt.links.new(tv, v.inputs["W"])
         mr = _node(nt, "ShaderNodeMapRange", x + 700, y - 120 * k)
         mr.inputs["From Min"].default_value = 0.0
-        mr.inputs["From Max"].default_value = 0.09
+        mr.inputs["From Max"].default_value = 0.14
         mr.inputs["To Min"].default_value = 1.0
         mr.inputs["To Max"].default_value = 0.0
         nt.links.new(v.outputs["Distance"], mr.inputs["Value"])
@@ -1421,7 +1421,7 @@ def set_time_nodes(mats, t):
                 n.outputs[0].default_value = t
 
 
-def rubber_hull(name="hull_rubber", hexcol="#16181a", tile=0.6, caus=0.0, surface_z=0.0):
+def rubber_hull(name="hull_rubber", hexcol="#18191b", tile=0.6, caus=0.0, surface_z=0.0):
     """The outer hull of a Soviet / Russian SSGN: steel covered by thick black rubber anechoic tiles - matte, a faint
     sheen, a visible grid of tile seams (tile ~0.6 m), some tiles a shade lighter (replaced), salt and wear streaks.
     caus > 0 adds moving caustics that fade with depth below surface_z (sunlight only reaches the upper hull)."""
@@ -1434,7 +1434,7 @@ def rubber_hull(name="hull_rubber", hexcol="#16181a", tile=0.6, caus=0.0, surfac
     br.inputs["Scale"].default_value = 1.0 / tile
     br.inputs["Mortar Size"].default_value = 0.012
     br.inputs["Color1"].default_value = hexlin(hexcol)
-    br.inputs["Color2"].default_value = hexlin("#202326")
+    br.inputs["Color2"].default_value = hexlin("#1f2123")
     br.inputs["Mortar"].default_value = hexlin("#08090a")
     br.inputs["Row Height"].default_value = 1.0
     br.inputs["Brick Width"].default_value = 1.0
@@ -1449,15 +1449,15 @@ def rubber_hull(name="hull_rubber", hexcol="#16181a", tile=0.6, caus=0.0, surfac
     nt.links.new(_bump(nt, br.outputs["Fac"], 0.35, 0.01, x=-150, y=-450), p.inputs["Normal"])
     if caus:
         sep = _node(nt, "ShaderNodeSeparateXYZ", -1100, 900)
-        tc = _node(nt, "ShaderNodeTexCoord", -1300, 900)
-        nt.links.new(tc.outputs["Object"], sep.inputs[0])
+        tc = _node(nt, "ShaderNodeNewGeometry", -1300, 900)                 # world position: caustics fade with real depth
+        nt.links.new(tc.outputs["Position"], sep.inputs[0])
         fade = _node(nt, "ShaderNodeMapRange", -900, 900)
         fade.inputs["From Min"].default_value = surface_z - 30.0
         fade.inputs["From Max"].default_value = surface_z
         fade.inputs["To Min"].default_value = 0.0
         fade.inputs["To Max"].default_value = caus
         nt.links.new(sep.outputs["Z"], fade.inputs["Value"])
-        c = caustics(nt, fade.outputs["Result"], scale=0.12, x=-1300, y=1300)
+        c = caustics(nt, fade.outputs["Result"], scale=0.22, x=-1300, y=1300)
         _set(p, "Emission Color", hexlin("#9fd6c8"))
         nt.links.new(c, p.inputs["Emission Strength"])
     return m
@@ -1527,7 +1527,7 @@ def seabed_mat(name="seabed_clay", caus=0.0):
     h = _math(nt, "ADD", nz.outputs["Fac"], _math(nt, "MULTIPLY", nz2.outputs["Fac"], 0.3, -300, -450), -150, -450)
     nt.links.new(_bump(nt, h, 0.5, 0.05, x=0, y=-450), p.inputs["Normal"])
     if caus:
-        c = caustics(nt, caus, scale=0.18)
+        c = caustics(nt, caus, scale=0.8)
         _set(p, "Emission Color", hexlin("#7fb8a8"))
         nt.links.new(c, p.inputs["Emission Strength"])
     return m
@@ -1550,7 +1550,11 @@ def seabed_z(x, y, z=-108.0):
     return z + 0.6 * math.sin(x * 0.031 + 1.3) * math.cos(y * 0.027) + 0.25 * math.sin(x * 0.11 + y * 0.07)
 
 
-def water_volume(world, density=0.02, color="#3a7f7a", absorb="#0b2f33", aniso=0.6, end=220.0):
+def exposure(stops):
+    bpy.context.scene.view_settings.exposure = float(stops)
+
+
+def water_volume(world, density=0.02, color="#3a7f7a", absorb="#0b2f33", aniso=0.3, end=220.0):
     """Sea water as a world volume: green-blue scattering haze the sunlight shines through, absorbing with distance."""
     nt = world.node_tree
     out = [n for n in nt.nodes if n.type == "OUTPUT_WORLD"][0]
@@ -1561,9 +1565,9 @@ def water_volume(world, density=0.02, color="#3a7f7a", absorb="#0b2f33", aniso=0
     pv.inputs["Absorption Color"].default_value = hexlin(absorb)
     nt.links.new(pv.outputs[0], out.inputs["Volume"])
     e = bpy.context.scene.eevee
-    for k, v in (("volumetric_start", 0.2), ("volumetric_end", end), ("volumetric_tile_size", "8"),
-                 ("volumetric_samples", 40), ("volumetric_sample_distribution", 0.9), ("use_volumetric_shadows", True),
-                 ("volumetric_shadow_samples", 8), ("volumetric_light_clamp", 0.0)):
+    for k, v in (("volumetric_start", 0.2), ("volumetric_end", end), ("volumetric_tile_size", "16"),
+                 ("volumetric_samples", 24), ("volumetric_sample_distribution", 0.9), ("use_volumetric_shadows", False),
+                 ("volumetric_shadow_samples", 4), ("volumetric_light_clamp", 0.0)):
         try:
             setattr(e, k, v)
         except Exception:
@@ -1571,43 +1575,44 @@ def water_volume(world, density=0.02, color="#3a7f7a", absorb="#0b2f33", aniso=0
     return pv
 
 
-def env_under(depth=20.0, haze=1.0, sun=1.0, fill=1.0, end=220.0, top="#3f7a78", bottom="#020809"):
-    """Under the Barents Sea: grey-green water, overcast light from above that dims with depth (Beer-Lambert, about 1/e
-    every ~12 m in these coastal waters), a bright rippling ceiling where the surface is."""
+MIST = {
+    "under": {"start": 4.0, "depth": 150.0, "color": "#1f4d4a", "max": 0.93, "falloff": "LINEAR"},
+    "deep": {"start": 6.0, "depth": 170.0, "color": "#071d1e", "max": 0.92, "falloff": "LINEAR"},
+    "void": {"start": 30.0, "depth": 320.0, "color": "#0c2a2b", "max": 0.8, "falloff": "LINEAR"},
+    "surface": {"start": 150.0, "depth": 2200.0, "color": "#9aa6a8", "max": 0.85, "falloff": "LINEAR"},
+    "room": None,
+}
+
+
+def env_under(depth=20.0, sun=1.0, fill=1.0, top="#4f8f88", bottom="#071a1b"):
+    """Under the Barents Sea: grey-green water lit from above.  The water's haze is the compositor mist (MIST["under"]):
+    a world volume in EEVEE would swallow the sunlight completely.  Light dims with depth (about 1/e per 30 m here)."""
     hide_studio()
-    k = math.exp(-max(0.0, depth) / 22.0)
-    w = world_grad(top, bottom, strength=0.25 + 0.9 * k)
-    water_volume(w, density=0.012 * haze, end=end)
-    light("sea_sun", "SUN", (0, 0, 50), (0.25, 0.15, 0), 2.2 * sun * k + 0.08, "#d8efe6", size=8.0)
-    light("sea_fill", "SUN", (0, 0, -50), (0, 0, 50), 0.35 * fill, "#2d5a5a", size=30.0, shadow=False)
+    k = math.exp(-max(0.0, depth) / 30.0)
+    w = world_grad(top, bottom, strength=0.4 + 0.8 * k)
+    exposure(1.6)
+    light("sea_sun", "SUN", (0, 0, 50), (0.25, 0.15, 0), (5.0 * k + 1.5) * sun, "#e2f4ec", size=6.0)
+    light("sea_fill", "SUN", (0, 0, -50), (0.3, -0.6, 50), 0.6 * fill, "#4b8a86", size=30.0, shadow=False)
+    light("sea_side", "SUN", (0, -50, 0), (0.2, 0, 0), 0.8 * fill, "#9ac8c0", size=30.0, shadow=False)
     return w
 
 
-def env_seabed(fill=1.0, haze=1.0, end=160.0):
-    """108 m down: almost dark.  The only light is a faint cold glow from above, and the lamps of the cameras
-    (documentary floodlights from the camera side) - the way an ROV sees a wreck."""
+def env_seabed(fill=1.0):
+    """108 m down: almost dark.  A faint cold glow from above, and floodlights from the camera side (the way an ROV
+    sees a wreck); the haze is MIST["deep"]."""
     hide_studio()
-    w = world_grad("#173b3c", "#010303", strength=0.25)
-    water_volume(w, density=0.016 * haze, color="#2f6a66", absorb="#06191b", end=end)
-    light("deep_sky", "SUN", (0, 0, 50), (0.1, 0.05, 0), 0.25 * fill, "#9cc9c0", size=20.0)
+    w = world_grad("#173b3c", "#010303", strength=0.2)
+    exposure(1.4)
+    light("deep_sky", "SUN", (0, 0, 50), (0.1, 0.05, 0), 0.6 * fill, "#9cc9c0", size=20.0)
+    light("deep_side", "SUN", (0, -50, 10), (0.1, 0.05, 0), 0.9 * fill, "#cfe2dc", size=12.0)
     return w
 
 
 def env_surface(sun=1.0):
-    """Barents Sea on 12 August 2000: overcast arctic summer, low grey sky, flat cool light, haze toward the horizon."""
+    """Barents Sea on 12 August 2000: overcast arctic summer, low grey sky, flat cool light; haze is MIST["surface"]."""
     hide_studio()
     w = world_grad("#8e9ba0", "#2a3436", horizon="#b5bfc0", strength=1.0)
-    nt = w.node_tree
-    out = [n for n in nt.nodes if n.type == "OUTPUT_WORLD"][0]
-    pv = _node(nt, "ShaderNodeVolumePrincipled", 300, -300)
-    pv.inputs["Color"].default_value = hexlin("#b9c2c3")
-    pv.inputs["Density"].default_value = 0.0012
-    nt.links.new(pv.outputs[0], out.inputs["Volume"])
-    light("sky_sun", "SUN", (0, 0, 50), (0.4, 0.6, 0), 2.0 * sun, "#e9eef0", size=25.0)
-    try:
-        bpy.context.scene.eevee.volumetric_end = 2500.0
-    except Exception:
-        pass
+    light("sky_sun", "SUN", (0, 0, 50), (0.4, 0.6, 0), 2.6 * sun, "#e9eef0", size=25.0)
     return w
 
 
@@ -1615,7 +1620,7 @@ def marine_snow(name="marine_snow", n=2500, half=(14.0, 14.0, 9.0), ahead=12.0, 
                 color="#c9d3c8"):
     """Suspended particles in the water around the camera (the real Barents Sea is full of them); they live in a box in
     front of the camera and wrap around, so any shot has them.  Returns (obj, post_camera fn)."""
-    m = simple(name + "_mat", color, 0.0, 0.8, Emission_Color=hexlin("#9fc6c0"), Emission_Strength=0.15)
+    m = simple(name + "_mat", color, 0.0, 0.8, Emission_Color=hexlin("#9fc6c0"), Emission_Strength=0.05)
     _blend(m)
     ob, base = particle_mesh(name, n, m, size=size, kind="tet")
     rng = np.random.default_rng(seed)
