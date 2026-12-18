@@ -354,6 +354,8 @@ def build(met=60.0, far=False, trail=True, shake=None, freeze=None, throttle=Non
                   "srb_r_p12": "strut end in its fitting", "srb_r_p11": "strut end in its fitting", "srb_r_p10": "strut end in its fitting",
                   "srb_l_p12": "strut end in its fitting", "srb_l_p11": "strut end in its fitting", "srb_l_p10": "strut end in its fitting",
                   "srb_r_fwd": "forward attach", "srb_l_fwd": "forward attach", "plumes": "flame (gas)"})
+    if far:                      # 73 s: the swinging right booster strikes the failing tank, hidden inside the vapour cloud
+        embed["et_lh2"] = "the rotating right booster strikes the failing tank at 73 s (Rogers ch. III), inside the cloud"
     free.update({"stack": "a rocket in flight: nothing under it"})
     return L.finish(parts, anchors=anchors, animate=anim_list, post_camera=post_list, free=dict(free, **{k: "in flight" for k in parts}),
                     ground=[], floor_z=None, embed_ok=embed, clip=(0.5, 30000.0), after=[sky_env])
