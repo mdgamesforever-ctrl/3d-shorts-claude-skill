@@ -97,12 +97,12 @@ of the STS-51-L mission" and "Space Shuttle Challenger disaster" were used only 
 
 ## Length report and voice
 The first read of the 79 lines came out under 7:00, so the reserve lines were added in order (R1, R2, R3), as
-asked; only the voice groups whose lines changed are re-recorded. With all three the timeline is 7:00.7 (provisional; the
-final figure comes from the re-recorded takes). Nothing was padded, slowed down or sped up. Voice: Gemini TTS, voice
+asked; only the voice groups whose lines changed are re-recorded. With all three, the re-recorded read (Dec 18) is 6:44.3 (404.3 s,
+82 lines, 1,133 words): still under 7:00 after every reserve line, so the work stopped there for the user's decision. Nothing was padded, slowed down or sped up. Voice: Gemini TTS, voice
 Charon, calm serious documentary style (`voice_style.txt`), lines 66-71 slower and respectful, 4 requests by chapter group
 (`# voice-group`), at least 30 s apart, every take cached. Every take is transcribed (faster-whisper) and compared with the
-script (`engine/voice/check_script.py`); a take with a dropped or changed word is re-recorded (group 0: "power" heard as
-"powder"). The free tier allows about 6 TTS requests per day per model, so re-recordings wait for the daily reset.
+script (`engine/voice/check_script.py`); a take with a dropped or changed word is re-recorded (group 0 was re-recorded;
+all four groups now match the script, "back up" for "backup" aside). The free tier allows about 6 TTS requests per day per model, so re-recordings wait for the daily reset.
 
 ## Temperatures (captions and labels show °F and °C; the voice says Fahrenheit, as written)
 53 °F = 12 °C; 36 °F = 2 °C; 15 °F difference = 8 °C; 28 °F = -2 °C; 3,000 °C = 5,400 °F; 75 °F = 24 °C.
