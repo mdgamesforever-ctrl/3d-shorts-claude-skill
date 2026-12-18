@@ -98,7 +98,8 @@ of the STS-51-L mission" and "Space Shuttle Challenger disaster" were used only 
 ## Length report and voice
 The first read of the 79 lines came out under 7:00, so the reserve lines were added in order (R1, R2, R3), as
 asked; only the voice groups whose lines changed are re-recorded. With all three, the re-recorded read (Dec 18) is 6:44.3 (404.3 s,
-82 lines, 1,133 words): still under 7:00 after every reserve line, so the work stopped there for the user's decision. Nothing was padded, slowed down or sped up. Voice: Gemini TTS, voice
+82 lines, 1,133 words): still under 7:00 after every reserve line, so the work stopped there for the user's decision. The user chose to keep
+the video at 6:44 (Dec 18). Nothing was padded, slowed down or sped up. Voice: Gemini TTS, voice
 Charon, calm serious documentary style (`voice_style.txt`), lines 66-71 slower and respectful, 4 requests by chapter group
 (`# voice-group`), at least 30 s apart, every take cached. Every take is transcribed (faster-whisper) and compared with the
 script (`engine/voice/check_script.py`); a take with a dropped or changed word is re-recorded (group 0 was re-recorded;
