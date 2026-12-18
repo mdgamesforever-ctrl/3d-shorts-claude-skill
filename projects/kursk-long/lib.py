@@ -1301,6 +1301,49 @@ def puff_mat(name="steam", hexcol="#f2f4f5", alpha=0.55, emit_hex="#ff7a2a", emi
     return m
 
 
+def flame_mat(name="flame", emit=6.0, core="#ff9a24", edge="#d63a00", alpha=0.8, detail=3.0):
+    """A flame sprite: light only (no lit surface, so it never reads as a coloured puff of cotton): a hot yellow-white
+    core fading to a deep orange edge, broken into licking tongues by stretched noise; the u of UV map "fade" scales
+    opacity and glow (a sprite dying out), v seeds its own pattern.  Upward stretch comes from the noise's Y scale."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    _set(p, "Base Color", (0.0, 0.0, 0.0, 1.0))
+    _set(p, "Roughness", 1.0)
+    _set(p, "Specular IOR Level", 0.0)
+    uv = _node(nt, "ShaderNodeUVMap", -1300, 0)
+    uv.uv_map = "UVMap"
+    fd = _node(nt, "ShaderNodeUVMap", -1300, -300)
+    fd.uv_map = "fade"
+    s_uv = _sep(nt, uv.outputs[0], -1100, 0)
+    s_fd = _sep(nt, fd.outputs[0], -1100, -300)
+    dx = _math(nt, "SUBTRACT", s_uv.outputs["X"], 0.5, -950, 50)
+    dy = _math(nt, "SUBTRACT", s_uv.outputs["Y"], 0.42, -950, -50)
+    dyy = _math(nt, "MULTIPLY", dy, 0.8, -900, -50)
+    r = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", dx, dx, -850, 50), _math(nt, "MULTIPLY", dyy, dyy, -850, -50), -750, 0), None, -650, 0)
+    cv = _node(nt, "ShaderNodeCombineXYZ", -800, -450)
+    nt.links.new(_math(nt, "MULTIPLY", s_uv.outputs["X"], 1.6, -950, -400), cv.inputs["X"])
+    nt.links.new(_math(nt, "MULTIPLY", s_uv.outputs["Y"], 0.7, -950, -420), cv.inputs["Y"])
+    nt.links.new(_math(nt, "MULTIPLY", s_fd.outputs["Y"], 37.0, -950, -450), cv.inputs["Z"])
+    nz = _noise(nt, cv.outputs[0], 3.0, detail, 0.6, x=-600, y=-450)
+    rim = _math(nt, "SUBTRACT", 1.0, _math(nt, "MULTIPLY", r, 2.1, -550, 0), -450, 0)
+    body = _math(nt, "SUBTRACT", rim, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, nz.outputs["Fac"], -450, -300), 0.9, -350, -300), -300, -100, clamp=True)
+    a = _math(nt, "MULTIPLY", _math(nt, "POWER", body, 0.6, -200, -100), _math(nt, "MULTIPLY", s_fd.outputs["X"], alpha, -200, -300), -50, -150, clamp=True)
+    nt.links.new(a, p.inputs["Alpha"])
+    hot = _math(nt, "POWER", body, 0.7, -200, 300)
+    nt.links.new(_mixc(nt, hot, edge, core, x=0, y=200), p.inputs["Emission Color"])
+    nt.links.new(_math(nt, "MULTIPLY", _math(nt, "ADD", _math(nt, "MULTIPLY", hot, 1.6, -150, 450), 1.0, -50, 450), emit, 50, 450),
+                 p.inputs["Emission Strength"])
+    _blend(m)
+    try:
+        m.use_backface_culling = False
+        m.use_transparency_overlap = True
+    except Exception:
+        pass
+    return m
+
+
 def sprite_mesh(name, n, mat):
     """n unit quads (UV 0..1 each) with a second UV map "fade"; place them with set_sprites()."""
     verts = np.zeros((n * 4, 3))
@@ -1579,7 +1622,7 @@ def water_volume(world, density=0.02, color="#3a7f7a", absorb="#0b2f33", aniso=0
 
 
 MIST = {
-    "under": {"start": 4.0, "depth": 150.0, "color": "#1f4d4a", "max": 0.93, "falloff": "LINEAR"},
+    "under": {"start": 6.0, "depth": 260.0, "color": "#1f4d4a", "max": 0.88, "falloff": "LINEAR"},
     "deep": {"start": 6.0, "depth": 170.0, "color": "#071d1e", "max": 0.92, "falloff": "LINEAR"},
     "void": {"start": 30.0, "depth": 320.0, "color": "#0c2a2b", "max": 0.8, "falloff": "LINEAR"},
     "surface": {"start": 150.0, "depth": 2200.0, "color": "#9aa6a8", "max": 0.85, "falloff": "LINEAR"},
@@ -1703,9 +1746,9 @@ def oily_water(name="oily_water", tint="#1d2a26", alpha=0.75):
     # thin film: hue rotates with the film thickness (noise)
     hue = _node(nt, "ShaderNodeHueSaturation", -250, 300)
     hue.inputs["Color"].default_value = hexlin("#8a5a8f")
-    hue.inputs["Saturation"].default_value = 1.0
+    hue.inputs["Saturation"].default_value = 0.6
     nt.links.new(nz.outputs["Fac"], hue.inputs["Hue"])
-    msk = _maprange(nt, nz.outputs["Fac"], 0.0, 0.55, x=-450, y=100, fa=0.45, fb=0.62)
+    msk = _maprange(nt, nz.outputs["Fac"], 0.0, 0.16, x=-450, y=100, fa=0.45, fb=0.62)
     _set(p, "Coat Tint", (1, 1, 1, 1))
     mix = _node(nt, "ShaderNodeMix", -100, 300, data_type="RGBA")
     nt.links.new(msk, mix.inputs["Factor"])

@@ -265,7 +265,7 @@ def build(env="under", depth=13.0, x=0.0, pitch=0.0, roll=0.0, cut="none", inter
     # ---------------------------------------------------------------- fire in compartments 1-2 (seen in the half cut)
     fire_objs = []
     if cut == "half" and (fire1 or fire2):
-        fl_m = L.puff_mat("fire_puff", "#ffb04a", 0.55, "#ff9a3a", 14.0, soft=2.2, detail=6.0)
+        fl_m = L.flame_mat("fire_puff", 2.0)
         sm_m = L.puff_mat("fire_smoke", "#2b2725", 0.75, "#ff6a24", 0.4)
         NF_, NSM = 90, 40
         fo, so = L.sprite_mesh("fire_flames", 2 * NF_, fl_m), L.sprite_mesh("fire_smoke", 2 * NSM, sm_m)
@@ -423,7 +423,7 @@ def build(env="under", depth=13.0, x=0.0, pitch=0.0, roll=0.0, cut="none", inter
                 p = Mc.translation + (tgt - Mc.translation) * 0.5 + right * (ox * d * 0.12) + Vector((0, 0, 0.18 * d + 4.0))
                 lo.location = p
                 lo.rotation_euler = (tgt - p).to_track_quat("-Z", "Y").to_euler()
-                lt.energy = (3800.0 if k_ == 0 else 1600.0) * (tgt - p).length ** 2 / 25.0
+                lt.energy = (2600.0 if k_ == 0 else 1100.0) * (tgt - p).length ** 2 / 25.0
         posts.insert(0, _flood)
 
     mats_t = [m for m in bpy.data.materials]

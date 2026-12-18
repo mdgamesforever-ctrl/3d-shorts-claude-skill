@@ -46,6 +46,9 @@ def build(depth=20.0, lights=1.0, red=0.0, smoke=0.0, wall=0.0, flicker=0, blow=
     parts["bulkheads"] = [aft, fwd]
     parts["doors"] = doors
     embed["doors"] = "round watertight doors set in the bulkheads"
+    embed["bulkheads"] = "bulkheads welded through the deck plating to the hull"
+    embed["hull"] = "the deck plating is welded into the hull"
+    free["doors"] = "the watertight door hangs on its hinges in the bulkhead (torn around it by the blast)"
     tear = K.tearable(fwd, Vector((X_FWD, -1.6, 2.2)), 2.6, petal=-1.0, seed=7, crumple=0.5)
     # consoles: a run of cabinets on both sides with sloped desks, dials and screens
     con_m = L.paint("cr_console", "#7d8b86", 0.5, 0.05, 2.0)
@@ -76,10 +79,10 @@ def build(depth=20.0, lights=1.0, red=0.0, smoke=0.0, wall=0.0, flicker=0, blow=
     parts["diving_panel"] = [ds]
     dpng = L.texture("depth_gauge", {"kind": "dial", "lo": 0, "hi": 600, "ticks": [0, 100, 200, 300, 400, 500, 600],
                                      "title": "DEPTH", "unit": "m"})
-    face = L.text_tex_plane("depth_face", (GAUGE.x, GAUGE.y - 0.04, GAUGE.z), 0.62, 0.62, dpng)
-    rim = L.cyl("depth_rim", (GAUGE.x, GAUGE.y + 0.05, GAUGE.z), (GAUGE.x, GAUGE.y - 0.06, GAUGE.z), 0.34, L.metal("gauge_brass", "#a5874a", 0.3, 0.05, 6.0), n=48)
+    face = L.text_tex_plane("depth_face", (GAUGE.x, GAUGE.y - 0.068, GAUGE.z), 0.62, 0.62, dpng)
+    rim = L.cyl("depth_rim", (GAUGE.x, GAUGE.y + 0.14, GAUGE.z), (GAUGE.x, GAUGE.y - 0.06, GAUGE.z), 0.34, L.metal("gauge_brass", "#a5874a", 0.3, 0.05, 6.0), n=48)
     needle = L.box("depth_needle", (0, 0, 0.12), (0.022, 0.008, 0.26), L.paint("needle_w", "#f0ede2", 0.4, 0.0, 1.0))
-    needle.location = (GAUGE.x, GAUGE.y - 0.06, GAUGE.z)
+    needle.location = (GAUGE.x, GAUGE.y - 0.08, GAUGE.z)
     parts["depth_gauge"] = [face, rim, needle]
     embed["depth_gauge"] = "the gauge is set into the diving panel"
     sg["depth_gauge"] = "one gauge"
@@ -87,7 +90,7 @@ def build(depth=20.0, lights=1.0, red=0.0, smoke=0.0, wall=0.0, flicker=0, blow=
     handles, stems = [], []
     for k in range(5):
         p = BLOW + Vector((-0.8 + 0.4 * k, -0.33, 0.0))
-        stems.append(L.cyl(f"blow_stem_{k}", p + Vector((0, 0.04, 0)), p - Vector((0, 0.08, 0)), 0.025, L.metal("stem", "#9a9d99", 0.3, 0.05, 6.0), n=12))
+        stems.append(L.cyl(f"blow_stem_{k}", p + Vector((0, 0.19, 0)), p - Vector((0, 0.08, 0)), 0.025, L.metal("stem", "#9a9d99", 0.3, 0.05, 6.0), n=12))
         h = L.box(f"blow_handle_{k}", (0, 0, 0), (0.05, 0.03, 0.3), vm, bevel=0.01)
         h.location = p - Vector((0, 0.1, 0))
         handles.append(h)
@@ -95,7 +98,7 @@ def build(depth=20.0, lights=1.0, red=0.0, smoke=0.0, wall=0.0, flicker=0, blow=
     embed["blow_valves"] = "valve stems in the panel; handles on the stems"
     sg["blow_valves"] = "valve handles on their stems"
     lab_png = L.texture("blow_plate", {"kind": "plate", "text": "ПРОДУВАНИЕ ЦГБ", "size": [768, 160], "scale": 0.5})
-    plate = L.text_tex_plane("blow_plate", (BLOW.x, BLOW.y - 0.305, BLOW.z + 0.3), 0.9, 0.19, lab_png)
+    plate = L.text_tex_plane("blow_plate", (BLOW.x, BLOW.y - 0.157, BLOW.z + 0.3), 0.9, 0.19, lab_png)
     parts["blow_plate"] = [plate]
     embed["blow_plate"] = "a plate on the panel"
     # periscopes and chairs
@@ -118,9 +121,9 @@ def build(depth=20.0, lights=1.0, red=0.0, smoke=0.0, wall=0.0, flicker=0, blow=
     # lamps
     lamp_m = L.emit("cr_lamp", "#fff1d6", 8.0)
     red_m = L.emit("cr_red", "#ff2a1a", 0.0)
-    lamps = [L.box(f"cr_lamp_{k}", (x, y, AX_Z + math.sqrt(R_HULL ** 2 - y * y) - 0.14), (1.0, 0.2, 0.06), lamp_m)
+    lamps = [L.box(f"cr_lamp_{k}", (x, y, AX_Z + math.sqrt((R_HULL - 0.05) ** 2 - y * y) - 0.02), (1.0, 0.2, 0.06), lamp_m)
              for k, (x, y) in enumerate(((2.0, -1.0), (2.0, 1.0), (5.0, -1.0), (5.0, 1.0), (8.0, -1.0), (8.0, 1.0)))]
-    reds = [L.uv_sphere(f"cr_red_{k}", (x, 0.0, AX_Z + R_HULL - 0.2), 0.08, red_m, seg=12, rings=6) for k, x in enumerate((3.5, 6.5))]
+    reds = [L.uv_sphere(f"cr_red_{k}", (x, 0.0, AX_Z + R_HULL - 0.05 - 0.07), 0.08, red_m, seg=12, rings=6) for k, x in enumerate((3.5, 6.5))]
     parts["lamps"] = lamps + reds
     embed["lamps"] = "fitted to the deckhead"
     sg["lamps"] = "light fittings"

@@ -54,11 +54,13 @@ def _bottle(TP, TF, TS):
     embed["liquid"] = "liquid in the dish around the potato"
     free["liquid"] = "liquid in the dish"
     # bottle: brown PET/glass, 16 oz class (~0.2 m tall), label, white cap lying beside it
-    brown = L.glass("brown_bottle", "#5a2c10", 0.75, 0.05)
+    # brown PET (light-blocking) plastic: opaque, glossy; reads brown in every light (EEVEE glass without ray-traced
+    # refraction came out grey-clear)
+    brown = L.principled("brown_bottle", "#3c1a07", 0.0, 0.18, Coat_Weight=0.6, Coat_Roughness=0.08)[0]
     prof = [(0.0, 0.0), (0.034, 0.0), (0.036, 0.004), (0.036, 0.14), (0.03, 0.165), (0.013, 0.185), (0.012, 0.2), (0.0125, 0.2)]
     bot = L.lathe("bottle", prof, [brown], axis="Z", n=64, cap=False)
     lab_png = L.texture("bottle_label", {"kind": "bottle_label"})
-    lab = L.lathe("bottle_label", [(0.03615, 0.035), (0.03615, 0.115)], [L.principled("label_paper", "#ffffff", 0.0, 0.5)[0]], axis="Z", n=64, cap=False)
+    lab = L.lathe("bottle_label", [(0.03615, 0.045), (0.03615, 0.108)], [L.principled("label_paper", "#ffffff", 0.0, 0.5)[0]], axis="Z", n=64, cap=False)
     lm = lab.data.materials[0]
     nt = lm.node_tree
     im = L._node(nt, "ShaderNodeTexImage", -400, 0)
@@ -72,7 +74,16 @@ def _bottle(TP, TF, TS):
     for poly in me.polygons:
         for li in poly.loop_indices:
             v = me.vertices[me.loops[li].vertex_index].co
-            uvl.data[li].uv = ((math.atan2(v.y, v.x) / (2 * math.pi) + 0.25) % 1.0, (v.z - 0.035) / 0.08)
+            uvl.data[li].uv = (((math.atan2(v.y, v.x) / (2 * math.pi) + 0.25) % 1.0) / 0.55, (v.z - 0.045) / 0.063)
+    # the label wraps a little over half the bottle (front, toward -Y); the brown plastic shows elsewhere
+    import bmesh as _bm
+    bm = _bm.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    uvb = bm.loops.layers.uv[0]
+    _bm.ops.delete(bm, geom=[f for f in bm.faces if max(l[uvb].uv.x for l in f.loops) > 1.001], context="FACES")
+    bm.to_mesh(me)
+    bm.free()
     inside = L.lathe("bottle_fluid", [(0.0, 0.004), (0.033, 0.004), (0.033, 0.12), (0.0, 0.12)], [liq_m], axis="Z", n=48, cap=False)
     bottle = [bot, lab, inside]
     broot = bpy.data.objects.new("bottle_root", None)
@@ -177,13 +188,13 @@ def _bottle(TP, TF, TS):
 # ------------------------------------------------------------------------------------------------ molecules
 def _molecules(TR, TH):
     parts, anchors, free, embed, sg = {}, {}, {}, {}, {}
-    cu = L.copper("copper_plate", "#b8683f", 0.3)
+    cu = L.copper("copper_plate", "#c98a5e", 0.42)
     cup = next(n for n in cu.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     hv = L._value(cu.node_tree, "heat", 0.0, -900, -900)
     bb = L._node(cu.node_tree, "ShaderNodeBlackbody", -600, -900)
     bb.inputs[0].default_value = 1100.0
     cu.node_tree.links.new(bb.outputs[0], cup.inputs["Emission Color"])
-    cu.node_tree.links.new(L._math(cu.node_tree, "MULTIPLY", hv, 0.5, -400, -900), cup.inputs["Emission Strength"])
+    cu.node_tree.links.new(L._math(cu.node_tree, "MULTIPLY", hv, 0.05, -400, -900), cup.inputs["Emission Strength"])
     plate = L.box("copper", (0, 0, -0.15), (9.0, 6.0, 0.3), cu, bevel=0.02)
     parts["copper"] = [plate]
     O_m = L.principled("oxygen_atom", "#d8392b", 0.0, 0.3)[0]
@@ -202,7 +213,7 @@ def _molecules(TR, TH):
                 A.append(L.uv_sphere(f"H_{p}_{k}", (0, 0, 0), 0.19, H_m, seg=18, rings=9))
         atoms.append(A)
         bonds.append([L.cyl(f"bond_{p}_{k}", (0, 0, 0), (0, 0, 1), 0.07, B_m, n=10) for k in range(6)])
-        fl = L.cyl(f"flash_{p}", (0, 0, 0.002), (0, 0, 0.004), 1.0, flash_m, n=32)
+        fl = L.cyl(f"flash_{p}", (0, 0, 0.002), (0, 0, 0.004), 1.0, L.emit(f"heat_flash_{p}", "#ff8a3a", 0.0), n=32)
         flashes.append(fl)
     parts["atoms"] = [o for A in atoms for o in A]
     parts["bonds"] = [o for B in bonds for o in B]
@@ -291,7 +302,7 @@ def _molecules(TR, TH):
             fx = flashes[p]
             fx.matrix_world = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Diagonal((0.3 + 0.9 * (1 - fl), 0.3 + 0.9 * (1 - fl), 1, 1))
             fx.hide_render = fl < 0.12
-            em = [n for n in flash_m.node_tree.nodes if n.type == "EMISSION"][0]
+            em = [n for n in fx.active_material.node_tree.nodes if n.type == "EMISSION"][0]
             em.inputs["Strength"].default_value = 12.0 * max(fl, 0.0)
         S_["steam"] = (steam_pos, steam_sz, steam_f)
 

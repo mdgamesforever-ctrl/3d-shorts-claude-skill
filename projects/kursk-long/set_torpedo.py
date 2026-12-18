@@ -179,7 +179,8 @@ def torpedo(M, name, x0, y, z, cut, glow_mats):
                                 L.cyl(f"{name}_feed_kero", (x0 + 3.85, y + 0.12, z + 0.15), (x0 + 3.7, y + 0.12, z + 0.15), 0.025, M["comb"], n=10),
                                 L.cyl(f"{name}_shaft", (x0 + 0.3, y, z), (x0 + 1.3, y, z), 0.045, M["engine"], n=12)], f"{name}_pipes")
         objs["ctrl"] = L.box(f"{name}_gyro", (x0 + 8.4, y + 0.08, z), (0.9, 0.3, 0.42), M["ctrl"], bevel=0.02)
-        objs["inst"] = L.box(f"{name}_instruments", (x0 + 9.7, y + 0.06, z), (0.9, 0.26, 0.36), M["ctrl"], bevel=0.02)
+        objs["inst"] = L.join([L.box(f"{name}_instruments", (x0 + 9.7, y + 0.06, z), (0.9, 0.26, 0.36), M["ctrl"], bevel=0.02),
+                               L.box(f"{name}_inst_mount", (x0 + 9.7, y + 0.06, z - 0.245), (0.5, 0.06, 0.15), M["ctrl"])], f"{name}_instruments")
     # fins (cruciform) and the two contra-rotating propellers
     fins = []
     for k in range(4):
@@ -213,6 +214,7 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
     T = {k: L.track(v) for k, v in dict(flow=flow, leak=leak, fizz=fizz, gas=gas, kero=kero, fire=fire, smoke=smoke,
                                          heat=heat, wall=wall, flood=flood, inflow=inflow, lights=lights).items()}
     G = {k: L.track(v) for k, v in (glow or {}).items()}
+    TPr = L.track(props)
     M = mats()
     parts, anchors, anims, posts, free, embed, sg = {}, {}, [], [], {}, {}, {}
     ground = []
@@ -268,6 +270,8 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
         fwd.data.transform(Matrix.Translation((0, 0, AX_Z)))
         parts["bulkheads"] = [aft, fwd]
         sg["bulkheads"] = "welded into the hull"
+        embed["bulkheads"] = "bulkheads welded through the deck plating to the hull"
+        embed["room_hull"] = "the deck plating is welded into the hull"
         wall_tear = K.tearable(aft, Vector((X_AFT, 0.8, 2.4)), 4.2, petal=-1.6, seed=5, crumple=0.5)
         # ------------------------------------------------------------ tubes, breeches, inner and outer doors
         tubes, breeches = [], []
@@ -429,7 +433,7 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
         def _heat(s, t, tl):
             h = T["heat"](s)
             for n in tvals:
-                n.outputs[0].default_value = (20.0 + 560.0 * h) if n.name == "temp" else 0.25 * h
+                n.outputs[0].default_value = (20.0 + 560.0 * h) if n.name == "temp" else 0.06 * h
         anims.append(_heat)
         # ------------------------------------------------------------ doors: shut, or blown off by the blast
         din, dout = doors_in[0], doors_out[0]
@@ -474,8 +478,8 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
     parts["drops"] = [drops]
     free["drops"] = "drops of peroxide running from the seam"
     embed["drops"] = "drops of peroxide on the tube wall"
-    fire_m = L.puff_mat("t_fire", "#ffb04a", 0.5, "#ff8a2a", 4.0, soft=2.0, detail=6.0)
-    smoke_m = L.puff_mat("t_smoke", "#2a2624", 0.7, "#ff6a24", 0.6)
+    fire_m = L.flame_mat("t_fire", 1.0)
+    smoke_m = L.puff_mat("t_smoke", "#2a2624", 0.7, "#ff6a24", 0.15)
     NFI, NSM = 70, 30
     fire_o = L.sprite_mesh("room_fire", NFI, fire_m)
     smoke_o = L.sprite_mesh("room_smoke", NSM, smoke_m)
@@ -514,7 +518,7 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
         flo.location = (tx0 + 5.0, ty, tz)
         flash.energy = 0.0 if tau < 0 else 2.5e5 * math.exp(-tau / 0.05)
         f = T["fire"](s)
-        firel.energy = 1500.0 * f * (0.8 + 0.2 * math.sin(19 * t) * math.sin(5.3 * t)) + (0.0 if tau < 0 else 2e4 * math.exp(-tau / 0.25))
+        firel.energy = 450.0 * f * (0.8 + 0.2 * math.sin(19 * t) * math.sin(5.3 * t)) + (0.0 if tau < 0 else 2e4 * math.exp(-tau / 0.25))
         # droplets: run down the tube wall from the seam
         lk = T["leak"](s)
         P = []
@@ -623,7 +627,8 @@ def build(view="room", cut=None, glow=None, flow=0.0, props=0.0, leak=0.0, fizz=
         P += np.random.default_rng(1).normal(0, 0.02, P.shape)
         L.set_particles(fd, fbase, P, np.full(NFL, 0.018 * (1 if fl > 0.02 else 0)))
         for pr, sgn in tsp:
-            pr.rotation_euler = (sgn * 2 * math.pi * float(props) * t, 0.0, 0.0)
+            # turns = integral of the rate track over the shot (exact for a linear ramp)
+            pr.rotation_euler = (sgn * 2 * math.pi * 0.5 * (TPr(0.0) + TPr(s)) * tl, 0.0, 0.0)
     anims.append(_glow)
 
     mats_t = list(bpy.data.materials)

@@ -101,8 +101,8 @@ def build(lights=0.0, lamp=1.0, water=0.0, flooded=0.0, cartridge=0.0, react=0.0
     free["hatch_light"] = "light from the open hatch"
     embed["hatch_light"] = "light from the open hatch"
     # shelf with the cartridge tin, loose cartridges and the note; the clock
-    shelf = L.box("shelf", tuple(SHELF), (0.25, 1.0, 0.04), dark)
-    brk = [L.box(f"shelf_brk_{k}", (SHELF.x + 0.05, SHELF.y + yy, SHELF.z - 0.12), (0.15, 0.03, 0.22), dark) for k, yy in enumerate((-0.4, 0.4))]
+    shelf = L.box("shelf", (SHELF.x + 0.1, SHELF.y, SHELF.z), (0.45, 1.0, 0.04), dark)
+    brk = [L.box(f"shelf_brk_{k}", (SHELF.x + 0.165, SHELF.y + yy, SHELF.z - 0.12), (0.29, 0.03, 0.22), dark) for k, yy in enumerate((-0.4, 0.4))]
     tin_m = L.metal("cart_tin", "#7f8379", 0.45, 0.12, 8.0)
     tin = L.box("cartridge_tin", (SHELF.x, SHELF.y - 0.25, SHELF.z + 0.2), (0.22, 0.3, 0.36), tin_m, bevel=0.01)
     parts["shelf"] = [shelf] + brk + [tin]
@@ -148,7 +148,7 @@ def build(lights=0.0, lamp=1.0, water=0.0, flooded=0.0, cartridge=0.0, react=0.0
     embed["water"] = "sea water around everything on the floor"
     # fizz, steam, the flash fire
     st_m = L.puff_mat("n_steam", "#eef0f0", 0.5, "#ffb070", 0.0)
-    fi_m = L.puff_mat("n_fire", "#ffb04a", 0.5, "#ff8a2a", 5.0, soft=2.0, detail=6.0)
+    fi_m = L.flame_mat("n_fire", 1.0)
     NS, NF = 30, 70
     steam = L.sprite_mesh("n_steam", NS, st_m)
     fire = L.sprite_mesh("n_fire", NF, fi_m)
@@ -161,7 +161,8 @@ def build(lights=0.0, lamp=1.0, water=0.0, flooded=0.0, cartridge=0.0, react=0.0
     em_m = L.emit("n_emlamp", "#ffcf8a", 3.0)
     lamps = [L.box(f"n_lamp_{k}", (x, 0.0, AX_Z + rr(x) - 0.12), (0.9, 0.2, 0.06), lamp_m) for k, x in enumerate((2.5, 9.0))]
     elamp = L.uv_sphere("n_emlamp", (X0 + 0.25, 0.9, 2.6), 0.07, em_m, seg=12, rings=6)
-    parts["lamps"] = lamps + [elamp]
+    elamp2 = L.uv_sphere("n_emlamp2", (X1 - 0.12, 0.9, 2.75), 0.07, em_m, seg=12, rings=6)      # battery lamp, forward
+    parts["lamps"] = lamps + [elamp, elamp2]
     embed["lamps"] = "fittings on the deckhead and bulkhead"
     sg["lamps"] = "lamps"
     ar = []
@@ -179,6 +180,19 @@ def build(lights=0.0, lamp=1.0, water=0.0, flooded=0.0, cartridge=0.0, react=0.0
     elo = bpy.data.objects.new("n_emlight", el)
     L.link(elo)
     elo.location = (X0 + 0.45, 0.9, 2.55)
+    el2 = bpy.data.lights.new("n_emlight2", "POINT")
+    el2.color = (1.0, 0.8, 0.55)
+    el2.shadow_soft_size = 0.1
+    el2.use_shadow = False
+    elo2 = bpy.data.objects.new("n_emlight2", el2)
+    L.link(elo2)
+    elo2.location = (X1 - 0.35, 0.9, 2.65)
+    # faint cold fill: what little light the eye still finds (keeps shapes readable as the lamps die; no shadows)
+    fil = bpy.data.lights.new("n_fill", "AREA")
+    fil.size, fil.color, fil.use_shadow = 6.0, (0.7, 0.8, 0.9), False
+    filo = bpy.data.objects.new("n_fill", fil)
+    L.link(filo)
+    filo.location = (6.0, 0.0, AX_Z + 2.4)
     fl = bpy.data.lights.new("n_firelight", "POINT")
     fl.color = (1.0, 0.55, 0.22)
     fl.use_shadow = False
@@ -220,8 +234,10 @@ def build(lights=0.0, lamp=1.0, water=0.0, flooded=0.0, cartridge=0.0, react=0.0
         for e in em_e:
             e.inputs["Strength"].default_value = 3.0 * lm
         el.energy = 260.0 * lm
+        el2.energy = 140.0 * lm
+        fil.energy = 70.0 + 50.0 * lm
         fz = T["flash"](s)
-        fl.energy = 3000.0 * fz * (0.8 + 0.2 * math.sin(23 * t))
+        fl.energy = 900.0 * fz * (0.8 + 0.2 * math.sin(23 * t))
         flo.location = (X1 - 1.0 - 9.0 * min(1.0, fz * 1.3), 0.0, 1.0)
         h = T["hatch"](s)
         lid.matrix_world = Matrix.Translation(hinge) @ Matrix.Rotation(-math.radians(100) * h, 4, "X") @ Matrix.Translation((0, -0.5, -0.05))

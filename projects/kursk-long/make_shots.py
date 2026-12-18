@@ -161,8 +161,8 @@ P(4,
   (data(mode="map"), orb(SITE, 70, 0, 62, 35, d1=40, tgt1=(2.7, -18.0, 0.3)), C(card("AUGUST 12, 2000", "", 0.2))),
   (sea(env="surface", depth=D_UW, props=1.6, x=run(sec(4, 2))), orb((0, 0, 3), 230, -50, 9, 32, az1=-42), C(card("BARENTS SEA", "", 0.15))))
 P(5,
-  (sea(**UNDER, x=run(sec(5, 2))), orb(B(5, 0, 0), 150, 0, 2, 30, tgt1=B(15, 0, 0), az1=6)),
-  (sea(**UNDER, x=run(sec(5, 2), x0=15.0)), orb(B(20, 0, 0), 120, -60, 8, 30, az1=-50, tgt1=B(30, 0, 0)), C(card("154 METERS", "", 0.3))))
+  (sea(**UNDER, x=run(sec(5, 2))), orb(B(5, 0, 0), 105, -6, 2, 24, tgt1=B(15, 0, 0), az1=2)),
+  (sea(**UNDER, x=run(sec(5, 2), x0=15.0)), orb(B(20, 0, 0), 110, -60, -3, 28, az1=-50, tgt1=B(30, 0, 0)), C(card("154 METERS", "", 0.3))))
 P(6, (sea(env="surface", depth=8.0, props=1.6, x=run(sec(6))), orb((0, 0, -4), 200, -20, 55, 32, az1=-10)),
   C(card("1.5 FOOTBALL FIELDS", "", 0.2)))
 P(7,
@@ -188,8 +188,8 @@ P(10,
 P(11, (sea(**VOID, cut="half", lights=1.0), orb(B(54, 0, 0, 40), 32, -30, 14, 30, az1=-20),
        Lb(lab("the torpedo room", B(54, 0, 3.5, 40), 0.25))))
 P(12,
-  (sea(env="surface", depth=D_UW, props=1.6, x=run(sec(12, 2)), warship={"x": -600.0, "y": 1400.0, "heading": 30}),
-   cam([150, -160, 16], [-300, 900, 0], [140, -150, 15], [-320, 900, 0], lens=38)),
+  (sea(env="surface", depth=D_UW, props=1.6, x=run(sec(12, 2)), warship={"x": -450.0, "y": 650.0, "heading": 30}),
+   cam([150, -160, 16], [-300, 500, 0], [140, -150, 15], [-320, 500, 0], lens=38)),
   (sea(env="under", depth=25.0, props=1.6, x=run(sec(12, 2))), orb(B(40, 0, 0, 25), 50, -110, -10, 28, az1=-120)))
 P(13,
   (ctrl(depth=20.0), cam([1.0, -1.2, 1.7], [8.0, 1.0, 1.5], [1.4, -1.1, 1.7], [8.0, 1.2, 1.5], lens=22)),
@@ -264,7 +264,7 @@ P(33,
   (torp(view="tube", fizz=1.0, gas=1.0, kero=1.0, glow={"kero": [[0, 0.3], [1, 1.0]], "comb": [[0, 0.0], [1, 0.8]]}),
    orb((11.6, -2.15, 3.1), 1.8, 26, 18, 38, az1=34)))
 P(34,
-  (torp(view="room", blast_at=0.35, fire=[[0, 0.0], [0.25, 0.0], [0.3, 1.0]], doors="closed"),
+  (torp(view="room", lights=[[0, 1.0], [0.3, 1.0], [0.36, 0.3]], blast_at=0.35, fire=[[0, 0.0], [0.25, 0.0], [0.3, 1.0]], doors="closed"),
    cam([1.4, 0.8, 2.0], [7.0, -2.0, 2.8], [1.3, 0.9, 2.0], [7.0, -2.0, 2.8], lens=22), C(card("UP TO 250 kg TNT", "", 0.6))),
   (sea(env="under", depth=25.0, props=0.5, blast1_at=0.15, tube_open=True), orb(B(66, -4, 1, 25), 70, -60, 4, 30, az1=-52)))
 P(35,
@@ -273,43 +273,43 @@ P(35,
   (torp(view="tube", doors="open", fire=0.6, torp_in=False), orb((19.4, -2.15, 3.1), 4.0, 30, 6, 30, az1=40),
    Lb(lab("the outer one", (19.4, -2.15, 3.6), 0.2))))
 P(36,
-  (torp(view="room", doors="open", fire=1.0, smoke=0.5), cam([1.0, 2.6, 1.8], [10.0, -1.0, 1.5], [1.3, 2.4, 1.9], [10.0, -1.2, 1.5], lens=20)),
-  (torp(view="room", doors="open", fire=1.0, smoke=0.6, wall=[[0, 0.0], [0.7, 1.0]]), cam([5.0, 2.2, 2.4], [0.0, -0.6, 2.0], [4.6, 2.1, 2.4], [0.0, -0.6, 2.0], lens=22),
+  (torp(view="room", lights=0.3, doors="open", fire=1.0, smoke=0.5), cam([1.0, 2.6, 1.8], [10.0, -1.0, 1.5], [1.3, 2.4, 1.9], [10.0, -1.2, 1.5], lens=20)),
+  (torp(view="room", lights=0.3, doors="open", fire=1.0, smoke=0.6, wall=[[0, 0.0], [0.7, 1.0]]), cam([9.0, 1.6, 2.6], [0.0, -0.4, 2.1], [8.6, 1.5, 2.6], [0.0, -0.4, 2.1], lens=20),
    Lb(lab("the steel wall", (0.1, 0.0, 3.2), 0.3))),
-  (ctrl(depth=25.0, lights=0.25, red=1.0, smoke=[[0, 0.3], [1, 0.8]], wall=1.0, flicker=1), cam([4.0, 1.4, 1.8], [10.0, -0.6, 1.8], [4.3, 1.3, 1.8], [10.0, -0.6, 1.8], lens=24),
+  (ctrl(depth=25.0, lights=0.5, red=0.6, smoke=[[0, 0.3], [1, 0.8]], wall=1.0, flicker=1), cam([0.8, -1.0, 2.0], [10.0, 0.5, 1.6], [1.2, -0.9, 2.0], [10.0, 0.5, 1.6], lens=22),
    Lb(lab("the control room", (9.6, -1.0, 2.6), 0.3))))
 P(37,
-  (ctrl(depth=25.0, lights=0.15, red=0.8, smoke=0.8, wall=1.0, flicker=1), cam([8.6, -1.6, 1.6], [3.0, 1.0, 0.8], [8.4, -1.5, 1.6], [3.0, 1.0, 0.8], lens=24)),
-  (ctrl(depth=25.0, lights=0.1, red=0.8, smoke=0.8, wall=1.0), orb((5.6, 2.9, 1.3), 1.6, 20, 14, 32, az1=10)))
+  (ctrl(depth=25.0, lights=0.45, red=0.6, smoke=0.8, wall=1.0, flicker=1), cam([8.6, -1.6, 1.6], [3.0, 1.0, 0.8], [8.4, -1.5, 1.6], [3.0, 1.0, 0.8], lens=24)),
+  (ctrl(depth=25.0, lights=0.45, red=0.6, smoke=0.8, wall=1.0), orb((5.6, 2.9, 1.3), 1.6, 20, 14, 32, az1=10)))
 P(38,
   (sea(**VOID, cut="pressure", ballast=1.0), orb(B(20, 0, 3, 40), 75, -24, 18, 30, az1=-16),
    Lb(lab("ballast tanks", B(55, -6.0, 2.0, 40), 0.3))),
   (sea(**VOID, cut="pressure", ballast=1.0, blow=[[0, 0.0], [1, 1.0]]), orb(B(52, 0, 2, 40), 34, -40, 14, 30, az1=-30),
    Lb(lab("compressed air", B(50, 0.0, 6.5, 40), 0.3))),
-  (ctrl(depth=30.0, lights=0.1, red=0.6, smoke=0.7), orb((5.6, 2.9, 1.35), 1.1, -20, 10, 38, az1=-12),
+  (ctrl(depth=30.0, lights=0.45, red=0.5, smoke=0.7), orb((5.6, 2.9, 1.35), 1.9, -20, 10, 35, az1=-12),
    Lb(lab("no one is left to do it", (5.6, 2.9, 1.75), 0.3))))
-P(39, (torp(view="room", doors="open", fire=0.4, smoke=0.6, inflow=1.0, flood=[[0, 0.05], [1, 0.3]]), cam([2.0, 1.8, 1.6], [7.0, -2.15, 2.6], [2.2, 1.6, 1.5], [7.0, -2.15, 2.4], lens=22)))
+P(39, (torp(view="room", lights=0.3, doors="open", fire=0.4, smoke=0.6, inflow=1.0, flood=[[0, 0.05], [1, 0.3]]), cam([2.0, 1.8, 1.6], [7.0, -2.15, 2.6], [2.2, 1.6, 1.5], [7.0, -2.15, 2.4], lens=22)))
 P(40,
   (sea(env="under", depth=[[0, 25.0], [1, 46.0]], pitch=[[0, -2.0], [1, -9.0]], tube_open=True), orb(B(10, 0, 0, 34), 140, -70, -4, 28, az1=-62, tgt1=B(10, 0, 0, 40))),
-  (ctrl(depth=[[0, 46.0], [1, 98.0]], lights=0.1, red=0.7, smoke=0.6), orb(GAUGE, 0.9, -8, 4, 40, az1=0, d1=0.75),
+  (ctrl(depth=[[0, 46.0], [1, 98.0]], lights=0.5, red=0.5, smoke=0.4), orb(GAUGE, 1.3, -8, 4, 38, az1=0, d1=1.1),
    C(card("", "DEPTH", 0.0, count=[46, 98, 0.1, 1.0], fmt="{} m"))))
 P(41,
   (sea(env="deep", depth=[[0, 92.0], [1, REST]], pitch=[[0, -6.0], [1, 0.0]], tube_open=True), orb(B(10, 0, 0, 100), 120, -30, 4, 28, az1=-22),
    C(card("~100 m", "DEPTH", 0.2))),
-  (sea(**DEEP, tube_open=True), orb(B(20, -6, 2, REST), 30, -10, 10, 30, az1=0),
+  (sea(**DEEP, tube_open=True), orb(B(20, -6, 2, REST), 62, -14, 10, 30, az1=-6),
    C(card("~100 t per m²", "PRESSURE", 0.2))))
 
 # ================================================================ CH4 THE SECOND BLAST
-P(42, (torp(view="room", doors="open", fire=0.7, smoke=0.6, flood=0.3), cam([2.0, 1.6, 1.4], [1.0, -3.2, 1.7], [2.2, 1.2, 1.4], [1.6, -3.2, 1.8], lens=22),
+P(42, (torp(view="room", lights=0.3, doors="open", fire=0.7, smoke=0.6, flood=0.3), cam([2.0, 1.6, 1.4], [1.0, -3.2, 1.7], [2.2, 1.2, 1.4], [1.6, -3.2, 1.8], lens=22),
        Lb(lab("real warheads", (1.2, -3.1, 2.3), 0.4))))
-P(43, (torp(view="room", doors="open", fire=1.0, smoke=0.7, flood=0.3), cam([6.0, 2.4, 2.6], [3.0, -2.4, 1.0], [5.8, 2.5, 2.5], [3.2, -2.4, 1.0], lens=22)))
+P(43, (torp(view="room", lights=0.3, doors="open", fire=1.0, smoke=0.7, flood=0.3), cam([6.0, 2.4, 2.6], [3.0, -2.4, 1.0], [5.8, 2.5, 2.5], [3.2, -2.4, 1.0], lens=22)))
 P(44,
-  (torp(view="room", doors="open", fire=1.0, smoke=0.6, flood=0.3, heat=[[0, 0.0], [1, 0.5]]), cam([3.0, -0.4, 1.0], [1.0, -3.2, 1.9], [3.2, -0.5, 1.1], [1.0, -3.2, 1.9], lens=26),
+  (torp(view="room", lights=0.3, doors="open", fire=1.0, smoke=0.6, flood=0.3, heat=[[0, 0.0], [1, 0.5]]), cam([3.0, -0.4, 1.0], [1.0, -3.2, 1.9], [3.2, -0.5, 1.1], [1.0, -3.2, 1.9], lens=26),
    Lb(lab("heat soaks in", (2.0, -3.1, 2.4), 0.4))),
-  (torp(view="room", doors="open", fire=1.0, smoke=0.6, flood=0.3, heat=[[0, 0.5], [1, 1.0]]), cam([4.5, 2.0, 2.4], [2.0, -3.0, 1.2], [4.3, 2.0, 2.4], [2.0, -3.0, 1.2], lens=24),
+  (torp(view="room", lights=0.3, doors="open", fire=1.0, smoke=0.6, flood=0.3, heat=[[0, 0.5], [1, 1.0]]), cam([4.5, 2.0, 2.4], [2.0, -3.0, 1.2], [4.3, 2.0, 2.4], [2.0, -3.0, 1.2], lens=24),
    C(card("~2 MINUTES", "", 0.3))))
 P(45,
-  (torp(view="room", doors="open", fire=1.0, smoke=0.7, flood=0.3, heat=1.0), cam([8.5, 1.4, 2.8], [2.0, -2.6, 1.4], [8.3, 1.2, 2.7], [2.0, -2.6, 1.4], lens=22),
+  (torp(view="room", lights=0.3, doors="open", fire=1.0, smoke=0.7, flood=0.3, heat=1.0), cam([8.5, 1.4, 2.8], [2.0, -2.6, 1.4], [8.3, 1.2, 2.7], [2.0, -2.6, 1.4], lens=22),
    C(card("2 MIN 15 S", "AFTER THE FIRST EXPLOSION", 0.2))),
   (sea(**DEEP, tube_open=True, blast2_at=0.45), orb(B(50, 0, 0, REST), 90, -48, 8, 30, az1=-44)))
 P(46,
@@ -349,12 +349,12 @@ P(58,
   (sea(**WRECK), orb(B(-45, 0, 7.2, REST), 22, -30, 26, 30, az1=-22)))
 P(59,
   (ninth(lights=0.0, lamp=[[0, 0.8], [1, 0.6]], water=[[0, 0.35], [1, 0.5]], frost=0.4), cam([2.0, -1.2, 1.5], [9.0, 0.6, 0.6], [2.3, -1.2, 1.5], [9.0, 0.6, 0.6], lens=22)),
-  (ninth(lights=0.0, lamp=0.6, water=0.5, frost=0.5), orb((4.0, -1.8, 0.2), 1.6, -20, 20, 35, az1=-12),
+  (ninth(lights=0.0, lamp=0.6, water=0.5, frost=0.5), orb((4.0, -1.8, 0.2), 1.6, 160, 24, 35, az1=150),
    Lb(lab("seawater", (4.0, -1.8, 0.25), 0.3))))
 P(60, (ninth(lights=0.0, lamp=[[0, 0.6], [1, 0.45]], water=0.5, frost=0.5), cam([10.6, 1.5, 2.2], [1.0, -0.6, 1.0], [10.4, 1.4, 2.2], [1.0, -0.6, 1.0], lens=22)))
 P(61, (ninth(lights=0.0, lamp=0.45, water=0.5, frost=0.5), orb((11.55, -1.05, 1.4), 0.8, -40, 16, 40, az1=-30)))
 P(62,
-  (ninth(lights=0.0, lamp=0.45, water=0.5, frost=0.5), orb((11.55, -1.05, 1.4), 0.55, 10, 10, 45, az1=0), Lb(lab("chemical cartridges", (11.55, -1.05, 1.55), 0.3))),
+  (ninth(lights=0.0, lamp=0.45, water=0.5, frost=0.5), orb((11.55, -1.05, 1.4), 0.95, -58, 20, 40, az1=-50), Lb(lab("chemical cartridges", (11.55, -1.05, 1.55), 0.3))),
   (ninth(lights=0.0, lamp=0.45, water=0.5, frost=0.5), orb((11.55, -1.05, 1.45), 0.45, -60, 30, 45, az1=-50), Lb(lab("releases oxygen", (11.55, -1.05, 1.6), 0.3))),
   (ninth(lights=0.0, lamp=0.45, water=0.5, frost=0.5), orb((11.55, -1.05, 1.45), 0.7, 50, 20, 40, az1=40), Lb(lab("soaks up the carbon dioxide", (11.55, -1.05, 1.6), 0.3))))
 P(63,
@@ -373,7 +373,7 @@ P(66, (ninth(lights=0.0, lamp=0.0, water=0.5, cartridge=1.0, frost=0.6), orb(CLO
 P(67,
   (sea(env="surface", depth=REST, seabed=False, warship={"x": 0.0, "y": 300.0, "heading": 70}), orb((0.0, 300.0, 6.0), 520, -30, 8, 35, az1=-24)),
   (sea(env="surface", depth=REST, seabed=False), orb((0.0, 0.0, 0.0), 300, 40, 14, 30, az1=50)),
-  (sea(env="surface", depth=REST, seabed=False, warship={"x": 900.0, "y": 600.0, "heading": 200}), cam([0, -150, 20], [900, 600, 8], [0, -140, 20], [900, 600, 8], lens=50),
+  (sea(env="surface", depth=REST, seabed=False, warship={"x": 600.0, "y": 550.0, "heading": 200}), cam([0, -150, 20], [600, 550, 8], [0, -140, 20], [600, 550, 8], lens=45),
    C(card("MORE THAN 6 HOURS", "AFTER THE EXPLOSIONS", 0.3))))
 P(68,
   (sea(**WRECK, rescue=[[0, 0.0], [1, 0.55]]), orb(B(-45, 0, 7, REST), 30, -50, 12, 30, az1=-40), Lb(lab("the rear hatch", B(-45, 0, 7.2, REST), 0.4))),
@@ -383,7 +383,7 @@ P(69, (data(mode="map", help=[[0, 0.0], [1, 1.0]], hold=1.0), orb((-8.0, -24.0, 
 P(70, (data(mode="map", help=1.0, hold=1.0), orb((-3.0, -22.0, 0.3), 26, 30, 50, 35, az1=22)))
 P(71,
   (sea(**WRECK), orb(B(-45, 0, 7, REST), 18, 140, 22, 30, az1=150)),
-  (ninth(lights=0.0, lamp=0.0, flooded=1.0, hatch=[[0, 0.0], [1, 1.0]]), cam([6.8, -1.2, 1.4], [6.0, 0.0, 5.0], [6.7, -1.1, 1.4], [6.0, 0.0, 5.2], lens=22)))
+  (ninth(lights=0.0, lamp=0.0, flooded=1.0, hatch=[[0, 0.0], [1, 1.0]]), cam([2.0, -0.8, 1.6], [6.0, 0.0, 4.2], [2.2, -0.8, 1.6], [6.0, 0.0, 4.4], lens=22)))
 P(72, (ninth(lights=0.0, lamp=0.0, flooded=1.0, hatch=1.0), cam([2.0, 0.8, 2.0], [9.0, -0.4, 1.2], [2.2, 0.7, 2.0], [9.0, -0.4, 1.2], lens=22)))
 P(73, (sea(**WRECK), orb(B(0, 0, 0, REST), 150, 10, 20, 28, az1=14), C(card("9 DAYS", "AFTER THE SINKING", 0.2))))
 
@@ -406,7 +406,7 @@ P(78, (sea(env="surface", depth=REST, seabed=False, warship={"x": -400.0, "y": 5
 P(79, (torp(view="torpedo"), orb((0.0, 0.0, 0.0), 8.0, -150, 20, 30, az1=-160, d1=11.0)))
 P(80, (sea(**WRECK), orb(B(20, 0, 0, REST), 70, 200, 16, 28, az1=206)))
 P(81,
-  (sea(**UNDER, x=run(sec(81, 2))), orb(B(0, 0, 0), 160, -100, -2, 28, az1=-92, tgt1=B(10, 0, 0))),
+  (sea(**UNDER, x=run(sec(81, 2))), orb(B(0, 0, 0), 115, -58, -2, 24, az1=-50, tgt1=B(10, 0, 0))),
   (sea(**UNDER, x=run(sec(81, 2), x0=10.0)), orb(B(80, 0, 0), 55, 50, 2, 30, az1=36, tgt1=B(92, 0, 0)),
    Lb(lab("made to sink aircraft carriers", B(90, 0, 8), 0.3))))
 # the last shot glides INTO the flash-forward's first pose: same set and view, so the video loops
@@ -515,6 +515,7 @@ cfg = {
     "keep_frames": True,
     "caption_snap": True,
     "title_card": False,
+    "label_px": 48,
     "title_card_long": {"line": 3, "kicker": "UNSEALED LAB", "title": "The First Aid Chemical That Sank a Nuclear Submarine",
                         "sub": "K-141 Kursk, August 12, 2000", "hold": 2.2},
     "voice": {"name": "Charon", "kind": "long documentary video", "chapter_gap": 0.6, "group_gap": 0.5, "gap_max": 0.75},

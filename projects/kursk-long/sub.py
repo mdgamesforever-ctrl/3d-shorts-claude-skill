@@ -145,7 +145,7 @@ def disc_x(name, x, r, thick, cut, mat, n=96, hole=None):
 def mats():
     M = {}
     M["rubber"] = L.rubber_hull("hull_rubber", caus=0.0)
-    M["rubber_c"] = L.rubber_hull("hull_rubber_caus", caus=0.14, surface_z=-3.0)
+    M["rubber_c"] = L.rubber_hull("hull_rubber_caus", caus=0.06, surface_z=-3.0)
     M["steel_in"] = L.metal("hull_inside", "#4b4f4f", 0.55, 0.08, 3.0)
     M["cut"] = L.metal("cut_steel", "#b9bcbc", 0.3, 0.05, 20.0)
     M["ph"] = L.paint("pressure_hull_paint", "#3c3330", 0.6, 0.12, 2.0)          # red-oxide primer gone dark
