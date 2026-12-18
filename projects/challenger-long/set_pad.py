@@ -67,7 +67,7 @@ def build_tower(M, ice=0.0):
     # deck grating at every level, the hammerhead crane and the lightning mast
     floors = L.boxes("tower_floors", [(cx, cy, z - 0.25) for z in levels], [(12.0, 12.0, 0.12)] * len(levels), M["grating"])
     crane = beams("tower_crane", [((cx, cy - 8.0, TOWER_H + 0.6), (cx, cy + 8.0, TOWER_H + 0.6), 1.2),
-                                  ((cx, cy, TOWER_H), (cx, cy, TOWER_H + 1.2), 1.2)], M["tower"])
+                                  ((cx, cy, TOWER_H - 2.2), (cx, cy, TOWER_H + 1.2), 1.2)], M["tower"])
     mast = L.cyl("tower_mast", (cx, cy, TOWER_H + 1.2), (cx, cy, TOWER_H + 24.0), 0.5, M["tower"], n=10, r1=0.15)
     parts = {"tower": [tw, floors, crane, mast]}
     # access arm toward the orbiter's cockpit side (swung back on launch day: it stays at the tower)
@@ -184,6 +184,9 @@ def build(time="morning", ice=0.0, stack=True, met=None, puffs=False, steam=None
         parts.update(sp)
         root = ST.stack_group(sp)
         metf = L.track_lin(met, -60.0) if met is not None else None
+        if met is not None and max(v for _, v in (met if isinstance(met, list) else [[0, met]])) > 0.25:
+            for k_ in sp:                     # after first motion the whole stack flies, carried by its engines' thrust
+                free.setdefault(k_, "the vehicle in flight, carried by its engines' thrust")
         # ---------------- exhaust: booster plumes (white-hot aluminium flame), main-engine plumes (faint blue)
         fl_srb = L.plume_mat("srb_flame", z0=0.3, z1=-58.0, strength=55.0)
         fl_ssme = L.plume_mat("ssme_flame", "#dfe9ff", "#7fa6ff", z0=ST.Z_ORB0 - 2.8, z1=ST.Z_ORB0 - 22.0, strength=8.0, alpha=0.35)

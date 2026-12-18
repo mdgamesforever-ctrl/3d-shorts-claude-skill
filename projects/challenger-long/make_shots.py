@@ -149,9 +149,9 @@ shot("L15", [15], bo(mode="segments", stack=[[0, 3.85], [0.6, 4.0], [1, 4.0]]), 
      labels=[lab("field joint", (1.25, -1.45, 30.9), 0.65)])
 shot("L16", [16], pad(time="morning", rings=[[0, 0], [0.55, 6.0], [1, 6.0]], bad=[[0, 0], [0.7, 0], [0.9, 1]]),
      orb((0, 0, 22), 70, -6, 6, 30, az1=4), labels=[lab("only one failed", (-8.6, -1.0, 12.05), 0.78)])
-shot("L17a", [17], bo(mode="joint3d", mate=[[0, 0.0], [1, 0.5]], pins=0.0), orb((J3[0], J3[1], 0.15), 2.2, -30, 18, 35, az1=-40),
+shot("L17a", [17], bo(mode="joint3d", mate=[[0, 0.0], [1, 0.5]], pins=0.0), orb((J3[0], J3[1], 0.15), 2.2, -4, 18, 35, az1=6),
      frac=[0, 0.5], labels=[lab("tang", j3(20, 330), 0.3)])
-shot("L17b", [17], bo(mode="joint3d", mate=[[0, 0.5], [1, 1.0]], pins=0.0), orb((J3[0], J3[1], -0.05), 1.1, -60, 10, 35, az1=-50),
+shot("L17b", [17], bo(mode="joint3d", mate=[[0, 0.5], [1, 1.0]], pins=0.0), orb((J3[0], J3[1], -0.05), 0.95, 12, 8, 35, az1=20),
      frac=[0.5, 1], labels=[lab("clevis", j3(33, -110), 0.3)])
 shot("L18", [18], bo(mode="joint3d", mate=1.0, pins=[[0, 0], [1, 1]]), orb((J3[0], J3[1], -0.07), 1.4, -8, 12, 35, az1=4, d1=1.2),
      cards=[card("177", "STEEL PINS", 0.2)])
@@ -309,7 +309,7 @@ shot("L74b", [74], pr(prop="clamp", phase="drop", dip=1.0), orb((0.0, 0, 0.06), 
 shot("L75", [75], pr(prop="clamp", phase="out", open=[[0, 0], [0.5, 1], [1, 1]]), orb((0.12, 0, 0.03), 0.25, -24, 30, 45, az1=-16),
      labels=[lab("stayed squashed", (0.12, -0.02, 0.03), 0.6)])
 shot("L76", [76], pr(prop="compare", press=1.0, release=1.0), orb((0.07, 0, 0.005), 0.14, -30, 14, 50, az1=-20))
-shot("L77", [77], pr(prop="report", open=[[0, 0], [0.6, 1], [1, 1]]), orb((0.0, 0.0, 0.02), 0.75, -10, 50, 35, az1=0, d1=0.34, el1=62, tgt1=(-0.005, 0.06, 0.02)),
+shot("L77", [77], pr(prop="report", open=[[0, 0], [0.6, 1], [1, 1]]), orb((0.0, 0.0, 0.02), 0.75, -10, 50, 35, az1=0, d1=0.22, el1=64, tgt1=(-0.01, 0.07, 0.02)),
      labels=[lab("design flawed", (0.07, 0.035, 0.03), 0.7)])
 t3 = 1 / 3
 shot("L78a", [78], jt(design="new", pressure=1.0), orb((0.0, 0, -0.2), 0.9, -10, 4, 40, az1=-2), frac=[0, t3],

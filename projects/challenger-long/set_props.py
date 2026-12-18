@@ -631,7 +631,8 @@ def build_tv(M, screen=None, glow=1.0, **_):
     floor = L.box("floor", (0, 0, -0.02), (12, 12, 0.04), L.principled("tile", "#9b9686", 0.0, 0.5)[0])
     wall = L.box("front_wall", (0, 3.2, 1.5), (12, 0.1, 3.0), L.principled("wall_green", "#9fae98", 0.0, 0.85)[0])
     board = L.box("chalkboard", (-1.0, 3.14, 1.45), (3.4, 0.02, 1.1), L.principled("chalk", "#2c3b30", 0.0, 0.8)[0])
-    parts["room"] = [floor, wall, board]
+    parts["floor"] = [floor]
+    parts["room"] = [wall, board]
     desks = []
     for r in range(3):
         for c in range(4):

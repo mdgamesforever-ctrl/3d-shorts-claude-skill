@@ -89,9 +89,8 @@ def pin_ring(name, zc, mat, n=177, r0=R - 0.002, r1=R + 0.014, rp=0.017, k=8):
 
 def build_segments(M, stack=5.0, **_):
     parts = {}
-    floor = L.box("vab_floor", (0, 0, -0.6), (80, 80, 1.2), M["concrete"])
-    deck = L.box("ml_deck", (0, 0, -1.0 + 0.0), (16, 12, 2.0), M["deck"])
-    deck.location.z = 0.0
+    floor = L.box("vab_floor", (0, 0, -0.9), (80, 80, 1.2), M["concrete"])     # floor top at -0.3
+    deck = L.box("ml_deck", (0, 0, -0.15), (16, 12, 0.3), M["deck"])           # the launcher deck standing on it
     posts = [L.cyl(f"holddown{k}", (math.cos(a) * 2.2, math.sin(a) * 2.2, 0.0), (math.cos(a) * 2.2, math.sin(a) * 2.2, 0.35), 0.25,
                    M["deck"], n=12) for k, a in enumerate(np.radians([45, 135, 225, 315]))]
     parts["floor"] = [floor]
@@ -104,7 +103,7 @@ def build_segments(M, stack=5.0, **_):
         ob = L.lathe(f"seg_{names[i]}", seg_profile(z0, z1, first=(i == 0), last=(i == 5)), M["srb"], n=64, smooth=True)
         objs = [ob]
         if i == 0:
-            objs.append(L.lathe("seg_nozzle", [(1.86, 0.25), (1.45, 1.1), (0.92, 2.0), (0.62, 2.9), (0.001, 3.0)], M["srb_dark"], n=48))
+            objs.append(L.lathe("seg_nozzle", [(1.86, 0.25), (1.45, 1.1), (0.92, 2.0), (0.62, 2.9), (0.95, 3.2), (R - 0.004, 3.3)], M["srb_dark"], n=48))
         if 1 <= i <= 3:                                      # the clevis at the top of each lower segment: bare steel, pin heads
             objs.append(L.lathe(f"clevis_band{i}", [(R - 0.01, z1 - 0.42), (R + 0.006, z1 - 0.41), (R + 0.006, z1 - 0.002),
                                                      (R - 0.01, z1 - 0.001)], M["clevis_steel"], n=96, smooth=True))
@@ -143,9 +142,9 @@ def build_segments(M, stack=5.0, **_):
         L.light("side", "AREA", (-30, -25, 25), (0, 0, 20), 2.5e4, "#dfe8f5", size=15)
         L.light("rim", "AREA", (25, 30, 30), (0, 0, 20), 1.5e4, "#ffe9d2", size=12)
         vs = L.principled("vab_steel", "#5b5f63", 0.5, 0.6)[0]
-        cols = [L.box(f"vab_col{k}", (x, 35.0, 60.0), (2.0, 2.0, 120.0), vs) for k, x in enumerate((-30, -10, 10, 30))]
+        cols = [L.box(f"vab_col{k}", (x, 35.0, 59.7), (2.0, 2.0, 120.0), vs) for k, x in enumerate((-30, -10, 10, 30))]
         # the high bay's back wall and work platforms (the booster stands clear of them)
-        L.box("vab_wall", (0.0, 37.5, 60.0), (120.0, 1.0, 120.0), L.concrete("vab_wall_c", "#8a8c8c", scale=0.2))
+        L.box("vab_wall", (0.0, 37.5, 59.7), (120.0, 1.0, 120.0), L.concrete("vab_wall_c", "#8a8c8c", scale=0.2))
         for k, z in enumerate((12.0, 24.0, 36.0)):
             for sx in (-1, 1):
                 L.box(f"vab_platform{k}{sx}", (sx * 17.2, 31.0, z), (12.0, 12.0, 0.6), vs)
@@ -156,7 +155,7 @@ def build_segments(M, stack=5.0, **_):
     embed = {f"piece{i}": "lifting slings fixed to the segment's lifting points" for i in range(6)}
     embed["deck"] = "hold-down posts in the deck"
     embed["piece0"] = "nozzle inside the aft skirt"
-    return parts, anchors, [anim], [], [env], free, ["vab_floor"], embed, {}
+    return parts, anchors, [anim], [], [env], free, ["floor"], embed, {}
 
 
 # ------------------------------------------------------------------------------------------- cut
@@ -195,14 +194,14 @@ def half_tube(name, z0, z1, r_in, r_out, mat_side, mat_cut, nz=2, na=48, r_in_f=
 def build_cut(M, burn=0.0, bulge=0.0, **_):
     parts = {}
     A0, A1 = -90.0, 180.0                     # a quarter wedge (x < 0, y < 0) cut away; a camera on that side looks in
-    pad = L.box("stand", (0, 0, -0.3), (12, 12, 0.6), M["deck"])
+    pad = L.box("stand", (0, 0, -0.25), (12, 12, 0.6), M["deck"])          # top at 0.05: the skirt stands on it
     parts["stand"] = [pad]
     case_objs, ins_objs, prop_objs = [], [], []
     # aft skirt and nozzle as solid outer shells (cut in half), the motor from z 3.3 to 38.4
     skirt = L.lathe("cut_skirt", [(2.10, 0.05), (2.62, 0.12), (2.55, 0.6), (R + 0.04, 3.2), (R, 3.3), (R - 0.03, 3.3), (2.5, 0.6),
                                   (2.05, 0.12), (2.10, 0.05)], [M["srb"], M["steel_cut"]], a0=A0, a1=A1, n=64, cap=True)
-    noz = L.lathe("cut_nozzle", [(1.86, 0.25), (1.45, 1.1), (0.92, 2.0), (0.62, 2.9), (0.6, 3.4), (0.55, 3.4), (0.58, 2.9),
-                                 (0.88, 2.0), (1.4, 1.1), (1.8, 0.25), (1.86, 0.25)], [M["srb_dark"], M["steel_cut"]], a0=A0, a1=A1,
+    noz = L.lathe("cut_nozzle", [(1.86, 0.25), (1.45, 1.1), (0.92, 2.0), (0.62, 2.9), (0.95, 3.2), (R - 0.004, 3.3), (R - 0.05, 3.3),
+                                 (0.92, 3.24), (0.58, 2.9), (0.88, 2.0), (1.4, 1.1), (1.8, 0.25), (1.86, 0.25)], [M["srb_dark"], M["steel_cut"]], a0=A0, a1=A1,
                   n=48, cap=True)
     parts["skirt"] = [skirt, noz]
     zj = [3.3] + list(ST.FIELD_JOINTS) + [38.4]
@@ -257,7 +256,7 @@ def build_cut(M, burn=0.0, bulge=0.0, **_):
     def post(s, t):
         b = bf(s)
         if b <= 0:
-            L.set_sprites(fire, np.zeros((120, 3)), np.zeros(120), np.zeros(120))
+            L.set_sprites(fire, np.tile([0.0, 0.0, 20.0], (120, 1)), np.zeros(120), np.zeros(120))   # parked in the bore
             return
         # hot gas streams down the bore toward the nozzle (here at a few hundred m/s; drawn as flowing flame)
         ph = (seed[:, 0] + t * 1.2) % 1.0
@@ -280,7 +279,7 @@ def build_cut(M, burn=0.0, bulge=0.0, **_):
                "joint0": (-(R + 0.03), -0.02, ST.FIELD_JOINTS[0])}
     free = {"fire": "flame and hot gas in the bore"}
     embed = {"insulation": "bonded inside the case", "propellant": "cast against the insulation", "case": "segments pinned at the joints",
-             "skirt": "nozzle inside the aft skirt"}
+             "skirt": "nozzle inside the aft skirt", "fire": "flame sprites, invisible (size 0) until the bore burns"}
     return parts, anchors, [anim], [post], [env], free, ["stand"], embed, {}
 
 

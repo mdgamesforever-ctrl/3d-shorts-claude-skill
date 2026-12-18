@@ -112,7 +112,7 @@ def build_et(M):
 
 
 def srb_profile():
-    p = [(0.001, 0.05), (2.10, 0.05), (2.62, 0.12), (2.55, 0.6), (R_SRB + 0.04, 3.2), (R_SRB, 3.3), (R_SRB, 38.4),
+    p = [(2.10, 0.05), (2.62, 0.12), (2.55, 0.6), (R_SRB + 0.04, 3.2), (R_SRB, 3.3), (R_SRB, 38.4),
          (R_SRB + 0.02, 38.5), (R_SRB + 0.02, 39.6), (R_SRB, 39.7)]
     for i in range(1, 9):                                  # frustum + ogive nose cap
         u = i / 8
@@ -136,7 +136,7 @@ def build_srb(M, side, x, name):
     ring = L.lathe(f"{name}_ring", [(R_SRB - 0.01, Z_RING - 0.3), (R_SRB + 0.09, Z_RING - 0.28), (R_SRB + 0.09, Z_RING + 0.28),
                                     (R_SRB - 0.01, Z_RING + 0.3)], M["srb_band"], n=64, smooth=True, center=(x, 0, 0))
     bands.append(ring)
-    noz = L.lathe(f"{name}_nozzle", [(1.86, 0.25), (1.45, 1.1), (0.92, 2.0), (0.62, 2.9), (0.001, 3.0)], M["srb_dark"], n=48,
+    noz = L.lathe(f"{name}_nozzle", [(1.86, 0.25), (1.45, 1.1), (0.92, 2.0), (0.62, 2.9), (0.95, 3.2), (R_SRB - 0.004, 3.3)], M["srb_dark"], n=48,
                   smooth=True, center=(x, 0, 0))
     # tunnel (systems tunnel) on the outboard side
     s = 1 if x > 0 else -1
@@ -236,7 +236,8 @@ def build_orbiter(M):
     att = [L.cyl("orb_att_f", (0.0, R_ET - 0.08, 40.3), (0.0, OY - D * 0.9, 40.3), 0.16, M["strut"], n=12),
            L.cyl("orb_att_l", (1.25, R_ET - 0.12, 11.4), (1.25, OY - D * 0.92, 11.4), 0.22, M["strut"], n=12),
            L.cyl("orb_att_r", (-1.25, R_ET - 0.12, 11.4), (-1.25, OY - D * 0.92, 11.4), 0.22, M["strut"], n=12)]
-    return {"orbiter": [fus] + wings + [fin] + pods + [flap] + wins, "ssme": eng, "orb_attach": att}
+    fus = L.join([fus] + wins, "orbiter_fuselage")      # the windows are part of the forward fuselage skin
+    return {"orbiter": [fus] + wings + [fin] + pods + [flap], "ssme": eng, "orb_attach": att}
 
 
 def _belly_black(ob, y_cut, nose_z=None):
