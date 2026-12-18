@@ -1,0 +1,99 @@
+# The Rubber Ring That Destroyed Challenger (1986)
+# One narration line per row, exactly as the user wrote it, except the detail fixes from the fact check (brief.md,
+# "Detail fixes"): lines 10, 31, 37, 56, 59, 62, 65. Reserve lines R1-R3 added (the first read was 6:38, under
+# 7:00); R2 says "about four times a second" (Rogers ch. III; the user's draft said three). "# [CHn ...]" rows mark chapters (on-screen titles + YouTube
+# timestamps); "# voice-group" rows start a new Gemini request (4 requests, each under 3 minutes of audio).
+# Temperatures: the captions show °F and °C; say.json gives the spoken words (Fahrenheit, as written by the user).
+# voice-group
+# [CH0 HOOK]
+This is a rubber ring, about as thick as a pencil.
+On one freezing morning, it brought down a space shuttle.
+And the engineers who built it had warned this could happen, the night before.
+So how does a rubber ring destroy a spacecraft? To find out, we have to go inside.
+# [CH1 THE MACHINE]
+January twenty-eighth, 1986. Kennedy Space Center, Florida.
+The space shuttle Challenger stands on the launch pad, ready for its tenth flight.
+In the middle, a giant orange tank full of liquid hydrogen and liquid oxygen.
+On its side, the orbiter, with seven astronauts aboard.
+Among them is the first teacher chosen to fly in space, so classrooms across America are watching.
+And on either side, two white solid rocket boosters. Each one is about forty-five meters tall: a steel tube packed with solid fuel.
+The fuel is a rubbery mix, mostly a powerful oxidizer and aluminum powder.
+At liftoff, these two boosters give most of the thrust.
+Once they are lit, they cannot be turned off.
+Each booster is too big to build or ship in one piece.
+So it's made in segments, and the segments are stacked together at the launch site.
+Where two segments meet is a field joint.
+Each booster has three field joints, six in all. Only one failed.
+The top segment has a lip, the tang, that slides into a slot on the segment below, the clevis.
+One hundred and seventy-seven steel pins hold them together.
+And to stop the fire inside from escaping, the joint is sealed with two rubber O-rings, one behind the other.
+Each ring goes all the way around the booster, almost twelve meters long, but only about seven millimeters thick.
+The first ring does the sealing. The second is the backup.
+# voice-group
+# [CH2 THE FLAW]
+When the booster ignites, the pressure inside jumps in a fraction of a second.
+The steel walls bulge outward, and the joint bends open slightly. Engineers called it joint rotation.
+Years before, tests had already shown the joint bending open like this.
+For an instant, the gap the O-ring is sealing gets wider.
+The rubber has to spring outward to fill it, in a split second.
+Warm rubber can do that. Cold rubber can't. It turns stiff and slow, and it barely bounces back.
+And this had already been seen.
+A year earlier, a shuttle launched on a cold day, with its O-rings at 53 °F (12 °C).
+When the boosters were recovered from the ocean, hot gas had burned into the first ring, and soot had reached the backup.
+It was the worst leak seen so far.
+That summer, one engineer warned in a memo that if the joint failed, the result would be, quote, a catastrophe of the highest order.
+The joint was studied. But the shuttle kept flying.
+# [CH3 THE NIGHT BEFORE]
+Now, the night before Challenger's launch, the temperature at the pad drops far below freezing.
+Ice hangs from the launch tower.
+The forecast for launch time is colder than any shuttle has ever flown in.
+Engineers at the company that built the boosters get on a call with NASA.
+They recommend not launching below 53 °F (12 °C), the coldest launch they had data from.
+NASA managers push back and ask them to reconsider.
+After a break off the call, the company's managers reverse the recommendation. The launch is approved.
+The engineers who warned were overruled.
+# voice-group
+# [CH4 LAUNCH]
+The next morning, the launch is held for two hours so teams can check the ice.
+11:38 in the morning. 36 °F (2 °C), 15 °F (8 °C) colder than any launch before.
+The lower joint of the right booster is colder still, chilled by the super-cold fuel tank beside it.
+The boosters ignite.
+Within a fraction of a second, the pressure inside each one climbs to around sixty times the air pressure at sea level.
+The fire inside burns at over 3,000 °C (5,400 °F).
+Pressure slams into the joint. It bends open. And the frozen O-ring is too slow to follow.
+Hot gas pushes past both rings.
+Just over half a second after liftoff, a puff of gray smoke spurts from the joint.
+Then eight more puffs, each one blacker than the last.
+The puffs came about four times a second, in time with the way the shuttle was shaking.
+The fire is eating the rubber and the putty in the joint.
+And then, something lucky happens.
+Burned fuel leaves a glassy slag of aluminum oxide. It jams into the gap and plugs the leak.
+The smoke stops. The shuttle climbs on, as if nothing is wrong.
+# [CH5 THE BREACH]
+Thirty-seven seconds into the flight, Challenger flies into strong wind shear, and its steering works harder than on any flight before.
+The whole stack shakes and flexes.
+Investigators believe the fragile plug in the joint is knocked loose.
+At fifty-two seconds, the main engines throttle back up to full power. A routine step.
+At fifty-eight seconds, a flame appears at the joint.
+It grows into a jet of fire like a blowtorch, aimed at the big orange tank and the strut that holds the booster's bottom end.
+A second later, the pressure inside the booster starts to drop. The leak is that big.
+The flame burns through the wall of the hydrogen tank. Hydrogen starts pouring out.
+It burns through the lower strut. The bottom of the booster breaks free.
+The booster swings on its top mount, and its nose smashes into the upper part of the orange tank.
+# voice-group: From "At seventy-three seconds" to "All seven crew members were lost", read noticeably slower, softer and with quiet respect; let each of those sentences settle. Then return to the calm documentary pace.
+At seventy-three seconds, the tank fails.
+Its hydrogen and oxygen burst out together in a giant fireball.
+But the shuttle did not blow up the way it looked on television.
+Thrown sideways into the air at nearly twice the speed of sound, the orbiter was torn apart by the wind.
+The two boosters flew on by themselves, out of control, until safety officers destroyed them from the ground.
+All seven crew members were lost.
+Pieces of the failed joint were later pulled from the ocean, with a burned hole right where the smoke had appeared.
+# [CH6 AFTER]
+In the investigation, a physicist put a piece of O-ring rubber in a clamp and dropped it into a glass of ice water.
+When it came out, the rubber stayed squashed. It did not spring back.
+One small, simple test showed what the cold had done.
+The commission found the joint design was flawed. And the decision to launch was flawed too.
+The joint was rebuilt with a third O-ring, an extra lip to stop it bending open, and heaters to keep it warm.
+Shuttles did not fly again for almost three years.
+The new joints flew on every shuttle after that, until the program ended in 2011, and never failed like this again.
+All because a rubber ring about as thick as a pencil was too cold to move.

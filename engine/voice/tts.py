@@ -192,7 +192,13 @@ def _http_json(url, payload, headers, timeout=120):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
-        sys.exit(f"HTTP {e.code} from {url.split('?')[0]}: {e.read().decode('utf-8', 'replace')[:400]}")
+        body = e.read().decode('utf-8', 'replace')
+        if e.code == 429:                              # name the quota that ran out (per minute or per day) and when to retry
+            import re as _re
+            ids = sorted(set(_re.findall(r'"quotaId":\s*"([^"]+)"', body)))
+            delay = _re.findall(r'"retryDelay":\s*"([^"]+)"', body)
+            sys.exit(f"HTTP 429 from {url.split('?')[0]}: quota {', '.join(ids) or '?'}; retry after {delay[0] if delay else '?'}")
+        sys.exit(f"HTTP {e.code} from {url.split('?')[0]}: {body[:400]}")
 
 
 DEFAULT_STYLE = "Clear, friendly explainer voice. Natural pace, a short beat between lines."
